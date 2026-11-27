@@ -129,7 +129,7 @@
       var url = base + '?d=' + id;
       $('link').textContent = url;
       $('open').href = url;
-      var text = (deal.hint ? 'היי ' + deal.hint + ', ' : 'היי, ') + 'מצרף את ההסכם שלנו לחתימה דיגיטלית. ממלאים שם, ת״ז ונייד, קוראים וחותמים באצבע. זה לוקח 2 דקות:\n' + url;
+      var text = (deal.hint ? 'היי ' + deal.hint.split(' ')[0] + ', ' : 'היי, ') + 'מצרף את ההסכם שלנו לחתימה דיגיטלית. ממלאים שם, ת״ז ונייד, קוראים וחותמים באצבע. זה לוקח 2 דקות:\n' + url;
       $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
       $('out').hidden = false;
       setStatus('הקישור מוכן. אפשר לשלוח ללקוח.');
@@ -138,6 +138,17 @@
       setStatus(/key/.test(String(e)) ? 'הקוד האישי לא תקין. פתחו את הדף מהקישור האישי.' : 'לא הצלחתי ליצור קישור. נסו שוב.', true);
     }).then(function () { $('create').disabled = false; });
   });
+
+  /* big preview: the real A4 pages, exactly as in the signed PDF */
+  $('previewBtn').addEventListener('click', function () {
+    var d = deal(); if (!d.fee) { setStatus('חסר שכר טרחה.', true); return; }
+    var name = d.hint;
+    $('pvOverlay').hidden = false; document.body.style.overflow = 'hidden';
+    var z = Math.min(1, (window.innerWidth - 20) / 794);
+    $('pvPages').style.setProperty('--pvz', z);
+    HS.paginate($('pvPages'), HS.render(d, { clients: [{ name: name }], date: HS.today() }), 'תצוגה מקדימה');
+  });
+  $('pvClose').addEventListener('click', function () { $('pvOverlay').hidden = true; document.body.style.overflow = ''; });
 
   $('copy').addEventListener('click', function () {
     var t = $('link').textContent;

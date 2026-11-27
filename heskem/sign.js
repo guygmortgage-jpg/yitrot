@@ -110,7 +110,8 @@
     deal = d;
     var A = window.AGREEMENTS[deal.type] || window.AGREEMENTS.fee;
     $('kicker').textContent = A.name;
-    if (deal.hint) $('hello').textContent = 'שלום ' + deal.hint + ', ההסכם שלנו מוכן לחתימה.';
+    if (deal.hint) $('hello').textContent = 'שלום ' + deal.hint.split(' ')[0] + ', ההסכם שלנו מוכן לחתימה.';
+    if (deal.hint && deal.hint.trim().split(/\s+/).length > 1) $('clientA').querySelector('[name="name"]').value = deal.hint.trim();
     document.title = A.name + ' | גיא ג׳רפי';
     show('app');
     buildPads(); drawPaper();

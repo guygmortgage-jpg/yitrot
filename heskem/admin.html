@@ -30,6 +30,13 @@ table.list th{color:var(--muted);font-weight:500}
 .chips label:has(input:checked){border-color:var(--purple);background:var(--soft);color:var(--deep);font-weight:500}
 .chips input{accent-color:var(--purple)}
 select.inp{appearance:auto}
+#pvOverlay{position:fixed;inset:0;z-index:50;background:rgba(30,15,40,.82);display:flex;flex-direction:column}
+#pvOverlay[hidden]{display:none}
+.pv-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--night);color:#fff;padding:10px 16px}
+.pv-bar b{font-size:16px}.pv-hint{font-size:13px;color:#e6d9ec;flex:1}
+.pv-scroll{flex:1;overflow:auto;padding:18px 0}
+#pvPages{display:flex;flex-direction:column;align-items:center;gap:16px;zoom:var(--pvz,1)}
+#pvPages .pg{box-shadow:0 10px 30px rgba(0,0,0,.35)}
 details.prev{margin-top:14px}
 details.prev summary{cursor:pointer;color:var(--purple);font-weight:600}
 details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
@@ -89,7 +96,7 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
       <h2><span class="n" id="nNotes">4</span>הערות ושם הלקוח</h2>
       <div class="grid" style="margin-top:10px">
         <label class="f full">הערות ותנאים מיוחדים לעסקה <small>(לא חובה. גובר על שאר ההסכם)</small><textarea class="inp" id="notes"></textarea></label>
-        <label class="f full">שם הלקוח לפתיחה <small>(לא חובה, רק לברכה "שלום ___")</small><input class="inp" id="hint" maxlength="40"></label>
+        <label class="f full">שם הלקוח המלא <small>(ייכנס להסכם מראש, והלקוח יוכל לתקן)</small><input class="inp" id="hint" maxlength="40"></label>
       </div>
       <details class="prev"><summary>איך זה ייראה בהסכם</summary><div class="paper doc" id="preview"></div></details>
     </section>
@@ -103,6 +110,7 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
     </section>
 
     <section class="card">
+      <button class="btn ghost block" id="previewBtn" type="button" style="margin-bottom:10px">👁️ תצוגה מקדימה של ההסכם</button>
       <button class="btn block" id="create">יצירת קישור ללקוח</button>
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div class="link-out" id="out" hidden>
@@ -125,5 +133,9 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
 <script src="content.js"></script>
 <script src="doc.js"></script>
 <script src="admin.js"></script>
+<div id="pvOverlay" hidden>
+  <div class="pv-bar"><b>תצוגה מקדימה – כך ייראה ההסכם</b><span class="pv-hint">השדות הריקים הם מה שהלקוח ימלא</span><button class="btn small" id="pvClose" type="button">סגירה</button></div>
+  <div class="pv-scroll"><div id="pvPages" dir="rtl"></div></div>
+</div>
 </body>
 </html>
