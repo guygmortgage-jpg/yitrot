@@ -34,7 +34,7 @@
     var fin = HS.applyDisc(full, dv, dt);
     return { type: type(), fee: fin, vat: +$('vat').value || 0, showTotal: $('showTotal').checked,
       listFee: dv > 0 ? full : 0, discVal: dv > 0 ? dv : 0, discType: dt, discKind: $('discKind').value, discWhy: $('discWhy').value.trim(),
-      advPct: +$('advPct').value, when2: $('when2').value,
+      advPct: +$('advPct').value, when2: $('when2').value, maxDays: +$('maxDays').value, need2: $('need2').checked,
       deals: type() === 'fee' ? ds : [], other: type() === 'fee' && otherOn ? $('other').value.trim() : '',
       notes: $('notes').value.trim(), hint: $('hint').value.trim(), guySig: guySig };
   }
@@ -48,6 +48,7 @@
     $('discKindWrap').style.display = hasD ? '' : 'none';
     $('discWhyWrap').hidden = !(hasD && $('discKind').value === 'free');
     $('when2Wrap').style.display = o.pc === 100 ? 'none' : '';
+    $('daysWrap').style.display = (fam || o.pc === 100 || o.when2 === 'approval') ? 'none' : '';
     if (!o.fee) { $('sum').innerHTML = 'מקלידים שכר טרחה ורואים כאן בדיוק מה ייכתב בהסכם.'; }
     else {
       var lines = [];
@@ -80,6 +81,7 @@
     (p.deals || []).forEach(function (d) { var c = $('deals').querySelector('input[value="' + d + '"]'); if (c) c.checked = true; });
     if (p.other) { $('deals').querySelector('input[value="אחר"]').checked = true; $('other').value = p.other; }
     set('notes', p.notes); set('hint', p.hint);
+    if (p.maxDays != null) set('maxDays', String(p.maxDays));
   }
   var pending = load('hs-pending');
   if (pending) {

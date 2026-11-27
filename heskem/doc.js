@@ -22,9 +22,9 @@ window.HS = (function () {
   var WHEN = {
     fee: {
       approval: ['ביום האישור העקרוני', 'ביום קבלת האישור העקרוני הראשון'],
-      signing: ['ביום החתימות בבנק', 'ביום החתימה על מסמכי ההלוואה מול נותן האשראי, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון'],
-      funds: ['בקבלת הכספים', 'ביום העברת כספי ההלוואה, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון'],
-      end: ['בסיום הליווי', 'בסיום הליווי, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון']
+      signing: ['ביום החתימות בבנק', 'ביום החתימה על מסמכי ההלוואה מול נותן האשראי'],
+      funds: ['בקבלת הכספים', 'ביום העברת כספי ההלוואה'],
+      end: ['בסיום הליווי', 'בסיום הליווי']
     },
     family: {
       before3: ['לפני המפגש השלישי', 'לפני תחילת המפגש השלישי'],
@@ -38,7 +38,8 @@ window.HS = (function () {
     var pc = deal.advPct == null || deal.advPct === '' ? 50 : Math.min(Math.max(+deal.advPct || 0, 0), 100);
     var w = WHEN[type][deal.when2] ? deal.when2 : (type === 'fee' ? 'approval' : 'before3');
     var list = +deal.listFee || 0;
-    return { type: type, fee: fee, vat: vat, pc: pc, adv: fee * pc / 100, bal: fee - fee * pc / 100, when2: w, whenText: WHEN[type][w][1], whenShort: WHEN[type][w][0],
+    var days = deal.maxDays == null || deal.maxDays === '' ? 60 : Math.max(+deal.maxDays || 0, 0);
+    return { type: type, fee: fee, vat: vat, pc: pc, adv: fee * pc / 100, bal: fee - fee * pc / 100, when2: w, whenText: WHEN[type][w][1] + (type === 'fee' && w !== 'approval' && days > 0 ? ', ולא יאוחר מ-' + days + ' יום מקבלת האישור העקרוני הראשון' : ''), days: days, whenShort: WHEN[type][w][0],
       list: list > fee ? list : 0, disc: list > fee ? list - fee : 0 };
   }
   /* discounts, same as in the price quote */
