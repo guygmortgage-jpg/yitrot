@@ -17,10 +17,59 @@ window.HS = (function () {
   var blank = '<span class="blank"></span>';
   function val(v) { return v ? esc(v) : blank; }
 
+  /* payment options, same as in the price quote */
+  var DEAL_TYPES = ['משכנתא לרכישה', 'מחזור משכנתא', 'משכנתא לבנייה עצמית', 'משכנתא הפוכה', 'איחוד הלוואות', 'הלוואה לכל מטרה', 'ייעוץ וליווי כלכלי'];
+  var WHEN = {
+    fee: {
+      approval: ['ביום האישור העקרוני', 'ביום קבלת האישור העקרוני הראשון'],
+      signing: ['ביום החתימות בבנק', 'ביום החתימה על מסמכי ההלוואה מול נותן האשראי, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון'],
+      funds: ['בקבלת הכספים', 'ביום העברת כספי ההלוואה, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון'],
+      end: ['בסיום הליווי', 'בסיום הליווי, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון']
+    },
+    family: {
+      s2: ['לפני המפגש השני', 'לפני תחילת המפגש השני'],
+      s3: ['לפני המפגש השלישי', 'לפני תחילת המפגש השלישי'],
+      s4: ['לפני המפגש הרביעי', 'לפני תחילת המפגש הרביעי']
+    }
+  };
+  function opts(deal) {
+    var type = deal.type === 'family' ? 'family' : 'fee';
+    var fee = +deal.fee || 0, vat = +deal.vat || 0;
+    var pc = deal.advPct == null || deal.advPct === '' ? 50 : Math.min(Math.max(+deal.advPct || 0, 0), 100);
+    var w = WHEN[type][deal.when2] ? deal.when2 : (type === 'fee' ? 'approval' : 's3');
+    var list = +deal.listFee || 0;
+    return { type: type, fee: fee, vat: vat, pc: pc, adv: fee * pc / 100, bal: fee - fee * pc / 100, when2: w, whenText: WHEN[type][w][1], whenShort: WHEN[type][w][0],
+      list: list > fee ? list : 0, disc: list > fee ? list - fee : 0 };
+  }
   function feeText(deal) {
-    var fee = +deal.fee || 0, total = fee * (1 + (+deal.vat || 0) / 100);
-    if (!fee) return blank + ' ₪ + מע״מ';
-    return '<b>' + money(fee) + ' ₪</b> + מע״מ' + (deal.showTotal ? ' (סה״כ <b>' + money(total) + ' ₪</b> כולל מע״מ)' : '');
+    var o = opts(deal);
+    if (!o.fee) return blank + ' ₪ + מע״מ';
+    return '<b>' + money(o.fee) + ' ₪</b> + מע״מ' + (deal.showTotal ? ' (סה״כ <b>' + money(o.fee * (1 + o.vat / 100)) + ' ₪</b> כולל מע״מ)' : '') +
+      (o.disc ? ', לאחר הנחה של <b>' + money(o.disc) + ' ₪</b> מהמחיר המלא (' + money(o.list) + ' ₪ + מע״מ)' : '');
+  }
+  function amt(n) { return money(n) + ' ₪ + מע״מ'; }
+  function advText(deal) {
+    var o = opts(deal), fam = o.type === 'family';
+    if (!o.pc) return fam ? 'לא ישולם סכום במעמד החתימה על הסכם זה.' : 'ללא מקדמה: לא ישולם סכום במעמד החתימה.';
+    var a = o.fee ? ' (' + amt(o.adv) + ')' : '';
+    if (o.pc === 100) return fam ? 'מלוא התמורה' + a + ' תשולם במעמד החתימה על הסכם זה.' : 'מלוא שכר הטרחה' + a + ' ישולם במעמד החתימה, כמקדמה וכדמי פתיחת תיק ועריכת מסמכים ("המקדמה").';
+    return fam ? o.pc + '% מהתמורה' + a + ' ישולמו במעמד החתימה על הסכם זה.' : o.pc + '% משכר הטרחה' + a + ' במעמד החתימה, כמקדמה וכדמי פתיחת תיק ועריכת מסמכים ("המקדמה").';
+  }
+  function balText(deal) {
+    var o = opts(deal), fam = o.type === 'family';
+    if (o.pc === 100) return '';
+    var a = o.fee ? ' (' + amt(o.bal) + ')' : '';
+    if (!o.pc) return (fam ? 'מלוא התמורה' + a + ' תשולם ' : 'מלוא שכר הטרחה' + a + ' ישולם ') + o.whenText + '.';
+    return (fam ? 'יתרת התמורה' + a + ' תשולם ' : 'היתרה' + a + ' ') + o.whenText + '.';
+  }
+  function dealsText(deal) {
+    var ds = (deal.deals || []).filter(function (x) { return DEAL_TYPES.indexOf(x) > -1; });
+    if (deal.other) ds.push(esc(deal.other));
+    if (!ds.length) return '';
+    return ' בהסכם זה: <b>' + (ds.length > 1 ? ds.slice(0, -1).join(', ') + ' ו' + ds[ds.length - 1] : ds[0]) + '</b>.';
+  }
+  function fill(s, deal) {
+    return s.replace('{FEE}', feeText(deal)).replace('{ADV}', advText(deal)).replace('{BAL}', balText(deal)).replace('{DEALS}', dealsText(deal));
   }
 
   function partyTable(title, rows) {
@@ -57,8 +106,8 @@ window.HS = (function () {
       if (t === 'recital') out.push({ k: t, html: '<p class="recital"><b>' + b[1] + '</b>&nbsp; ' + b[2] + '</p>' });
       else if (t === 'lead') out.push({ k: t, html: '<p class="lead">' + b[1] + '</p>' });
       else if (t === 'h') out.push({ k: t, html: '<h2 class="sec"><span>' + b[1] + '</span> ' + b[2] + '</h2>' });
-      else if (t === 'cl') out.push({ k: t, html: '<p class="cl"><span class="no">' + b[1] + '</span><span>' + b[2].replace('{FEE}', feeText(deal)) + '</span></p>' });
-      else if (t === 'si') out.push({ k: t, html: '<p class="si"><span class="no">' + b[1] + '</span><span>' + b[2] + '</span></p>' });
+      else if (t === 'cl') out.push({ k: t, html: '<p class="cl"><span class="no">' + b[1] + '</span><span>' + fill(b[2], deal) + '</span></p>' });
+      else if (t === 'si') { var st = fill(b[2], deal); if (st) out.push({ k: t, html: '<p class="si"><span class="no">' + b[1] + '</span><span>' + st + '</span></p>' }); }
       else if (t === 'notes') out.push({ k: t, html:
         '<h2 class="sec"><span>' + b[1] + '</span> ' + b[2] + '</h2>' +
         '<p class="small">סעיף זה ממולא בהתאם לעסקה הספציפית. במקרה של סתירה, האמור בו גובר על יתר הוראות ההסכם.</p>' +
@@ -231,6 +280,6 @@ window.HS = (function () {
   function validPhone(p) { return /^05\d{8}$/.test(String(p || '').replace(/\D/g, '')); }
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim()); }
 
-  return { call: call, render: render, paginate: paginate, makePdf: makePdf, blobToBase64: blobToBase64, pad: pad,
+  return { opts: opts, WHEN: WHEN, DEAL_TYPES: DEAL_TYPES, call: call, render: render, paginate: paginate, makePdf: makePdf, blobToBase64: blobToBase64, pad: pad,
     validId: validId, validPhone: validPhone, validEmail: validEmail, esc: esc, money: money, today: today, GUY: GUY };
 })();

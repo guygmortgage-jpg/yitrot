@@ -14,16 +14,46 @@
 
   /* price summary */
   function type() { return document.querySelector('input[name="type"]:checked').value; }
-  function sum() {
-    var f = +$('fee').value || 0, v = +$('vat').value || 0;
-    $('sum').innerHTML = f ? 'בהסכם יופיע: <b>' + HS.money(f) + ' ₪ + מע״מ</b>' + ($('showTotal').checked ? ' (סה״כ <b>' + HS.money(f * (1 + v / 100)) + ' ₪</b> כולל מע״מ)' : '') +
-      ' · מקדמה 50%: ' + HS.money(f / 2) + ' ₪ + מע״מ' : 'מקלידים שכר טרחה ורואים כאן איך זה ייראה בהסכם.';
+  $('deals').innerHTML = HS.DEAL_TYPES.concat(['אחר']).map(function (d) {
+    return '<label><input type="checkbox" value="' + d + '"> ' + d + '</label>';
+  }).join('');
+  function fillWhen() {
+    var W = HS.WHEN[type()], keep = $('when2').value;
+    $('when2').innerHTML = Object.keys(W).map(function (k, i) { return '<option value="' + k + '">' + W[k][0] + (i === (type() === 'fee' ? 0 : 1) ? ' (ברירת מחדל)' : '') + '</option>'; }).join('');
+    $('when2').value = W[keep] ? keep : (type() === 'fee' ? 'approval' : 's3');
   }
-  ['fee', 'vat', 'showTotal'].forEach(function (id) { $(id).addEventListener('input', sum); });
+  function deal() {
+    var ds = Array.prototype.filter.call($('deals').querySelectorAll('input:checked'), function (c) { return c.value !== 'אחר'; }).map(function (c) { return c.value; });
+    var otherOn = !!$('deals').querySelector('input[value="אחר"]:checked');
+    return { type: type(), fee: +$('fee').value || 0, vat: +$('vat').value || 0, showTotal: $('showTotal').checked,
+      listFee: $('hasDisc').checked ? (+$('listFee').value || 0) : 0, advPct: +$('advPct').value, when2: $('when2').value,
+      deals: type() === 'fee' ? ds : [], other: type() === 'fee' && otherOn ? $('other').value.trim() : '',
+      notes: $('notes').value.trim(), hint: $('hint').value.trim(), guySig: guySig };
+  }
+  function deal_() { return deal(); }
+  function sum() {
+    var d = deal(), o = HS.opts(d), fam = d.type === 'family';
+    $('dealCard').hidden = fam;
+    ['nPrice', 'nNotes', 'nSig'].forEach(function (id, i) { $(id).textContent = (fam ? 2 : 3) + i; });
+    $('other').hidden = !$('deals').querySelector('input[value="אחר"]:checked');
+    $('discWrap').hidden = !$('hasDisc').checked;
+    $('when2Wrap').style.display = o.pc === 100 ? 'none' : '';
+    if (!o.fee) { $('sum').innerHTML = 'מקלידים שכר טרחה ורואים כאן בדיוק מה ייכתב בהסכם.'; }
+    else {
+      var lines = ['שכר טרחה: <b>' + HS.money(o.fee) + ' ₪ + מע״מ</b> (' + HS.money(o.fee * (1 + o.vat / 100)) + ' ₪ כולל מע״מ)'];
+      if ($('hasDisc').checked) lines.push(o.disc ? 'הנחה: <b>' + HS.money(o.disc) + ' ₪</b> מתוך ' + HS.money(o.list) + ' ₪' : '<span style="color:var(--err)">המחיר המלא צריך להיות גבוה מהמחיר הסופי</span>');
+      lines.push(o.pc ? 'בחתימה: <b>' + HS.money(o.adv) + ' ₪ + מע״מ</b> (' + o.pc + '%)' : 'ללא מקדמה');
+      if (o.pc < 100) lines.push(o.whenShort + ': <b>' + HS.money(o.bal) + ' ₪ + מע״מ</b>');
+      $('sum').innerHTML = lines.join('<br>');
+    }
+    $('preview').innerHTML = HS.render(d, { clients: [{}] }).map(function (b) { return b.html; }).join('');
+  }
+  document.querySelector('#app').addEventListener('input', sum);
+  document.querySelector('#app').addEventListener('change', sum);
   document.querySelectorAll('input[name="type"]').forEach(function (r) {
-    r.addEventListener('change', function () { if (type() === 'family' && !$('fee').value) $('fee').value = 2900; sum(); });
+    r.addEventListener('change', function () { if (type() === 'family' && !$('fee').value) $('fee').value = 2900; fillWhen(); sum(); });
   });
-  sum();
+  fillWhen();
 
   /* Guy's signature, kept on this device */
   var guyPad = HS.pad($('guyPad'));
@@ -47,17 +77,20 @@
       .catch(function () { $('sigStatus').textContent = 'לא הצלחתי לשמור. נסו שוב.'; })
       .then(function () { $('saveSig').disabled = false; });
   });
-  HS.call('hsGetSig', KEY).then(function (s) { guySig = s || ''; showSig(); }).catch(function () { showSig(); });
+  HS.call('hsGetSig', KEY).then(function (s) { guySig = s || ''; showSig(); sum(); }).catch(function () { showSig(); });
   showSig();
+  sum();
 
   function setStatus(t, bad) { $('status').textContent = t; $('status').className = 'status' + (bad ? ' bad' : ''); }
 
   $('create').addEventListener('click', function () {
     var fee = +$('fee').value;
     if (!fee || fee < 100) { setStatus('חסר שכר טרחה.', true); $('fee').focus(); return; }
-    if (!guySig) { setStatus('קודם שומרים את החתימה הקבועה שלך (סעיף 3).', true); return; }
-    var deal = { type: type(), fee: fee, vat: +$('vat').value || 0, showTotal: $('showTotal').checked,
-      notes: $('notes').value.trim(), hint: $('hint').value.trim() };
+    if (!guySig) { setStatus('קודם שומרים את החתימה הקבועה שלך (למטה).', true); return; }
+    var deal = window.__deal = deal_();
+    if ($('hasDisc').checked && !(deal.listFee > deal.fee)) { setStatus('המחיר המלא לפני ההנחה צריך להיות גבוה מהמחיר הסופי.', true); $('listFee').focus(); return; }
+    if (deal.type === 'fee' && !deal.deals.length && !deal.other) { setStatus('סמנו לפחות סוג עסקה אחד.', true); return; }
+    delete deal.guySig;
     $('create').disabled = true; setStatus('יוצר קישור…');
     HS.call('hsCreate', KEY, deal).then(function (id) {
       var url = base + '?d=' + id;

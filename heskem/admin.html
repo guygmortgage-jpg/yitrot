@@ -25,6 +25,14 @@ table.list th{color:var(--muted);font-weight:500}
 .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px}
 .tag.ok{background:#e3f4ea;color:var(--ok)}
 .tag.wait{background:var(--soft);color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.chips label:has(input:checked){border-color:var(--purple);background:var(--soft);color:var(--deep);font-weight:500}
+.chips input{accent-color:var(--purple)}
+select.inp{appearance:auto}
+details.prev{margin-top:14px}
+details.prev summary{cursor:pointer;color:var(--purple);font-weight:600}
+details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
 </style>
 </head>
 <body>
@@ -54,20 +62,39 @@ table.list th{color:var(--muted);font-weight:500}
       </div>
     </section>
 
+    <section class="card" id="dealCard">
+      <h2><span class="n">2</span>סוג העסקה</h2>
+      <p class="hint">מה שמסמנים נכתב בהסכם (סעיף 1.4). אפשר לסמן כמה.</p>
+      <div class="chips" id="deals"></div>
+      <input class="inp" id="other" placeholder="אחר: כתבו כאן" maxlength="80" hidden style="margin-top:10px">
+    </section>
+
     <section class="card">
-      <h2><span class="n">2</span>מחיר והערות</h2>
+      <h2><span class="n" id="nPrice">3</span>מחיר ותשלום</h2>
       <div class="grid" style="margin-top:10px">
-        <label class="f">שכר טרחה לפני מע״מ (₪)<input class="inp" id="fee" type="number" inputmode="numeric" min="0" step="100"></label>
+        <label class="f">שכר טרחה סופי, לפני מע״מ (₪)<input class="inp" id="fee" type="number" inputmode="numeric" min="0" step="100"></label>
         <label class="f">מע״מ %<input class="inp" id="vat" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="18"></label>
+        <label class="check full"><input type="checkbox" id="hasDisc"> יש הנחה</label>
+        <label class="f full" id="discWrap" hidden>מחיר מלא לפני ההנחה, לפני מע״מ (₪) <small>(בהסכם ייכתב כמה הנחה קיבל)</small><input class="inp" id="listFee" type="number" inputmode="numeric" min="0" step="100"></label>
+        <label class="f">מקדמה בחתימה %
+          <select class="inp" id="advPct"><option value="50" selected>50% (ברירת מחדל)</option><option value="0">ללא מקדמה</option><option value="30">30%</option><option value="40">40%</option><option value="60">60%</option><option value="100">100% מראש</option></select></label>
+        <label class="f" id="when2Wrap">התשלום השני<select class="inp" id="when2"></select></label>
         <label class="check full"><input type="checkbox" id="showTotal" checked> להציג בהסכם גם את הסה״כ כולל מע״מ</label>
         <div class="sum full" id="sum"></div>
-        <label class="f full">הערות ותנאים מיוחדים לעסקה <small>(הנחה, מועד תשלום אחר וכו׳. גובר על שאר ההסכם)</small><textarea class="inp" id="notes"></textarea></label>
-        <label class="f full">שם הלקוח לפתיחה <small>(לא חובה, רק לברכה "שלום ___")</small><input class="inp" id="hint" maxlength="40"></label>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="n">3</span>החתימה שלך</h2>
+      <h2><span class="n" id="nNotes">4</span>הערות ושם הלקוח</h2>
+      <div class="grid" style="margin-top:10px">
+        <label class="f full">הערות ותנאים מיוחדים לעסקה <small>(לא חובה. גובר על שאר ההסכם)</small><textarea class="inp" id="notes"></textarea></label>
+        <label class="f full">שם הלקוח לפתיחה <small>(לא חובה, רק לברכה "שלום ___")</small><input class="inp" id="hint" maxlength="40"></label>
+      </div>
+      <details class="prev"><summary>איך זה ייראה בהסכם</summary><div class="paper doc" id="preview"></div></details>
+    </section>
+
+    <section class="card">
+      <h2><span class="n" id="nSig">5</span>החתימה שלך</h2>
       <p class="hint">חותמים פעם אחת ושומרים. מאותו רגע החתימה שלך נכנסת קבוע לכל הסכם, מכל מכשיר.</p>
       <div class="padbox"><div class="ph"><span>חתימת היועץ</span><span class="row-btns"><button type="button" class="btn ghost small" id="clearGuy">ניקוי</button></span></div>
         <canvas id="guyPad" aria-label="חתימת היועץ"></canvas><div class="base" id="guyBase">חתמו כאן</div></div>
