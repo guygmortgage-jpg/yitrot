@@ -135,7 +135,7 @@ window.HS = (function () {
       else if (t === 'apx-foot') out.push({ k: t, html: '<p class="small">' + b[1] + '</p>' });
       else if (t === 'apx-end') out.push({ k: t, html: '<div class="apx-end"><b>' + b[1] + '</b>' + (b[2] ? '<span>' + b[2] + '</span>' : '') + '</div>' });
       else if (t === 'ack') out.push({ k: t, html: '<div class="ack"><b>קראנו והבנו:</b>' + clients.map(function (c, i) {
-        return '<span class="ack-c">' + val(c.name) + (sigs[i] ? '<img src="' + sigs[i] + '" alt="">' : '') + '</span>';
+        return '<span class="ack-c">' + val(c.name) + (sigs[i] ? '<img src="' + sigs[i] + '" alt="">' : '<span class="blank" style="min-width:120px" title="חתימה"></span>') + '</span>';
       }).join('') + '</div>' });
     });
     return out;
