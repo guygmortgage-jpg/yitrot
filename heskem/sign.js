@@ -60,7 +60,7 @@
       if (!HS.validId(f('id').value)) mark(f('id'), 'מספר תעודת זהות תקין' + who);
       if (!HS.validPhone(f('phone').value)) mark(f('phone'), 'טלפון נייד (10 ספרות)' + who);
       var em = f('email').value.trim();
-      if ((i === 0 || em) && !HS.validEmail(em)) mark(f('email'), 'כתובת דוא״ל תקינה' + who);
+      if (em && !HS.validEmail(em)) mark(f('email'), 'כתובת דוא״ל תקינה' + who);
     });
     pads.forEach(function (p, i) { if (p.empty() || p.tooShort()) bad.push('חתימה' + (pads.length > 1 ? (i ? ' של הלקוח/ה הנוסף/ת' : ' של הלקוח/ה הראשון/ה') : '')); });
     if (deal.need2 && !$('twoClients').checked) bad.push('פרטים וחתימה של הלקוח/ה הנוסף/ת');
@@ -111,8 +111,15 @@
     deal = d;
     var A = window.AGREEMENTS[deal.type] || window.AGREEMENTS.fee;
     $('kicker').textContent = A.name;
-    if (deal.hint) $('hello').textContent = 'שלום ' + deal.hint.split(' ')[0] + ', ההסכם שלנו מוכן לחתימה.';
-    if (deal.hint && deal.hint.trim().split(/\s+/).length > 1) $('clientA').querySelector('[name="name"]').value = deal.hint.trim();
+    var firsts = [deal.hint, deal.hint2].filter(Boolean).map(function (n) { return String(n).trim().split(' ')[0]; });
+    if (firsts.length) $('hello').textContent = 'שלום ' + firsts.join(' ו') + ', ההסכם שלנו מוכן לחתימה.';
+    if (deal.hint) $('clientA').querySelector('[name="name"]').value = String(deal.hint).trim();
+    if (deal.hint2) {
+      $('twoClients').checked = true; $('clientB').hidden = false;
+      $('clientB').querySelector('[name="name"]').value = String(deal.hint2).trim();
+    }
+    var sh = HS.summaryHtml(deal);
+    if (sh) { $('sumCard').innerHTML = sh; $('sumCard').hidden = false; }
     document.title = A.name + ' | גיא ג׳רפי';
     if (deal.need2) {
       $('twoClients').checked = true; $('twoClients').disabled = true; $('clientB').hidden = false;
@@ -125,7 +132,7 @@
 
   if (DEMO) {
     start({ type: params.get('t') === 'family' ? 'family' : 'fee', fee: +params.get('f') || 7500, vat: 18, showTotal: true,
-      notes: params.get('n') || '', hint: params.get('h') || '', guySig: '', need2: params.get('two') === '1' });
+      notes: params.get('n') || '', hint: params.get('h') || '', hint2: params.get('h2') || '', guySig: '', need2: params.get('two') === '1' });
   } else if (!/^[a-f0-9]{16,40}$/.test(dealId)) {
     message('🔗', 'הקישור לא שלם', 'נראה שהקישור נחתך בהעתקה. בקשו ממני לשלוח אותו שוב.');
   } else {

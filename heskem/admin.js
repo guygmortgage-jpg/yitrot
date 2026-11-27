@@ -36,7 +36,7 @@
       listFee: dv > 0 ? full : 0, discVal: dv > 0 ? dv : 0, discType: dt, discKind: $('discKind').value, discWhy: $('discWhy').value.trim(),
       advPct: +$('advPct').value, when2: $('when2').value, maxDays: +$('maxDays').value, need2: $('need2').checked,
       deals: type() === 'fee' ? ds : [], other: type() === 'fee' && otherOn ? $('other').value.trim() : '',
-      notes: $('notes').value.trim(), hint: $('hint').value.trim(), guySig: guySig };
+      notes: $('notes').value.trim(), hint: $('hint').value.trim(), hint2: $('hint2').value.trim(), guySig: guySig };
   }
   function deal_() { return deal(); }
   function sum() {
@@ -54,11 +54,11 @@
       var lines = [];
       if (o.disc) lines.push('מחיר מלא: ' + HS.money(o.list) + ' ₪ · ' + HS.discLabel(d) + ': <b>−' + HS.money(o.disc) + ' ₪</b>');
       lines.push((o.disc ? 'אחרי הנחה: ' : 'שכר טרחה: ') + '<b>' + HS.money(o.fee) + ' ₪ + מע״מ</b> (' + HS.money(o.fee * (1 + o.vat / 100)) + ' ₪ כולל מע״מ)');
-      lines.push(o.pc ? 'בחתימה: <b>' + HS.money(o.adv) + ' ₪ + מע״מ</b> (' + o.pc + '%)' : 'ללא מקדמה');
-      if (o.pc < 100) lines.push(o.whenShort + ': <b>' + HS.money(o.bal) + ' ₪ + מע״מ</b>');
+      lines.push(o.pc ? 'בחתימה (' + o.pc + '%): <b>' + HS.money(o.adv) + ' ₪ + מע״מ</b> (' + HS.money(o.adv * (1 + o.vat / 100)) + ' ₪ כולל מע״מ)' : 'ללא מקדמה');
+      if (o.pc < 100) lines.push(o.whenShort + ': <b>' + HS.money(o.bal) + ' ₪ + מע״מ</b> (' + HS.money(o.bal * (1 + o.vat / 100)) + ' ₪ כולל מע״מ)');
       $('sum').innerHTML = lines.join('<br>');
     }
-    $('preview').innerHTML = HS.render(d, { clients: [{}] }).map(function (b) { return b.html; }).join('');
+    $('preview').innerHTML = HS.render(d, { clients: d.hint2 ? [{ name: d.hint }, { name: d.hint2 }] : [{ name: d.hint }] }).map(function (b) { return b.html; }).join('');
   }
   document.querySelector('#app').addEventListener('input', sum);
   document.querySelector('#app').addEventListener('change', sum);
@@ -80,7 +80,7 @@
     if (p.when2 && HS.WHEN[type()][p.when2]) $('when2').value = p.when2;
     (p.deals || []).forEach(function (d) { var c = $('deals').querySelector('input[value="' + d + '"]'); if (c) c.checked = true; });
     if (p.other) { $('deals').querySelector('input[value="אחר"]').checked = true; $('other').value = p.other; }
-    set('notes', p.notes); set('hint', p.hint);
+    set('notes', p.notes); set('hint', p.hint); set('hint2', p.hint2);
     if (p.maxDays != null) set('maxDays', String(p.maxDays));
   }
   var pending = load('hs-pending');
@@ -131,7 +131,8 @@
       var url = base + '?d=' + id;
       $('link').textContent = url;
       $('open').href = url;
-      var text = (deal.hint ? 'היי ' + deal.hint.split(' ')[0] + ', ' : 'היי, ') + 'מצרף את ההסכם שלנו לחתימה דיגיטלית. ממלאים שם, ת״ז ונייד, קוראים וחותמים באצבע. זה לוקח 2 דקות:\n' + url;
+      var firsts = [deal.hint, deal.hint2].filter(Boolean).map(function (n) { return n.split(' ')[0]; });
+      var text = (firsts.length ? 'היי ' + firsts.join(' ו') + ', ' : 'היי, ') + 'מצרף את ההסכם שלנו לחתימה דיגיטלית. ממלאים שם, ת״ז ונייד, קוראים וחותמים באצבע. זה לוקח 2 דקות:\n' + url;
       $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
       $('out').hidden = false;
       setStatus('הקישור מוכן. אפשר לשלוח ללקוח.');
@@ -148,7 +149,7 @@
     $('pvOverlay').hidden = false; document.body.style.overflow = 'hidden';
     var z = Math.min(1, (window.innerWidth - 20) / 794);
     $('pvPages').style.setProperty('--pvz', z);
-    HS.paginate($('pvPages'), HS.render(d, { clients: [{ name: name }], date: HS.today() }), 'תצוגה מקדימה');
+    HS.paginate($('pvPages'), HS.render(d, { clients: d.hint2 ? [{ name: name }, { name: d.hint2 }] : [{ name: name }], date: HS.today() }), 'תצוגה מקדימה');
   });
   $('pvClose').addEventListener('click', function () { $('pvOverlay').hidden = true; document.body.style.overflow = ''; });
 

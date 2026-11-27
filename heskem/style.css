@@ -26,6 +26,9 @@ a{color:var(--purple)}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .hero h1{font-size:28px;line-height:1.15;color:var(--night);font-weight:600;margin:6px 0 8px}
 .hero p{color:var(--muted)}
+.sum-card{background:#fff;border-radius:18px;padding:12px 16px;margin-top:12px;box-shadow:0 8px 24px rgba(46,19,56,.07);font-size:15px;line-height:1.7}
+.sum-card b{color:var(--night)}
+.sum-card .t{font-weight:700;color:var(--purple);margin-bottom:2px}
 .steps-mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .steps-mini span{background:#fff;border-radius:999px;padding:5px 14px;font-size:14px;color:var(--deep);box-shadow:0 4px 14px rgba(46,19,56,.06)}
 .steps-mini b{color:var(--purple)}

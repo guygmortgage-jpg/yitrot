@@ -55,16 +55,17 @@ window.HS = (function () {
     return '<b>' + money(o.fee) + ' ₪</b> + מע״מ' + (deal.showTotal ? ' (סה״כ <b>' + money(o.fee * (1 + o.vat / 100)) + ' ₪</b> כולל מע״מ)' : '') +
       (o.disc ? ', לאחר ' + discLabel(deal) + ' של <b>' + (deal.discType === 'pct' && deal.discVal ? deal.discVal + '% (' + money(o.disc) + ' ₪)' : money(o.disc) + ' ₪') + '</b> מהמחיר המלא (' + money(o.list) + ' ₪ + מע״מ)' : '');
   }
-  function amt(n) { return money(n) + ' ₪ + מע״מ'; }
+  var VATP = 18;
+  function amt(n) { return money(n) + ' ₪ + מע״מ, סה״כ ' + money(n * (1 + VATP / 100)) + ' ₪ כולל מע״מ'; }
   function advText(deal) {
-    var o = opts(deal), fam = o.type === 'family';
+    var o = opts(deal), fam = o.type === 'family'; VATP = o.vat;
     if (!o.pc) return fam ? 'לא ישולם סכום במעמד החתימה על הסכם זה.' : 'ללא מקדמה: לא ישולם סכום במעמד החתימה.';
     var a = o.fee ? ' (' + amt(o.adv) + ')' : '';
     if (o.pc === 100) return fam ? 'מלוא התמורה' + a + ' תשולם במעמד החתימה על הסכם זה.' : 'מלוא שכר הטרחה' + a + ' ישולם במעמד החתימה, כמקדמה וכדמי פתיחת תיק ועריכת מסמכים ("המקדמה").';
     return fam ? o.pc + '% מהתמורה' + a + ' ישולמו במעמד החתימה על הסכם זה.' : o.pc + '% משכר הטרחה' + a + ' במעמד החתימה, כמקדמה וכדמי פתיחת תיק ועריכת מסמכים ("המקדמה").';
   }
   function balText(deal) {
-    var o = opts(deal), fam = o.type === 'family';
+    var o = opts(deal), fam = o.type === 'family'; VATP = o.vat;
     if (o.pc === 100) return '';
     var a = o.fee ? ' (' + amt(o.bal) + ')' : '';
     if (!o.pc) return (fam ? 'מלוא התמורה' + a + ' תשולם ' : 'מלוא שכר הטרחה' + a + ' ישולם ') + o.whenText + '.';
@@ -288,6 +289,18 @@ window.HS = (function () {
   function validPhone(p) { return /^05\d{8}$/.test(String(p || '').replace(/\D/g, '')); }
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim()); }
 
-  return { applyDisc: applyDisc, discLabel: discLabel, opts: opts, WHEN: WHEN, DEAL_TYPES: DEAL_TYPES, call: call, render: render, paginate: paginate, makePdf: makePdf, blobToBase64: blobToBase64, pad: pad,
+  /* short summary for the client: price, discount, payments (with and without VAT) */
+  function summaryHtml(deal) {
+    var o = opts(deal); if (!o.fee) return '';
+    var inc = function (n) { return money(n * (1 + o.vat / 100)); };
+    var L = ['<div class="t">סיכום ההסכם</div>'];
+    if (o.disc) L.push('מחיר מלא: ' + money(o.list) + ' ₪ + מע״מ · ' + discLabel(deal) + ': ' + money(o.disc) + ' ₪');
+    L.push('שכר טרחה: <b>' + money(o.fee) + ' ₪ + מע״מ</b> (סה״כ <b>' + inc(o.fee) + ' ₪</b> כולל מע״מ)');
+    if (o.pc) L.push((o.pc === 100 ? 'הכל בחתימה' : 'בחתימה (' + o.pc + '%)') + ': ' + money(o.adv) + ' ₪ + מע״מ (' + inc(o.adv) + ' ₪ כולל מע״מ)');
+    else L.push('ללא מקדמה בחתימה');
+    if (o.pc < 100) L.push(o.whenShort + ': ' + money(o.bal) + ' ₪ + מע״מ (' + inc(o.bal) + ' ₪ כולל מע״מ)');
+    return L.join('<br>');
+  }
+  return { summaryHtml: summaryHtml, applyDisc: applyDisc, discLabel: discLabel, opts: opts, WHEN: WHEN, DEAL_TYPES: DEAL_TYPES, call: call, render: render, paginate: paginate, makePdf: makePdf, blobToBase64: blobToBase64, pad: pad,
     validId: validId, validPhone: validPhone, validEmail: validEmail, esc: esc, money: money, today: today, GUY: GUY };
 })();
