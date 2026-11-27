@@ -95,7 +95,7 @@ window.HS = (function () {
       partyTable(GUY.biz, [['ת״ז / ע.מ.', GUY.id], ['נייד', GUY.phone], ['דוא״ל', GUY.email, 1]]) +
       '<p class="hl">(להלן: <b>"היועץ"</b>)</p><p class="between">לבין:</p>' +
       clients.map(function (c, i) {
-        var rows = [['שם מלא', val(c.name)], ['ת״ז', val(c.id)], ['נייד', val(c.phone)]];
+        var rows = [['שם מלא', val(c.name)], ['ת״ז', val(c.id)], ['נייד', val(c.phone)], ['דוא״ל', val(c.email)]];
         if (i === 0 && form && form.address) rows.push(['כתובת', esc(form.address), 1]);
         return partyTable(clients.length > 1 ? (i ? 'לקוח ב׳' : 'לקוח א׳') : 'הלקוח', rows);
       }).join('') +
@@ -248,12 +248,12 @@ window.HS = (function () {
       var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
       len += Math.hypot(p.x - last.x, p.y - last.y); last = p;
     });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { canvas.addEventListener(ev, function () { drawing = false; }); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { canvas.addEventListener(ev, function () { if (drawing) { drawing = false; canvas.dispatchEvent(new Event('sigdone')); } }); });
     var ro = window.ResizeObserver ? new ResizeObserver(function () { size(); }) : null;
     if (ro) ro.observe(canvas); else window.addEventListener('resize', size);
     size();
     return {
-      clear: function () { strokes = 0; len = 0; ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.dispatchEvent(new Event('sigchange')); },
+      clear: function () { strokes = 0; len = 0; ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.dispatchEvent(new Event('sigchange')); canvas.dispatchEvent(new Event('sigdone')); },
       empty: function () { return strokes === 0; },
       tooShort: function () { return len < 60; },
       /* trimmed PNG of the ink only */

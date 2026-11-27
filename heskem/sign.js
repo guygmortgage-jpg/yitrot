@@ -17,7 +17,7 @@
     if ($('twoClients').checked) groups.push($('clientB'));
     return groups.map(function (g) {
       var o = {};
-      ['name', 'id', 'phone'].forEach(function (k) { o[k] = g.querySelector('[name="' + k + '"]').value.trim(); });
+      ['name', 'id', 'phone', 'email'].forEach(function (k) { o[k] = g.querySelector('[name="' + k + '"]').value.trim(); });
       o.id = o.id.replace(/\D/g, '');
       return o;
     });
@@ -26,13 +26,13 @@
     return {
       clients: clientsFromForm(),
       address: $('address').value.trim(),
-      date: withSigs ? HS.today() : '',
-      sigs: withSigs ? pads.map(function (p) { return p.data(); }) : []
+      date: HS.today(),
+      sigs: pads.map(function (p) { return p.empty() ? null : p.data(); })
     };
   }
 
   function drawPaper() {
-    $('paper').innerHTML = HS.render(deal, formData(false)).map(function (b) { return b.html; }).join('');
+    $('paper').innerHTML = HS.render(deal, formData()).map(function (b) { return b.html; }).join('');
   }
 
   function buildPads() {
@@ -41,7 +41,7 @@
       return '<div class="padbox"><div class="ph"><span>' + n + '</span><button type="button" class="btn ghost small" data-clear="' + i + '">ניקוי</button></div>' +
         '<canvas aria-label="' + n + '"></canvas><div class="base">חתמו כאן</div></div>';
     }).join('');
-    pads = Array.prototype.map.call($('pads').querySelectorAll('canvas'), function (c) { return HS.pad(c); });
+    pads = Array.prototype.map.call($('pads').querySelectorAll('canvas'), function (c) { c.addEventListener('sigdone', drawPaper); return HS.pad(c); });
     $('pads').querySelectorAll('[data-clear]').forEach(function (b) {
       b.addEventListener('click', function () { pads[+b.dataset.clear].clear(); });
     });
@@ -59,6 +59,8 @@
       if (f('name').value.trim().split(/\s+/).length < 2) mark(f('name'), 'שם מלא, פרטי ומשפחה' + who);
       if (!HS.validId(f('id').value)) mark(f('id'), 'מספר תעודת זהות תקין' + who);
       if (!HS.validPhone(f('phone').value)) mark(f('phone'), 'טלפון נייד (10 ספרות)' + who);
+      var em = f('email').value.trim();
+      if ((i === 0 || em) && !HS.validEmail(em)) mark(f('email'), 'כתובת דוא״ל תקינה' + who);
     });
     pads.forEach(function (p, i) { if (p.empty() || p.tooShort()) bad.push('חתימה' + (pads.length > 1 ? (i ? ' של הלקוח/ה הנוסף/ת' : ' של הלקוח/ה הראשון/ה') : '')); });
     if (!$('agree').checked) bad.push('סימון ✓ שקראתם והסכמתם');
@@ -81,7 +83,7 @@
     var btn = $('send');
     btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> שולח את ההסכם…';
     setStatus('מכין את ההסכם החתום. זה לוקח כמה שניות, אל תסגרו את הדף.');
-    var form = formData(true), blob;
+    var form = formData(), blob;
     HS.makePdf(deal, form, 'נחתם דיגיטלית ' + form.date + ' ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }) + (dealId ? ' · מזהה ' + dealId.slice(0, 8) : ''))
       .then(function (b) { blob = b; return HS.blobToBase64(b); })
       .then(function (b64) {
@@ -93,6 +95,7 @@
         $('dl').href = url;
         $('dl').download = 'הסכם חתום - ' + form.clients.map(function (c) { return c.name; }).join(' ו') + '.pdf';
         if (r && r.demo) $('doneText').textContent = 'מצב בדיקה: ההסכם לא נשלח.';
+        else if (r && r.mailed === false) $('doneText').textContent = 'ההסכם נחתם והגיע אליי. כדאי לשמור עותק אצלכם:';
         show('done');
       })
       .catch(function (err) {
