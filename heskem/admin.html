@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>הכנת הסכם לחתימה | גיא ג׳רפי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.seg label:has(input:checked){border-color:var(--purple);background:var(--mist)}
+.seg input{accent-color:var(--purple);margin-top:4px}
+.seg b{display:block;color:var(--night)}
+.seg small{color:var(--muted)}
+.sum{background:var(--soft);border-radius:14px;padding:10px 14px;color:var(--deep);font-size:15px}
+.link-out{display:flex;flex-direction:column;gap:10px}
+.link-box{direction:ltr;text-align:left;background:var(--silver-mist);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere;user-select:all}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px}
+table.list{width:100%;border-collapse:collapse;font-size:14px}
+table.list td,table.list th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+table.list th{color:var(--muted);font-weight:500}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px}
+.tag.ok{background:#e3f4ea;color:var(--ok)}
+.tag.wait{background:var(--soft);color:var(--deep)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>גיא ג׳רפי</b><span>הכנת הסכם לחתימה דיגיטלית</span></div>
+    <img class="logo" src="assets/logo.jpg" alt="">
+  </header>
+
+  <div id="nokey" class="card box-msg" hidden>
+    <div class="big">🔒</div><h2>הדף הזה לשימוש גיא בלבד</h2>
+    <p>פתחו אותו מהקישור האישי שקיבלתם.</p>
+  </div>
+
+  <div id="app" hidden>
+    <section class="hero">
+      <div class="kicker">לשימוש גיא בלבד</div>
+      <h1>הסכם חדש לחתימה</h1>
+      <p>ממלאים כאן, שולחים ללקוח קישור, והוא חותם מהטלפון או מהמחשב. ההסכם החתום מגיע אליך למייל עם כל הפרטים.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">1</span>איזה הסכם</h2>
+      <div class="seg" style="margin-top:10px">
+        <label><input type="radio" name="type" value="fee" checked><span><b>ייעוץ וליווי פיננסי</b><small>משכנתא, מחזור, איחוד, הלוואה</small></span></label>
+        <label><input type="radio" name="type" value="family"><span><b>ליווי כלכלי למשפחה</b><small>4 מפגשים</small></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span>מחיר והערות</h2>
+      <div class="grid" style="margin-top:10px">
+        <label class="f">שכר טרחה לפני מע״מ (₪)<input class="inp" id="fee" type="number" inputmode="numeric" min="0" step="100"></label>
+        <label class="f">מע״מ %<input class="inp" id="vat" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="18"></label>
+        <label class="check full"><input type="checkbox" id="showTotal" checked> להציג בהסכם גם את הסה״כ כולל מע״מ</label>
+        <div class="sum full" id="sum"></div>
+        <label class="f full">הערות ותנאים מיוחדים לעסקה <small>(הנחה, מועד תשלום אחר וכו׳. גובר על שאר ההסכם)</small><textarea class="inp" id="notes"></textarea></label>
+        <label class="f full">שם הלקוח לפתיחה <small>(לא חובה, רק לברכה "שלום ___")</small><input class="inp" id="hint" maxlength="40"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span>החתימה שלך</h2>
+      <p class="hint">חותמים פעם אחת ושומרים. מאותו רגע החתימה שלך נכנסת קבוע לכל הסכם, מכל מכשיר.</p>
+      <div class="padbox"><div class="ph"><span>חתימת היועץ</span><span class="row-btns"><button type="button" class="btn ghost small" id="clearGuy">ניקוי</button></span></div>
+        <canvas id="guyPad" aria-label="חתימת היועץ"></canvas><div class="base" id="guyBase">חתמו כאן</div></div>
+      <img id="guySaved" alt="החתימה השמורה" style="display:none;max-height:80px;margin:8px auto 0">
+    </section>
+
+    <section class="card">
+      <button class="btn block" id="create">יצירת קישור ללקוח</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="link-out" id="out" hidden>
+        <div class="link-box" id="link"></div>
+        <div class="row-btns">
+          <button class="btn small" id="copy" type="button">העתקת הקישור</button>
+          <a class="btn wa small" id="wa" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+          <a class="btn ghost small" id="open" target="_blank" rel="noopener">פתיחה לבדיקה</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>הסכמים אחרונים <button class="btn ghost small" id="refresh" type="button" style="margin-inline-start:auto">רענון</button></h2>
+      <div id="list" class="hint">טוען…</div>
+    </section>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="doc.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

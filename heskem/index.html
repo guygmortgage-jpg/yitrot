@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>חתימה על הסכם | גיא ג׳רפי</title>
+<meta property="og:title" content="ההסכם שלנו מוכן לחתימה">
+<meta property="og:description" content="גיא ג׳רפי · ייעוץ משכנתאות ופיננסים">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>גיא ג׳רפי</b><span>ייעוץ משכנתאות ופיננסים</span></div>
+    <div class="member"><span>חבר ב</span><img src="assets/hfca.png" alt="התאחדות יועצי המשכנתאות"></div>
+    <img class="logo" src="assets/logo.jpg" alt="לוגו גיא ג׳רפי">
+  </header>
+
+  <div id="loading" class="card box-msg"><p>טוען את ההסכם…</p></div>
+
+  <div id="app" hidden>
+    <section class="hero">
+      <div class="kicker" id="kicker">הסכם לחתימה</div>
+      <h1 id="hello">ההסכם שלנו מוכן לחתימה.</h1>
+      <p>שלושה צעדים קצרים. בסוף ההסכם החתום מגיע אליי, ואתם יכולים לשמור עותק.</p>
+      <div class="steps-mini"><span><b>1</b> ממלאים פרטים</span><span><b>2</b> קוראים את ההסכם</span><span><b>3</b> חותמים</span></div>
+    </section>
+
+    <form id="form" novalidate>
+      <section class="card">
+        <h2><span class="n">1</span>הפרטים שלכם</h2>
+        <p class="hint">כפי שמופיעים בתעודת הזהות.</p>
+        <div class="grid" id="clientA">
+          <label class="f">שם מלא<input class="inp" name="name" autocomplete="name" required></label>
+          <label class="f">מספר תעודת זהות<input class="inp" name="id" inputmode="numeric" autocomplete="off" required></label>
+          <label class="f">טלפון נייד<input class="inp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <label class="f">כתובת מגורים <small>(לא חובה)</small><input class="inp" id="address" autocomplete="street-address"></label>
+          <label class="check full"><input type="checkbox" id="twoClients"> חותמים שניים (בן/בת זוג או לווה נוסף)</label>
+        </div>
+        <div class="grid" id="clientB" hidden style="margin-top:6px">
+          <div class="who">לקוח/ה נוסף/ת</div>
+          <label class="f">שם מלא<input class="inp" name="name" autocomplete="off"></label>
+          <label class="f">מספר תעודת זהות<input class="inp" name="id" inputmode="numeric" autocomplete="off"></label>
+          <label class="f">טלפון נייד<input class="inp" name="phone" type="tel" inputmode="tel" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">2</span>ההסכם</h2>
+        <p class="hint">הפרטים שמילאתם נכנסים להסכם אוטומטית. כדאי לקרוא עד הסוף, כולל הנספח.</p>
+        <div class="paper doc" id="paper"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">3</span>חתימה</h2>
+        <p class="hint">חותמים בתוך המסגרת, עם האצבע או עם העכבר.</p>
+        <div class="pads" id="pads"></div>
+        <label class="check" style="margin-top:16px"><input type="checkbox" id="agree"> <span>קראתי את ההסכם ואת הנספח, הבנתי אותם ואני מסכים/ה לתנאים. ידוע לי שחתימה דיגיטלית מחייבת כמו חתימה על נייר.</span></label>
+        <div style="margin-top:16px"><button class="btn block" id="send" type="submit">חתימה ושליחת ההסכם</button></div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </section>
+    </form>
+  </div>
+
+  <div id="done" class="card box-msg" hidden>
+    <div class="big">✅</div>
+    <h2>תודה! ההסכם נחתם.</h2>
+    <p id="doneText">ההסכם החתום הגיע אליי. כדאי לשמור עותק אצלכם:</p>
+    <p style="margin-top:16px"><a class="btn ghost" id="dl" download="הסכם חתום.pdf">להורדת ההסכם החתום</a></p>
+    <p class="foot-note">שאלה? אני זמין בוואטסאפ: <a href="https://wa.me/972528907598">052-8907598</a></p>
+  </div>
+
+  <div id="msg" class="card box-msg" hidden></div>
+  <p class="foot-note">גיא ג׳רפי · ייעוץ משכנתאות ופיננסים · 052-8907598</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="content.js"></script>
+<script src="doc.js"></script>
+<script src="sign.js"></script>
+</body>
+</html>
