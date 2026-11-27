@@ -72,10 +72,11 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
     <section class="card">
       <h2><span class="n" id="nPrice">3</span>מחיר ותשלום</h2>
       <div class="grid" style="margin-top:10px">
-        <label class="f">שכר טרחה סופי, לפני מע״מ (₪)<input class="inp" id="fee" type="number" inputmode="numeric" min="0" step="100"></label>
+        <label class="f">שכר טרחה מלא, לפני מע״מ (₪)<input class="inp" id="fee" type="number" inputmode="numeric" min="0" step="100"></label>
         <label class="f">מע״מ %<input class="inp" id="vat" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="18"></label>
-        <label class="check full"><input type="checkbox" id="hasDisc"> יש הנחה</label>
-        <label class="f full" id="discWrap" hidden>מחיר מלא לפני ההנחה, לפני מע״מ (₪) <small>(בהסכם ייכתב כמה הנחה קיבל)</small><input class="inp" id="listFee" type="number" inputmode="numeric" min="0" step="100"></label>
+        <label class="f">הנחה <small>(0 = בלי הנחה)</small><span style="display:flex;gap:8px"><input class="inp" id="discVal" type="number" inputmode="decimal" min="0" step="5" value="0"><select class="inp" id="discType" style="width:90px;flex:none"><option value="pct">%</option><option value="ils">₪</option></select></span></label>
+        <label class="f" id="discKindWrap">סוג ההנחה<select class="inp" id="discKind"><option value="mil">הנחת מילואים</option><option value="sec">הנחה לשוטרים וכוחות הביטחון</option><option value="free">הנחה אחרת (מלל חופשי)</option></select></label>
+        <label class="f full" id="discWhyWrap" hidden>סיבת ההנחה <small>(תיכתב בהסכם)</small><input class="inp" id="discWhy" maxlength="60" placeholder="למשל: לקוח חוזר"></label>
         <label class="f">מקדמה בחתימה %
           <select class="inp" id="advPct"><option value="50" selected>50% (ברירת מחדל)</option><option value="0">ללא מקדמה</option><option value="30">30%</option><option value="40">40%</option><option value="60">60%</option><option value="100">100% מראש</option></select></label>
         <label class="f" id="when2Wrap">התשלום השני<select class="inp" id="when2"></select></label>

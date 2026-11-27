@@ -41,11 +41,18 @@ window.HS = (function () {
     return { type: type, fee: fee, vat: vat, pc: pc, adv: fee * pc / 100, bal: fee - fee * pc / 100, when2: w, whenText: WHEN[type][w][1], whenShort: WHEN[type][w][0],
       list: list > fee ? list : 0, disc: list > fee ? list - fee : 0 };
   }
+  /* discounts, same as in the price quote */
+  var DISC_KIND = { mil: 'הנחת מילואים', sec: 'הנחה לשוטרים וכוחות הביטחון' };
+  function applyDisc(full, v, t) { return !(v > 0) ? full : (t === 'ils' ? Math.max(full - Math.round(v), 0) : Math.round(full * (1 - Math.min(v, 100) / 100))); }
+  function discLabel(deal) {
+    var why = String(deal.discWhy || '').trim();
+    return DISC_KIND[deal.discKind] || ('הנחה' + (why ? ' (' + esc(why) + ')' : ''));
+  }
   function feeText(deal) {
     var o = opts(deal);
     if (!o.fee) return blank + ' ₪ + מע״מ';
     return '<b>' + money(o.fee) + ' ₪</b> + מע״מ' + (deal.showTotal ? ' (סה״כ <b>' + money(o.fee * (1 + o.vat / 100)) + ' ₪</b> כולל מע״מ)' : '') +
-      (o.disc ? ', לאחר הנחה של <b>' + money(o.disc) + ' ₪</b> מהמחיר המלא (' + money(o.list) + ' ₪ + מע״מ)' : '');
+      (o.disc ? ', לאחר ' + discLabel(deal) + ' של <b>' + (deal.discType === 'pct' && deal.discVal ? deal.discVal + '% (' + money(o.disc) + ' ₪)' : money(o.disc) + ' ₪') + '</b> מהמחיר המלא (' + money(o.list) + ' ₪ + מע״מ)' : '');
   }
   function amt(n) { return money(n) + ' ₪ + מע״מ'; }
   function advText(deal) {
@@ -280,6 +287,6 @@ window.HS = (function () {
   function validPhone(p) { return /^05\d{8}$/.test(String(p || '').replace(/\D/g, '')); }
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim()); }
 
-  return { opts: opts, WHEN: WHEN, DEAL_TYPES: DEAL_TYPES, call: call, render: render, paginate: paginate, makePdf: makePdf, blobToBase64: blobToBase64, pad: pad,
+  return { applyDisc: applyDisc, discLabel: discLabel, opts: opts, WHEN: WHEN, DEAL_TYPES: DEAL_TYPES, call: call, render: render, paginate: paginate, makePdf: makePdf, blobToBase64: blobToBase64, pad: pad,
     validId: validId, validPhone: validPhone, validEmail: validEmail, esc: esc, money: money, today: today, GUY: GUY };
 })();
