@@ -3,8 +3,12 @@
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
+  /* details sent from the price quote (in the # part, never sent to a server) */
+  var m = location.hash.match(/[#&]q=([^&]*)/);
+  if (m) { try { JSON.parse(decodeURIComponent(m[1])); store('hs-pending', decodeURIComponent(m[1])); } catch (e) {} }
   var q = new URLSearchParams(location.search);
-  if (q.get('k')) { store('hs-key', q.get('k')); history.replaceState(null, '', location.pathname); }
+  if (q.get('k')) store('hs-key', q.get('k'));
+  if (q.get('k') || m) history.replaceState(null, '', location.pathname);
   var KEY = load('hs-key');
   if (!KEY) { $('nokey').hidden = false; return; }
   $('app').hidden = false;
@@ -19,8 +23,8 @@
   }).join('');
   function fillWhen() {
     var W = HS.WHEN[type()], keep = $('when2').value;
-    $('when2').innerHTML = Object.keys(W).map(function (k, i) { return '<option value="' + k + '">' + W[k][0] + (i === (type() === 'fee' ? 0 : 1) ? ' (ברירת מחדל)' : '') + '</option>'; }).join('');
-    $('when2').value = W[keep] ? keep : (type() === 'fee' ? 'approval' : 's3');
+    $('when2').innerHTML = Object.keys(W).map(function (k, i) { return '<option value="' + k + '">' + W[k][0] + (i === 0 ? ' (ברירת מחדל)' : '') + '</option>'; }).join('');
+    $('when2').value = W[keep] ? keep : (type() === 'fee' ? 'approval' : 'before3');
   }
   function deal() {
     var ds = Array.prototype.filter.call($('deals').querySelectorAll('input:checked'), function (c) { return c.value !== 'אחר'; }).map(function (c) { return c.value; });
@@ -61,6 +65,27 @@
     r.addEventListener('change', function () { if (type() === 'family' && !$('fee').value) $('fee').value = 2900; fillWhen(); sum(); });
   });
   fillWhen();
+
+  function prefill(p) {
+    if (p.type === 'family') document.querySelector('input[name="type"][value="family"]').checked = true;
+    fillWhen();
+    var set = function (id, v) { if (v != null && v !== '') $(id).value = v; };
+    set('fee', p.fee); set('vat', p.vat); set('discVal', p.discVal || 0); set('discType', p.discType); set('discKind', p.discKind); set('discWhy', p.discWhy);
+    if (p.advPct != null && p.advPct !== '') {
+      var pv = String(Math.min(Math.max(+p.advPct || 0, 0), 100));
+      if (!Array.prototype.some.call($('advPct').options, function (o) { return o.value === pv; })) $('advPct').insertAdjacentHTML('beforeend', '<option value="' + pv + '">' + pv + '%</option>');
+      $('advPct').value = pv;
+    }
+    if (p.when2 && HS.WHEN[type()][p.when2]) $('when2').value = p.when2;
+    (p.deals || []).forEach(function (d) { var c = $('deals').querySelector('input[value="' + d + '"]'); if (c) c.checked = true; });
+    if (p.other) { $('deals').querySelector('input[value="אחר"]').checked = true; $('other').value = p.other; }
+    set('notes', p.notes); set('hint', p.hint);
+  }
+  var pending = load('hs-pending');
+  if (pending) {
+    store('hs-pending', null);
+    try { prefill(JSON.parse(pending)); setTimeout(function () { setStatus('הפרטים מהצעת המחיר נטענו. בדקו ולחצו "יצירת קישור ללקוח".'); }, 0); } catch (e) {}
+  }
 
   /* Guy's signature, kept on this device */
   var guyPad = HS.pad($('guyPad'));

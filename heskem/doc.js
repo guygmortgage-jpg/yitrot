@@ -27,16 +27,16 @@ window.HS = (function () {
       end: ['בסיום הליווי', 'בסיום הליווי, ולא יאוחר מ-60 יום מקבלת האישור העקרוני הראשון']
     },
     family: {
-      s2: ['לפני המפגש השני', 'לפני תחילת המפגש השני'],
-      s3: ['לפני המפגש השלישי', 'לפני תחילת המפגש השלישי'],
-      s4: ['לפני המפגש הרביעי', 'לפני תחילת המפגש הרביעי']
+      before3: ['לפני המפגש השלישי', 'לפני תחילת המפגש השלישי'],
+      second: ['במפגש השני', 'במועד המפגש השני'],
+      end: ['בסיום ארבעת המפגשים', 'בתום המפגש הרביעי']
     }
   };
   function opts(deal) {
     var type = deal.type === 'family' ? 'family' : 'fee';
     var fee = +deal.fee || 0, vat = +deal.vat || 0;
     var pc = deal.advPct == null || deal.advPct === '' ? 50 : Math.min(Math.max(+deal.advPct || 0, 0), 100);
-    var w = WHEN[type][deal.when2] ? deal.when2 : (type === 'fee' ? 'approval' : 's3');
+    var w = WHEN[type][deal.when2] ? deal.when2 : (type === 'fee' ? 'approval' : 'before3');
     var list = +deal.listFee || 0;
     return { type: type, fee: fee, vat: vat, pc: pc, adv: fee * pc / 100, bal: fee - fee * pc / 100, when2: w, whenText: WHEN[type][w][1], whenShort: WHEN[type][w][0],
       list: list > fee ? list : 0, disc: list > fee ? list - fee : 0 };
