@@ -8,9 +8,10 @@
   if (m) { try { JSON.parse(decodeURIComponent(m[1])); store('hs-pending', decodeURIComponent(m[1])); } catch (e) {} }
   var q = new URLSearchParams(location.search);
   if (q.get('k')) store('hs-key', q.get('k'));
-  if (q.get('k') || m) history.replaceState(null, '', location.pathname);
-  var KEY = load('hs-key');
+  var KEY = q.get('k') || load('hs-key');
   if (!KEY) { $('nokey').hidden = false; return; }
+  /* keep the personal code in the address, so "Add to Home Screen" on iPhone saves a link that works */
+  history.replaceState(null, '', location.pathname + '?k=' + encodeURIComponent(KEY));
   $('app').hidden = false;
 
   var base = location.href.replace(/[^/]*([?#].*)?$/, '');
