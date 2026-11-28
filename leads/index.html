@@ -190,6 +190,16 @@ html,body{overflow-x:hidden}
 .pinbox p{color:var(--muted);font-size:15px;margin:6px 0 12px;min-height:22px}
 .pinbox input{width:100%;font-size:28px;letter-spacing:8px;text-align:center;padding:10px;border:2px solid #cfc5d8;border-radius:14px;direction:ltr}
 .pinbox .btn{width:100%;margin-top:12px;justify-content:center;font-size:18px;padding:13px}
+
+/* שמירה / ליד חדש / חזרה לליד קודם */
+.actbar{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.actbar .btn{padding:8px 14px;font-size:15px}
+.recent{display:none;width:100%;background:#fff;border-radius:14px;padding:6px;margin-top:6px;max-height:320px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.recent.on{display:block}
+.recent button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px;border-bottom:1px solid var(--line);font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;text-align:right}
+.recent button:last-child{border-bottom:0}
+.recent button small{color:var(--muted);font-size:13px;white-space:nowrap}
+.recent .empty{padding:12px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -219,7 +229,12 @@ html,body{overflow-x:hidden}
   <span class="pill timer" id="timer" title="היעד: 25 דקות">⏱ 00:00</span>
   <span class="bondchip">💜 שם · שיקוף · הקשבה</span>
   <button class="btn gold" id="startT">התחלת שיחה</button>
-  <button class="btn soft" id="clearAll" title="מנקה את כל השדות ומתחיל ליד חדש">🧹 נקה הכל</button>
+  <div class="actbar">
+    <button class="btn gold" id="saveNow">💾 שמירה</button>
+    <button class="btn soft" id="clearAll" title="שומר את הליד הנוכחי ופותח דף נקי">➕ ליד חדש</button>
+    <button class="btn soft" id="recentBtn">↩ ליד קודם</button>
+  </div>
+  <div class="recent" id="recentBox"></div>
 </div>
 <div class="wrap">
   <div class="head">
@@ -972,7 +987,37 @@ async function openClient(id){
 
 $('navList').onclick=()=>{ clearTimeout(saveT); if($('vCall').classList.contains('on') && (get('name')||get('phone'))) doSave(); openList(); };
 $('fabNew').onclick=()=>openCall(null);
-$('clearAll').onclick=async()=>{ if(!confirm('לנקות את כל השדות ולהתחיל ליד חדש? מה שכבר נשמר נשאר ברשימת הלקוחות.')) return; clearTimeout(saveT); if(get('name')||get('phone')) await doSave(); openCall(null); toast('הדף נוקה, אפשר להתחיל ליד חדש'); };
+// ===== שמירה, ליד חדש, וחזרה לליד קודם =====
+$('saveNow').onclick=async()=>{
+  if(!get('name') && !get('phone')){ toast('קודם ממלאים שם או טלפון'); return; }
+  clearTimeout(saveT); $('saveNow').textContent='שומר…';
+  await doSave(); $('saveNow').textContent='💾 שמירה';
+  toast($('saveState').textContent.startsWith('נשמר') ? 'נשמר ✓' : '⚠ לא נשמר, נסה שוב');
+};
+$('clearAll').onclick=async()=>{
+  const has = get('name') || get('phone');
+  if(has && !confirm('לשמור את הליד הנוכחי ולפתוח דף נקי לליד חדש?')) return;
+  clearTimeout(saveT); if(has) await doSave();
+  $('recentBox').classList.remove('on');
+  openCall(null); toast(has ? 'נשמר ✓ אפשר להתחיל ליד חדש' : 'דף נקי, אפשר להתחיל');
+};
+$('recentBtn').onclick=async()=>{
+  const box=$('recentBox');
+  if(box.classList.contains('on')){ box.classList.remove('on'); return; }
+  clearTimeout(saveT); if(get('name')||get('phone')) await doSave();
+  box.innerHTML='<div class="empty">טוען…</div>'; box.classList.add('on');
+  try{
+    const all = (await run('apiList')) || [];
+    const rows = all.filter(r=>r.id!==LEAD_ID).sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).slice(0,10);
+    box.innerHTML = rows.length ? rows.map(r=>`<button data-id="${esc(r.id)}"><span>${esc(r.name||'ללא שם')} <small>${esc(r.deal||'')}</small></span><small>${esc((r.updated||'').slice(8,10)+'/'+(r.updated||'').slice(5,7)+' '+(r.updated||'').slice(11,16))}</small></button>`).join('') : '<div class="empty">אין לידים קודמים</div>';
+  }catch(err){ box.innerHTML='<div class="empty">⚠ לא הצלחתי לטעון</div>'; }
+};
+$('recentBox').addEventListener('click', async ev=>{
+  const btn=ev.target.closest('button[data-id]'); if(!btn) return;
+  $('recentBox').classList.remove('on');
+  try{ const r=await run('apiGet', btn.dataset.id); if(r){ openCall(Object.assign({}, r.data, {_id:r.id})); toast('חזרת ל"'+(r.data.name||'')+'"'); } }
+  catch(err){ toast('⚠ לא הצלחתי לפתוח'); }
+});
 $('toClient').onclick=async()=>{ if(!get('name')&&!get('phone')){ toast('קודם ממלאים שם או טלפון'); return; } clearTimeout(saveT); await doSave(); openClient(LEAD_ID); };
 
 document.addEventListener('input', e=>{ if(e.target.closest('#vCall')){ update(); scheduleSave(); } });
