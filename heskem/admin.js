@@ -164,11 +164,20 @@
     var d = deal(); if (!d.fee) { setStatus('חסר שכר טרחה.', true); return; }
     var name = d.hint;
     $('pvOverlay').hidden = false; document.body.style.overflow = 'hidden';
+    history.pushState({ pv: 1 }, '');
     var z = Math.min(1, (window.innerWidth - 20) / 794);
     $('pvPages').style.setProperty('--pvz', z);
     HS.paginate($('pvPages'), HS.render(d, { clients: d.hint2 ? [{ name: name }, { name: d.hint2 }] : [{ name: name }], date: HS.today() }), 'תצוגה מקדימה');
   });
-  $('pvClose').addEventListener('click', function () { $('pvOverlay').hidden = true; document.body.style.overflow = ''; });
+  function closePv(fromBack) {
+    if ($('pvOverlay').hidden) return;
+    $('pvOverlay').hidden = true; document.body.style.overflow = '';
+    if (!fromBack && history.state && history.state.pv) history.back();
+  }
+  $('pvClose').addEventListener('click', function () { closePv(false); });
+  $('pvClose2').addEventListener('click', function () { closePv(false); });
+  window.addEventListener('popstate', function () { closePv(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePv(false); });
 
   $('copy').addEventListener('click', function () {
     var t = $('link').textContent;

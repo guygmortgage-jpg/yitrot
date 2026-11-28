@@ -2,14 +2,14 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" href="assets/logo.jpg">
 <meta name="apple-mobile-web-app-title" content="הסכם לחתימה">
 <title>הכנת הסכם לחתימה | גיא ג׳רפי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2812">
+<link rel="stylesheet" href="style.css?v=2814">
 <style>
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg label{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
@@ -34,7 +34,10 @@ table.list th{color:var(--muted);font-weight:500}
 select.inp{appearance:auto}
 #pvOverlay{position:fixed;inset:0;z-index:50;background:rgba(30,15,40,.82);display:flex;flex-direction:column}
 #pvOverlay[hidden]{display:none}
-.pv-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--night);color:#fff;padding:10px 16px}
+.pv-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--night);color:#fff;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
+.pv-close-big{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45);background:#fff !important;color:var(--night) !important;font-size:17px;padding:14px 28px}
+#pvOverlay[hidden] .pv-close-big{display:none}
+.pv-scroll{padding-bottom:90px !important}
 .pv-bar b{font-size:16px}.pv-hint{font-size:13px;color:#e6d9ec;flex:1}
 .pv-scroll{flex:1;overflow:auto;padding:18px 0}
 #pvPages{display:flex;flex-direction:column;align-items:center;gap:16px;zoom:var(--pvz,1)}
@@ -135,12 +138,14 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
   </div>
 </div>
 
-<script src="content.js?v=2812"></script>
-<script src="doc.js?v=2812"></script>
-<script src="admin.js?v=2812"></script>
 <div id="pvOverlay" hidden>
   <div class="pv-bar"><b>תצוגה מקדימה – כך ייראה ההסכם</b><span class="pv-hint">השדות הריקים הם מה שהלקוח ימלא</span><button class="btn small" id="pvClose" type="button">סגירה</button></div>
   <div class="pv-scroll"><div id="pvPages" dir="rtl"></div></div>
+  <button class="btn pv-close-big" id="pvClose2" type="button">✕ סגירה וחזרה לעריכה</button>
 </div>
+
+<script src="content.js?v=2814"></script>
+<script src="doc.js?v=2814"></script>
+<script src="admin.js?v=2814"></script>
 </body>
 </html>
