@@ -76,11 +76,17 @@ window.HS = (function () {
     if (!o.pc) return (fam ? 'מלוא התמורה' + a + ' תשולם ' : 'מלוא שכר הטרחה' + a + ' ישולם ') + o.whenText + '.';
     return (fam ? 'יתרת התמורה' + a + ' תשולם ' : 'היתרה' + a + ' ') + o.whenText + '.';
   }
-  function dealsText(deal) {
+  function dealList(deal) {
     var ds = (deal.deals || []).filter(function (x) { return DEAL_TYPES.indexOf(x) > -1; });
     if (deal.other) ds.push(esc(deal.other));
+    return ds;
+  }
+  function numbered(ds, sep) { return ds.map(function (x, i) { return (i + 1) + '. ' + x; }).join(sep); }
+  function dealsText(deal) {
+    var ds = dealList(deal);
     if (!ds.length) return '';
-    return ' בהסכם זה: <b>' + (ds.length > 1 ? ds.slice(0, -1).join(', ') + ' ו' + ds[ds.length - 1] : ds[0]) + '</b>.';
+    if (ds.length === 1) return ' בהסכם זה: <b>' + ds[0] + '</b>.';
+    return ' בהסכם זה ' + ds.length + ' תיקים: <b>' + numbered(ds, '; ') + '</b>. שכר הטרחה שבסעיף 4.1 הוא עבור כל התיקים יחד.';
   }
   function fill(s, deal) {
     return s.replace('{FEE}', feeText(deal)).replace('{ADV}', advText(deal)).replace('{BAL}', balText(deal)).replace('{DEALS}', dealsText(deal));
@@ -300,7 +306,9 @@ window.HS = (function () {
   function summaryHtml(deal) {
     var o = opts(deal); if (!o.fee) return '';
     var inc = function (n) { return money(n * (1 + o.vat / 100)); };
-    var L = ['<div class="t">סיכום ההסכם</div>'];
+    var L = ['<div class="t">סיכום ההסכם</div>'], ds = dealList(deal);
+    if (ds.length > 1) L.push(ds.length + ' תיקים: ' + numbered(ds, ' · '));
+    else if (ds.length) L.push('העסקה: ' + ds[0]);
     if (o.disc) L.push('מחיר מלא: ' + money(o.list) + ' ₪ + מע״מ · ' + discLabel(deal) + ': ' + money(o.disc) + ' ₪');
     L.push('שכר טרחה: <b>' + money(o.fee) + ' ₪ + מע״מ</b> (סה״כ <b>' + inc(o.fee) + ' ₪</b> כולל מע״מ)');
     if (o.pc) L.push((o.pc === 100 ? 'הכל בחתימה' : 'בחתימה (' + o.pc + '%)') + ': ' + money(o.adv) + ' ₪ + מע״מ (' + inc(o.adv) + ' ₪ כולל מע״מ)');
