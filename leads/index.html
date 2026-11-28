@@ -270,7 +270,7 @@ window.onerror = function(m, u, l, c){ var d=document.createElement('div'); d.st
 </div>
 
 <script>
-const BANKS = [['לאומי','leumi'],['הפועלים','hapoalim'],['מזרחי טפחות','mizrahi'],['דיסקונט','discount'],['מרכנתיל','mercantile'],['ירושלים','jerusalem'],['הבינלאומי','fibi'],['אחר','']];
+const BANKS = [['לאומי','leumi'],['הפועלים','hapoalim'],['מזרחי טפחות','mizrahi'],['דיסקונט','discount'],['מרכנתיל','mercantile'],['ירושלים','jerusalem'],['הבינלאומי','fibi'],['יהב','fibi'],['מסד','fibi'],['אוצר החייל','fibi'],['פאגי','fibi'],['אחר','']];
 const DEALS = [['refi','מחזור משכנתא'],['cons','מחזור + איחוד הלוואות'],['any','הלוואה לכל מטרה'],['new','משכנתא חדשה'],['dira','מחיר למשתכן'],['rev','משכנתא הפוכה']];
 const S = [
  {stage:'הכנה', t:'לפני השיחה', d:'דקה אחת, לפני שמחייגים.'},
@@ -349,7 +349,7 @@ const S = [
    {grid:[
      {k:'city', l:'עיר הנכס', q:'"באיזו עיר הדירה?"', in:'text'},
      {k:'propVal', l:'שווי דירה משוער (₪)', q:'"כמה הדירה שווה היום, בערך?"', in:'num'},
-     {k:'bank', l:'בנק', q:'"באיזה בנק המשכנתא?"', in:'sel', o:[''].concat(BANKS.map(b=>b[0]))},
+     {k:'bank', l:'בנק', q:'"באיזה בנק המשכנתא?"', in:'sel', other:true, o:[''].concat(BANKS.map(b=>b[0]))},
      {k:'year', l:'שנת לקיחה', q:'"מתי לקחתם?"', in:'text', ph:'שנה'},
      {k:'refi', l:'מחזור קודם', q:'"עשיתם פעם מחזור?"', in:'sel', o:['','לא','כן']},
      {k:'bal', l:'יתרה בערך (₪)', q:'"כמה נשאר בערך?"', in:'num'},
@@ -420,7 +420,7 @@ const S = [
      {k:'aOwn', l:'רישום הדירה', q:'"הדירה רשומה על שמכם בטאבו?"', in:'sel', o:['','כן, בטאבו','חברה משכנת / רמ״י','לא בטוחים']},
      {k:'aMort', l:'משכנתא קיימת – יתרה (₪)', q:'"יש משכנתא על הדירה? כמה נשאר?" (0 אם אין)', in:'num'},
      {k:'aMortPay', l:'משכנתא קיימת – החזר (₪)', q:'"כמה משלמים עליה בחודש?"', in:'num'},
-     {k:'aBank', l:'בנק המשכנתא', q:'"באיזה בנק?"', in:'sel', o:[''].concat(BANKS.map(b=>b[0]))},
+     {k:'aBank', l:'בנק המשכנתא', q:'"באיזה בנק?"', in:'sel', other:true, o:[''].concat(BANKS.map(b=>b[0]))},
      {k:'aNeed', l:'סכום נדרש (₪)', q:'"כמה כסף אתם צריכים?"', in:'num'},
      {k:'aWhen', l:'מתי צריכים', q:'"עד מתי אתם צריכים את הכסף?"', in:'text'},
      {k:'aYears', l:'תקופה לחישוב (שנים)', q:'תקופה לחישוב', in:'sel', o:['20','25','30','15']}
@@ -443,7 +443,7 @@ const S = [
  ]},
  {n:'6', t:'החשבון והתמונה הכללית', tm:'3 דק׳', goal:'דברים שמשנים את התיק: חשבון, הלוואות, חסכונות ותוכניות.', items:[
    {grid:[
-     {k:'oshBank', l:'עו״ש היום (לאן נכנסת המשכורת)', q:'"איפה חשבון העו״ש שלכם היום?"', in:'sel', o:[''].concat(BANKS.map(b=>b[0]))},
+     {k:'oshBank', l:'עו״ש היום (לאן נכנסת המשכורת)', q:'"איפה חשבון העו״ש שלכם היום?"', in:'sel', other:true, o:[''].concat(BANKS.map(b=>b[0]))},
      {k:'osh', l:'עו״ש בבנק של המשכנתא', q:'"יש לכם עו״ש גם בבנק של המשכנתא?"', in:'sel', o:['','כן','לא']},
      {k:'oshState', l:'מצב החשבון', q:'"איך החשבון בדרך כלל?"', in:'sel', o:['','ביתרה חיובית','לפעמים במינוס','בדרך כלל במינוס']},
      {k:'loans', l:'הלוואות נוספות', q:'"יש הלוואות נוספות?"', in:'text', ph:'מאיפה וכמה נשאר'},
@@ -545,6 +545,7 @@ function field(f){
   FIELDS.push(f);
   let ctl='';
   if(f.in==='sel') ctl=`<select data-k="${f.k}">${f.o.map(o=>`<option value="${esc(o)}">${o?esc(o):'—'}</option>`).join('')}</select>`;
+  if(f.other){ FIELDS.push({k:f.k+'O', l:f.l+' (אחר)', in:'text'}); ctl += `<input type="text" class="otherin" data-k="${f.k}O" placeholder="איזה? מקלידים ידנית" style="display:none;margin-top:6px">`; }
   else if(f.in==='area') ctl=`<textarea data-k="${f.k}"></textarea>`;
   else if(f.in==='chips') ctl=`<div class="chips" data-k="${f.k}">${f.o.map(o=>`<label><input type="checkbox" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
   else if(f.in==='radio') ctl=`<div class="chips radio" data-k="${f.k}">${f.o.map(o=>`<label><input type="radio" name="r_${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
@@ -683,7 +684,8 @@ function update(){
   document.querySelectorAll('#app [data-t]').forEach(e=>{ e.style.display = e.dataset.t.split(' ').includes(D) ? '' : 'none'; });
   $('cName').textContent = (name || 'לקוח חדש') + ' · ' + (DEALS.find(d=>d[0]===D)[1]);
   document.title = 'שיחה ראשונה' + (name?' · '+name:'');
-  const bank=get('bank'), osh=get('osh'), bankTxt = bank && bank!=='אחר' ? 'בנק '+bank : '';
+  document.querySelectorAll('#app .otherin').forEach(i=>{ const sel=document.querySelector(`[data-k="${i.dataset.k.slice(0,-1)}"]`); i.style.display = sel && sel.value==='אחר' ? '' : 'none'; });
+  const bank=get('bank'), osh=get('osh'), bankTxt = bank==='אחר' ? get('bankO') : bank ? 'בנק '+bank : '';
   const gKey = (D==='new'||D==='dira') ? 'goalN' : D==='rev' ? 'goalV' : D==='any' ? 'goalA' : 'goal';
   const goals=get(gKey).split(', ').filter(g=>GOALTXT[g]).map(g=>GOALTXT[g]);
   const gTxt=joinHe(goals), pay=money(get('pay')), yrs=Number(nums(get('years')))||0, cOk=get('comfyOk');
