@@ -294,9 +294,7 @@ const S = [
    {q:'סוג הפנייה', k:'deal', l:'סוג הפנייה', in:'radio', o:DEALS.map(d=>d[1]), plain:true},
    {grid:[
      {k:'name', l:'שם הלקוח', q:'שם (כמו שתרצה שיופיע בשקף)', in:'text', ph:'למשל: משפחת כהן'},
-     {k:'phone', l:'טלפון', q:'טלפון', in:'text', ph:'05X-XXXXXXX'},
-     {k:'src', l:'מקור הליד', q:'מאיפה הגיע', in:'sel', o:['','וואטסאפ – מודעה ממומנת','פייסבוק','אינסטגרם','טיקטוק','אתר / דף נחיתה','מדריך מחזור','גוגל','המלצה / חבר מביא חבר','אחר']},
-     {k:'ref', l:'מי המליץ', q:'אם זו המלצה: מי המליץ?', in:'text'}
+     {k:'phone', l:'טלפון', q:'טלפון', in:'text', ph:'05X-XXXXXXX'}
    ]}
  ]},
 
@@ -305,7 +303,9 @@ const S = [
    {rules:true},
    {say:'"היי [שם], מה שלומך? כאן גיא ג׳רפי. תודה שפנית. יש לך כמה דקות לדבר בשקט עכשיו?"'},
    {tip:'אם הלקוח לא פנוי, לא מתחילים. קובעים שעה אחרת. שיחה בלחץ לא נגמרת בסגירה.'},
-   {q:'"איך הגעת אליי?"', k:'how', l:'איך הגיע (במילים שלו)', in:'text', hint:'אם זו המלצה: "אה, [שם הממליץ]! איזה כיף, תמסור לו ד״ש." מיד יש ביניכם משהו משותף.'},
+   {q:'"איך הגעת אליי?"', k:'src', l:'מקור הליד', in:'sel', chips:true, o:['','המלצה / חבר מביא חבר','וואטסאפ – מודעה ממומנת','פייסבוק','אינסטגרם','טיקטוק','גוגל','אתר / דף נחיתה','מדריך מחזור','אחר'], hint:'אם זו המלצה: "אה, [שם הממליץ]! איזה כיף, תמסור לו ד״ש." מיד יש ביניכם משהו משותף.'},
+   {q:'"מי המליץ עליי?"', k:'ref', showIf:'src|המלצה', l:'מי המליץ', in:'text', ph:'שם הממליץ'},
+   {q:'"מה בדיוק? איפה ראית?"', k:'srcO', showIf:'src|אחר', l:'מקור הליד – פירוט', in:'text'},
    {q:'"ספר לי קצת עליכם: מי בבית? ילדים?"', k:'family', l:'משפחה', in:'text'},
    {list:'💬 סמול טוק: בוחרים 2–3 שאלות קלילות, לפי מה שעולה', items:['"מאיפה אתם במקור? איך הגעתם לגור דווקא שם?"','"מה אתם עושים בשביל הכיף? יש תחביב שאתם לא מוותרים עליו?"','"כמה זמן אתם ביחד?" (כשמדברים עם זוג)','"איך העבודה בתקופה הזאת? עמוס?"','"יש לכם תוכניות לחופש הקרוב?"']},
    {list:'😄 הומור קל, ששובר את הקרח', items:['"אל תדאגו, אני לא הבנק. אצלי אין תור ואין מספר."','"מבטיח לא לשאול על המדד לפני שנכיר קצת."','"שיחה על משכנתא יכולה להיות כיפית. טוב, לפחות פחות משעממת מבנק."','הומור רק אם הלקוח בכיוון. אם הוא לחוץ או מודאג, מוותרים ומקשיבים.']},
@@ -597,7 +597,7 @@ const FIELDS = [];
 function field(f){
   FIELDS.push(f);
   let ctl='';
-  if(f.in==='sel' && !f.other && f.o.filter(Boolean).length<=8){ const opts=f.o.filter(Boolean); ctl=`<div class="chips radio" data-k="${f.k}">${opts.map(o=>`<label><input type="radio" name="r_${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`; }
+  if(f.in==='sel' && !f.other && (f.chips || f.o.filter(Boolean).length<=8)){ const opts=f.o.filter(Boolean); ctl=`<div class="chips radio" data-k="${f.k}">${opts.map(o=>`<label><input type="radio" name="r_${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`; }
   else if(f.in==='sel') ctl=`<select data-k="${f.k}">${f.o.map(o=>`<option value="${esc(o)}">${o?esc(o):'—'}</option>`).join('')}</select>`;
   else if(f.in==='area') ctl=`<textarea data-k="${f.k}"></textarea>`;
   else if(f.in==='chips') ctl=`<div class="chips" data-k="${f.k}">${f.o.map(o=>`<label><input type="checkbox" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
@@ -995,7 +995,7 @@ async function openClient(id){
   const fact=(l,v)=>v?`<div><span>${esc(l)}</span>${esc(v)}</div>`:'';
   $('cv').innerHTML = `
   <div class="chead"><h1>${esc(d.name||'ללא שם')}</h1>
-    <div class="meta">${esc(d.phone||'')} ${d.src?'· '+esc(d.src):''} · נוצר ${esc((r.created||'').slice(0,10).split('-').reverse().join('.'))}</div>
+    <div class="meta">${esc(d.phone||'')} ${d.src?'· '+esc(d.src)+(d.ref?' ('+esc(d.ref)+')':''):''} · נוצר ${esc((r.created||'').slice(0,10).split('-').reverse().join('.'))}</div>
     <div class="acts">
       <a href="tel:${esc(nums(d.phone))}" target="_top">📞 חיוג</a>
       <a href="https:\/\/wa.me/${ph}" target="_blank">💬 וואטסאפ</a>
