@@ -117,6 +117,7 @@
 
   function setStatus(t, bad) { $('status').textContent = t; $('status').className = 'status' + (bad ? ' bad' : ''); }
 
+  var pendingId = null; /* reused when "create" is pressed again after a slow answer, so no duplicates */
   $('create').addEventListener('click', function () {
     var fee = +$('fee').value;
     if (!fee || fee < 100) { setStatus('חסר שכר טרחה.', true); $('fee').focus(); return; }
@@ -127,7 +128,18 @@
     if (deal.type === 'fee' && !deal.deals.length && !deal.other) { setStatus('סמנו לפחות סוג עסקה אחד.', true); return; }
     delete deal.guySig;
     $('create').disabled = true; setStatus('יוצר קישור…');
-    HS.call('hsCreate', KEY, deal).then(function (id) {
+    /* the link id is made here, so even if the answer from Google is slow or lost on a phone,
+       we can check that the agreement was saved and still show the link */
+    if (!pendingId) { var rnd = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(rnd);
+      pendingId = Array.prototype.map.call(rnd, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+    deal.id = pendingId;
+    setStatus('יוצר קישור… זה יכול לקחת עד חצי דקה.');
+    HS.call('hsCreate', KEY, deal).catch(function (e) {
+      if (/key|nosig|fee/.test(String(e && e.message || e))) throw e;
+      setStatus('בודק שההסכם נשמר…');
+      return HS.call('hsGet', deal.id).then(function () { return deal.id; });
+    }).then(function (id) {
+      pendingId = null;
       var url = base + '?d=' + id;
       $('link').textContent = url;
       $('open').href = url;
@@ -138,7 +150,11 @@
       setStatus('הקישור מוכן. אפשר לשלוח ללקוח.');
       list();
     }).catch(function (e) {
-      setStatus(/key/.test(String(e)) ? 'הקוד האישי לא תקין. פתחו את הדף מהקישור האישי.' : 'לא הצלחתי ליצור קישור. נסו שוב.', true);
+      var m = String(e && e.message || e);
+      setStatus(/key/.test(m) ? 'הקוד האישי לא תקין. פתחו את הדף מהקישור האישי.' :
+        /nosig/.test(m) ? 'החתימה הקבועה שלך לא שמורה. חתמו ושמרו אותה למטה.' :
+        /fee/.test(m) ? 'שכר הטרחה לא תקין.' :
+        'החיבור איטי ולא הצלחתי לוודא שההסכם נשמר. לחצו שוב (לא ייווצר הסכם כפול). אם זה חוזר, בדקו שיש אינטרנט.', true);
     }).then(function () { $('create').disabled = false; });
   });
 
