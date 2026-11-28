@@ -37,7 +37,8 @@
       listFee: dv > 0 ? full : 0, discVal: dv > 0 ? dv : 0, discType: dt, discKind: $('discKind').value, discWhy: $('discWhy').value.trim(),
       advPct: +$('advPct').value, when2: $('when2').value, maxDays: +$('maxDays').value, need2: $('need2').checked,
       deals: type() === 'fee' ? ds : [], other: type() === 'fee' && otherOn ? $('other').value.trim() : '',
-      notes: $('notes').value.trim(), hint: $('hint').value.trim(), hint2: $('hint2').value.trim(), guySig: guySig };
+      notes: $('notes').value.trim(), hint: $('hint').value.trim(), hint2: $('hint2').value.trim(),
+      pid1: $('pid1').value.replace(/\D/g, ''), pph1: $('pph1').value.replace(/\D/g, ''), pid2: $('pid2').value.replace(/\D/g, ''), pph2: $('pph2').value.replace(/\D/g, ''), guySig: guySig };
   }
   function deal_() { return deal(); }
   function sum() {
@@ -72,7 +73,7 @@
     if (p.type === 'family') document.querySelector('input[name="type"][value="family"]').checked = true;
     fillWhen();
     var set = function (id, v) { if (v != null && v !== '') $(id).value = v; };
-    set('fee', p.fee); set('vat', p.vat); set('discVal', p.discVal || 0); set('discType', p.discType); set('discKind', p.discKind); set('discWhy', p.discWhy);
+    set('fee', p.fee); set('vat', p.vat); set('discVal', p.discVal > 0 ? p.discVal : ''); set('discType', p.discType); set('discKind', p.discKind); set('discWhy', p.discWhy);
     if (p.advPct != null && p.advPct !== '') {
       var pv = String(Math.min(Math.max(+p.advPct || 0, 0), 100));
       if (!Array.prototype.some.call($('advPct').options, function (o) { return o.value === pv; })) $('advPct').insertAdjacentHTML('beforeend', '<option value="' + pv + '">' + pv + '%</option>');
@@ -126,6 +127,12 @@
     var deal = window.__deal = deal_();
     if (deal.discVal && deal.discKind === 'free' && !deal.discWhy) { setStatus('כתבו את סיבת ההנחה.', true); $('discWhy').focus(); return; }
     if (deal.fee < 100) { setStatus('שכר הטרחה אחרי ההנחה נמוך מדי.', true); return; }
+    var badP = [];
+    if (deal.pid1 && !HS.validId(deal.pid1)) badP.push('ת״ז של לקוח א׳');
+    if (deal.pph1 && !HS.validPhone(deal.pph1)) badP.push('נייד של לקוח א׳');
+    if (deal.pid2 && !HS.validId(deal.pid2)) badP.push('ת״ז של לקוח ב׳');
+    if (deal.pph2 && !HS.validPhone(deal.pph2)) badP.push('נייד של לקוח ב׳');
+    if (badP.length) { setStatus('לא תקין: ' + badP.join(', ') + '. תקנו או השאירו ריק.', true); return; }
     if (deal.type === 'fee' && !deal.deals.length && !deal.other) { setStatus('סמנו לפחות סוג עסקה אחד.', true); return; }
     delete deal.guySig;
     $('create').disabled = true; setStatus('יוצר קישור…');
@@ -167,7 +174,7 @@
     history.pushState({ pv: 1 }, '');
     var z = Math.min(1, (window.innerWidth - 20) / 794);
     $('pvPages').style.setProperty('--pvz', z);
-    HS.paginate($('pvPages'), HS.render(d, { clients: d.hint2 ? [{ name: name }, { name: d.hint2 }] : [{ name: name }], date: HS.today() }), 'תצוגה מקדימה');
+    HS.paginate($('pvPages'), HS.render(d, { clients: d.hint2 ? [{ name: name, id: d.pid1, phone: d.pph1 }, { name: d.hint2, id: d.pid2, phone: d.pph2 }] : [{ name: name, id: d.pid1, phone: d.pph1 }], date: HS.today() }), 'תצוגה מקדימה');
   });
   function closePv(fromBack) {
     if ($('pvOverlay').hidden) return;

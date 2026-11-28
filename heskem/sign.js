@@ -114,9 +114,13 @@
     var firsts = [deal.hint, deal.hint2].filter(Boolean).map(function (n) { return String(n).trim().split(' ')[0]; });
     if (firsts.length) $('hello').textContent = 'שלום ' + firsts.join(' ו') + ', ההסכם שלנו מוכן לחתימה.';
     if (deal.hint) $('clientA').querySelector('[name="name"]').value = String(deal.hint).trim();
+    if (deal.pid1) $('clientA').querySelector('[name="id"]').value = deal.pid1;
+    if (deal.pph1) $('clientA').querySelector('[name="phone"]').value = deal.pph1;
     if (deal.hint2) {
       $('twoClients').checked = true; $('clientB').hidden = false;
       $('clientB').querySelector('[name="name"]').value = String(deal.hint2).trim();
+      if (deal.pid2) $('clientB').querySelector('[name="id"]').value = deal.pid2;
+      if (deal.pph2) $('clientB').querySelector('[name="phone"]').value = deal.pph2;
     }
     var sh = HS.summaryHtml(deal);
     if (sh) { $('sumCard').innerHTML = sh; $('sumCard').hidden = false; }
