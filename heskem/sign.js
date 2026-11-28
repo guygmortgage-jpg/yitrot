@@ -31,7 +31,9 @@
     };
   }
 
+  function syncWho() { $('whoA').hidden = !$('twoClients').checked; }
   function drawPaper() {
+    syncWho();
     $('paper').innerHTML = HS.render(deal, formData()).map(function (b) { return b.html; }).join('');
   }
 

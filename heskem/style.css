@@ -85,6 +85,9 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.6}
 .doc .between{font-weight:700;color:var(--purple);margin-top:8px}
 .doc .hl{margin:2px 0 4px}
 .doc .party{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:6px}
+.doc .party+.party{margin-top:12px}
+.doc .ack-t{text-align:center;margin-top:16px}
+.doc .ack-row{max-width:520px;margin-left:auto;margin-right:auto}
 .doc .party-h{background:var(--soft);color:var(--night);font-weight:700;padding:5px 12px}
 .doc .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:6px 12px}
 .doc .pf{display:flex;gap:8px;align-items:baseline;min-width:0}

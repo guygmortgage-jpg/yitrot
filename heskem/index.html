@@ -9,7 +9,7 @@
 <meta property="og:description" content="גיא ג׳רפי · ייעוץ משכנתאות ופיננסים">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2815">
+<link rel="stylesheet" href="style.css?v=2816">
 </head>
 <body>
 <div class="wrap">
@@ -35,6 +35,7 @@
         <h2><span class="n">1</span>הפרטים שלכם</h2>
         <p class="hint">כפי שמופיעים בתעודת הזהות.</p>
         <div class="grid" id="clientA">
+          <div class="who" id="whoA" hidden>לקוח/ה ראשון/ה</div>
           <label class="f">שם מלא<input class="inp" name="name" autocomplete="name" required></label>
           <label class="f">מספר תעודת זהות<input class="inp" name="id" inputmode="numeric" autocomplete="off" required></label>
           <label class="f">טלפון נייד<input class="inp" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
@@ -44,7 +45,7 @@
           <label class="f">כתובת מגורים <small>(לא חובה)</small><input class="inp" id="address" autocomplete="street-address"></label>
           <label class="check full"><input type="checkbox" id="twoClients"> חותמים שניים (בן/בת זוג או לווה נוסף)</label>
         </div>
-        <div class="grid" id="clientB" hidden style="margin-top:6px">
+        <div class="grid" id="clientB" hidden style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)">
           <div class="who">לקוח/ה נוסף/ת</div>
           <label class="f">שם מלא<input class="inp" name="name" autocomplete="off"></label>
           <label class="f">מספר תעודת זהות<input class="inp" name="id" inputmode="numeric" autocomplete="off"></label>
@@ -84,8 +85,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="content.js?v=2815"></script>
-<script src="doc.js?v=2815"></script>
-<script src="sign.js?v=2815"></script>
+<script src="content.js?v=2816"></script>
+<script src="doc.js?v=2816"></script>
+<script src="sign.js?v=2816"></script>
 </body>
 </html>

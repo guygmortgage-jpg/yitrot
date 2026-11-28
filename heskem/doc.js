@@ -13,7 +13,12 @@ window.HS = (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var nf = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 0 });
   function money(n) { return nf.format(Math.round(n)); }
-  function today() { return new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Jerusalem' }).replace(/\//g, '.'); }
+  function today() {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Jerusalem' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.day + '/' + p.month + '/' + p.year;
+  }
   var blank = '<span class="blank"></span>';
   function val(v) { return v ? esc(v) : blank; }
 
@@ -104,7 +109,7 @@ window.HS = (function () {
       partyTable(GUY.biz, [['ת״ז / ע.מ.', GUY.id], ['נייד', GUY.phone], ['דוא״ל', GUY.email, 1]]) +
       '<p class="hl">(להלן: <b>"היועץ"</b>)</p><p class="between">לבין:</p>' +
       clients.map(function (c, i) {
-        var rows = [['שם מלא', val(c.name)], ['ת״ז', val(c.id)], ['נייד', val(c.phone)], ['דוא״ל', val(c.email)]];
+        var rows = [['שם מלא', val(c.name), 1], ['ת״ז', val(c.id)], ['נייד', val(c.phone)], ['דוא״ל', val(c.email), 1]];
         if (i === 0 && form && form.address) rows.push(['כתובת', esc(form.address), 1]);
         return partyTable(clients.length > 1 ? (i ? 'לקוח ב׳' : 'לקוח א׳') : 'הלקוח', rows);
       }).join('') +
@@ -136,8 +141,10 @@ window.HS = (function () {
       else if (t === 'bul') out.push({ k: t, html: '<p class="bul"><span class="dot"></span><span><b>' + b[1] + '</b> ' + b[2] + '</span></p>' });
       else if (t === 'apx-foot') out.push({ k: t, html: '<p class="small">' + b[1] + '</p>' });
       else if (t === 'apx-end') out.push({ k: t, html: '<div class="apx-end"><b>' + b[1] + '</b>' + (b[2] ? '<span>' + b[2] + '</span>' : '') + '</div>' });
-      else if (t === 'ack') out.push({ k: t, html: '<div class="ack"><b>קראנו והבנו:</b>' + clients.map(function (c, i) {
-        return '<span class="ack-c">' + val(c.name) + (sigs[i] ? '<img src="' + sigs[i] + '" alt="">' : '<span class="blank" style="min-width:120px" title="חתימה"></span>') + '</span>';
+      else if (t === 'ack') out.push({ k: t, html: '<p class="lead ack-t">' + (clients.length > 1 ? 'קראנו והבנו, ועל כך באנו על החתום:' : 'קראתי והבנתי, ועל כך באתי על החתום:') + '</p><div class="sign-row ack-row">' + clients.map(function (c, i) {
+        return '<div class="sc"><div class="sc-h">' + (clients.length > 1 ? (i ? 'לקוח ב׳' : 'לקוח א׳') : 'הלקוח') + '</div>' +
+          '<div class="sc-l"><span class="muted">שם:</span> ' + val(c.name) + '</div>' +
+          '<div class="sc-sig">' + sigBox(sigs[i]) + '</div><div class="sc-l"><span class="muted">חתימה</span> · ' + (date || blank) + '</div></div>';
       }).join('') + '</div>' });
     });
     return out;
