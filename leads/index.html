@@ -99,6 +99,7 @@ details.obj div b{display:block;color:var(--night)}
 .check.cl{font-weight:400;margin-top:6px}
 .clscore{margin-top:14px;font-size:18px;font-weight:700;color:var(--night);background:var(--soft);border-radius:12px;padding:10px 14px}
 .bar #agreeCnt.full{background:var(--gold);color:var(--night)}
+.moneyw{position:relative}.moneyw::after{content:"₪";position:absolute;left:12px;top:50%;transform:translateY(-35%);color:var(--muted);font-weight:600;pointer-events:none}.moneyw input{padding-left:30px}
 .chips.radio span{font-size:16px;padding:9px 16px;font-weight:600}
 .chips.radio input:checked+span{background:var(--gold);color:var(--night);border-color:var(--gold)}
 .calc:not(:empty){margin-top:14px;border:2px solid var(--night);border-radius:16px;padding:12px 14px;background:#fff}
@@ -306,6 +307,9 @@ const S = [
    {tip:'אם הלקוח לא פנוי, לא מתחילים. קובעים שעה אחרת. שיחה בלחץ לא נגמרת בסגירה.'},
    {q:'"איך הגעת אליי?"', k:'how', l:'איך הגיע (במילים שלו)', in:'text', hint:'אם זו המלצה: "אה, [שם הממליץ]! איזה כיף, תמסור לו ד״ש." מיד יש ביניכם משהו משותף.'},
    {q:'"ספר לי קצת עליכם: מי בבית? ילדים?"', k:'family', l:'משפחה', in:'text'},
+   {list:'💬 סמול טוק: בוחרים 2–3 שאלות קלילות, לפי מה שעולה', items:['"מאיפה אתם במקור? איך הגעתם לגור דווקא שם?"','"מה אתם עושים בשביל הכיף? יש תחביב שאתם לא מוותרים עליו?"','"כמה זמן אתם ביחד?" (כשמדברים עם זוג)','"איך העבודה בתקופה הזאת? עמוס?"','"יש לכם תוכניות לחופש הקרוב?"']},
+   {list:'😄 הומור קל, ששובר את הקרח', items:['"אל תדאגו, אני לא הבנק. אצלי אין תור ואין מספר."','"מבטיח לא לשאול על המדד לפני שנכיר קצת."','"שיחה על משכנתא יכולה להיות כיפית. טוב, לפחות פחות משעממת מבנק."','הומור רק אם הלקוח בכיוון. אם הוא לחוץ או מודאג, מוותרים ומקשיבים.']},
+   {bond:'כימיה = הלקוח מדבר והוא נהנה. מחפשים משהו משותף (מקום, ילדים, עבודה, תחביב), חוזרים על השם שלו, ומגיבים בהתלהבות אמיתית.'},
    {q:'"איפה אתם גרים? כמה זמן אתם בדירה?"', k:'live', l:'מגורים', in:'text', hint:'אם אתה מכיר את המקום, תגיד משהו עליו. מקום משותף מקרב מהר.'},
    {q:'פרט אישי לזכור ולהזכיר בזום (טיול, חתונה, תינוק בדרך, שיפוץ...)', k:'personal', l:'פרט אישי לזכור', in:'text', plain:true}
  ]},
@@ -362,44 +366,6 @@ const S = [
    {calc:'any'},
    {t:'new', tip:'דירה חליפית: מימון עד 70%. אם הדירה הנוכחית עוד לא נמכרה, לבדוק את לוח הזמנים ואם צריך הלוואת גישור עד שהכסף מהמכירה מגיע.'},
    {tip:'רואים מיד בטבלה אם עומדים. אם יש אתגר ביחס ההחזר או בהון העצמי, אומרים בעדינות כבר עכשיו: "יש פה אתגר, ובדיוק בשביל זה אני כאן", וממשיכים. אם אין שום היתכנות, עדיף לדעת עכשיו ולא בעוד חצי שעה.'}
- ]},
- {n:'3', t:'מה כואב ומה המטרה', tm:'3 דק׳', goal:'החלק הכי חשוב בשלב: לשמוע במילים של הלקוח מה כואב לו.', items:[
-   {q:'"מה גרם לכם לפנות דווקא עכשיו?"', k:'why', l:'למה עכשיו', in:'area'},
-   {t:'refi cons', q:'"מה הכי חשוב לכם?" (אפשר לסמן כמה)', k:'goal', l:'מטרה', in:'chips', o:['להוריד החזר חודשי','לקצר שנים','לשחרר כסף','לאחד הלוואות','להפסיק לפחד מהמדד','לא בטוחים']},
-   {t:'new dira', q:'"מה הכי חשוב לכם?" (אפשר לסמן כמה)', k:'goalN', l:'מטרה', in:'chips', o:['לקנות דירה ראשונה','לשדרג דירה','דירה להשקעה','לממש את הזכייה','החזר חודשי נוח','לגמור מהר יותר','להבין כמה אפשר לקנות','לא בטוחים']},
-   {t:'any', q:'"למה אתם צריכים את הכסף?" (אפשר לסמן כמה)', k:'goalA', l:'מטרה', in:'chips', o:['שיפוץ','עזרה לילדים','סגירת הלוואות ומינוס','רכב','השקעה','עסק','אירוע','אחר']},
-   {t:'rev', q:'"מה הכי חשוב לכם?" (אפשר לסמן כמה)', k:'goalV', l:'מטרה', in:'chips', o:['לעזור לילדים','להגדיל הכנסה חודשית','לסגור חובות או משכנתא','שיפוץ או טיפול רפואי','שקט כלכלי','לא בטוחים']},
-   {q:'"אם זה היה מסתדר, מה זה היה משנה לכם בבית?"', k:'quote', l:'במילים שלהם', in:'area', hint:'תרשום מילה במילה. תשתמש במשפט הזה בסיכום ובסגירה.'},
-   {t:'refi cons', q:'"ואם לא תשנו כלום, ותמשיכו לשלם ככה עוד הרבה שנים, איך זה מרגיש לכם?"', k:'cost', l:'מה יקרה אם לא ישנו', in:'text', hint:'ככה הלקוח אומר בעצמו למה הוא צריך שינוי, ואתה לא צריך לשכנע אותו.'},
-   {t:'new dira', q:'"ואם הקנייה תידחה בעוד שנה, מה זה אומר לכם?"', k:'costN', l:'מה יקרה אם ידחו', in:'text', hint:'ככה הלקוח אומר בעצמו למה חשוב לו להתקדם עכשיו.'},
-   {t:'any', q:'"ואם לא תשיגו את הכסף בזמן, מה זה אומר לכם?"', k:'costA', l:'מה יקרה בלי הכסף', in:'text', hint:'ככה הלקוח אומר בעצמו כמה זה דחוף לו.'},
-   {t:'rev', q:'"ואם לא תעשו כלום, איך תסתדרו בשנים הקרובות?"', k:'costV', l:'מה יקרה אם לא יעשו כלום', in:'text', hint:'ככה הלקוח אומר בעצמו למה הוא צריך את הכסף.'},
-   {bond:'שיקוף: "אני שומע שזה באמת חשוב לכם. זה מובן לגמרי." רק להראות שהבנת, בלי פתרונות.'}
- ]},
- {n:'4', t:'עליכם: גיל, עבודה והכנסה', tm:'3 דק׳', goal:'גיל, עבודה והכנסה קובעים מה הבנקים יאשרו.', items:[
-   {sub:'לווה 1'},
-   {grid:[
-     {k:'b1Name', l:'לווה 1', q:'שם', in:'text'},
-     {k:'b1Age', l:'לווה 1 - גיל', q:'"בן כמה אתה?"', in:'num'},
-     {k:'b1Emp', l:'לווה 1 - תעסוקה', q:'"אתה שכיר או עצמאי?"', in:'sel', o:['','שכיר','עצמאי','שכיר + עצמאי','פנסיונר','לא עובד כרגע']},
-     {k:'b1Role', l:'לווה 1 - תפקיד ומקום עבודה', q:'"מה התפקיד, ואיפה?"', in:'text'},
-     {k:'b1Sen', l:'לווה 1 - ותק', q:'"כמה זמן אתה שם?"', in:'text', ph:'שנים'},
-   ]},
-   {sub:'לווה 2'},
-   {grid:[
-     {k:'b2Name', l:'לווה 2', q:'שם', in:'text'},
-     {k:'b2Age', l:'לווה 2 - גיל', q:'"ואת/ה, בן/בת כמה?"', in:'num'},
-     {k:'b2Emp', l:'לווה 2 - תעסוקה', q:'"שכיר/ה או עצמאי/ת?"', in:'sel', o:['','שכיר','עצמאי','שכיר + עצמאי','פנסיונר','לא עובד/ת כרגע']},
-     {k:'b2Role', l:'לווה 2 - תפקיד ומקום עבודה', q:'"מה התפקיד, ואיפה?"', in:'text'},
-     {k:'b2Sen', l:'לווה 2 - ותק', q:'"כמה זמן שם?"', in:'text', ph:'שנים'},
-   ]},
-   {q:'"צפוי שינוי בהכנסות בשנים הקרובות? פרישה, לידה, מעבר עבודה?"', k:'change', l:'שינוי צפוי', in:'text'},
-   {sub:'ילדים, הכנסות והוצאות נוספות (נדרש לבקשה בבנק)'},
-   {grid:[
-     {k:'kidsN', l:'מספר ילדים', q:'"כמה ילדים יש לכם?"', in:'sel', o:['','0','1','2','3','4','5','6','7','8+']},
-     {k:'kidsAges', l:'גילאי הילדים', q:'"בני כמה הם?"', in:'text', ph:'למשל: 3, 7, 12'}
-   ]},
-   {bond:'מתעניינים באמת: "איך זה לעבוד ב...?" שאלה אנושית אחת באמצע שומרת על שיחה ולא על חקירה.'}
  ]},
  {n:'5', t:'הדירה והמשכנתא הקיימת', tm:'4 דק׳', tt:'refi cons', goal:'מספרים בערך. את המספרים המדויקים תקבל מהדו״ח.', items:[
    {grid:[
@@ -473,6 +439,44 @@ const S = [
    ]},
    {tip:'חשוב: להזמין את הילדים לשיחה הבאה. זו החלטה משפחתית, וכשהם מעורבים, הסגירה הרבה יותר קלה.'}
  ]},
+ {n:'3', t:'מה כואב ומה המטרה', tm:'3 דק׳', goal:'החלק הכי חשוב בשלב: לשמוע במילים של הלקוח מה כואב לו.', items:[
+   {q:'"מה גרם לכם לפנות דווקא עכשיו?"', k:'why', l:'למה עכשיו', in:'area'},
+   {t:'refi cons', q:'"מה הכי חשוב לכם?" (אפשר לסמן כמה)', k:'goal', l:'מטרה', in:'chips', o:['להוריד החזר חודשי','לקצר שנים','לשחרר כסף','לאחד הלוואות','להפסיק לפחד מהמדד','לא בטוחים']},
+   {t:'new dira', q:'"מה הכי חשוב לכם?" (אפשר לסמן כמה)', k:'goalN', l:'מטרה', in:'chips', o:['לקנות דירה ראשונה','לשדרג דירה','דירה להשקעה','לממש את הזכייה','החזר חודשי נוח','לגמור מהר יותר','להבין כמה אפשר לקנות','לא בטוחים']},
+   {t:'any', q:'"למה אתם צריכים את הכסף?" (אפשר לסמן כמה)', k:'goalA', l:'מטרה', in:'chips', o:['שיפוץ','עזרה לילדים','סגירת הלוואות ומינוס','רכב','השקעה','עסק','אירוע','אחר']},
+   {t:'rev', q:'"מה הכי חשוב לכם?" (אפשר לסמן כמה)', k:'goalV', l:'מטרה', in:'chips', o:['לעזור לילדים','להגדיל הכנסה חודשית','לסגור חובות או משכנתא','שיפוץ או טיפול רפואי','שקט כלכלי','לא בטוחים']},
+   {q:'"אם זה היה מסתדר, מה זה היה משנה לכם בבית?"', k:'quote', l:'במילים שלהם', in:'area', hint:'תרשום מילה במילה. תשתמש במשפט הזה בסיכום ובסגירה.'},
+   {t:'refi cons', q:'"ואם לא תשנו כלום, ותמשיכו לשלם ככה עוד הרבה שנים, איך זה מרגיש לכם?"', k:'cost', l:'מה יקרה אם לא ישנו', in:'text', hint:'ככה הלקוח אומר בעצמו למה הוא צריך שינוי, ואתה לא צריך לשכנע אותו.'},
+   {t:'new dira', q:'"ואם הקנייה תידחה בעוד שנה, מה זה אומר לכם?"', k:'costN', l:'מה יקרה אם ידחו', in:'text', hint:'ככה הלקוח אומר בעצמו למה חשוב לו להתקדם עכשיו.'},
+   {t:'any', q:'"ואם לא תשיגו את הכסף בזמן, מה זה אומר לכם?"', k:'costA', l:'מה יקרה בלי הכסף', in:'text', hint:'ככה הלקוח אומר בעצמו כמה זה דחוף לו.'},
+   {t:'rev', q:'"ואם לא תעשו כלום, איך תסתדרו בשנים הקרובות?"', k:'costV', l:'מה יקרה אם לא יעשו כלום', in:'text', hint:'ככה הלקוח אומר בעצמו למה הוא צריך את הכסף.'},
+   {bond:'שיקוף: "אני שומע שזה באמת חשוב לכם. זה מובן לגמרי." רק להראות שהבנת, בלי פתרונות.'}
+ ]},
+ {n:'4', t:'עליכם: גיל, עבודה והכנסה', tm:'3 דק׳', goal:'גיל, עבודה והכנסה קובעים מה הבנקים יאשרו.', items:[
+   {sub:'לווה 1'},
+   {grid:[
+     {k:'b1Name', l:'לווה 1', q:'שם', in:'text'},
+     {k:'b1Age', l:'לווה 1 - גיל', q:'"בן כמה אתה?"', in:'num'},
+     {k:'b1Emp', l:'לווה 1 - תעסוקה', q:'"אתה שכיר או עצמאי?"', in:'sel', o:['','שכיר','עצמאי','שכיר + עצמאי','פנסיונר','לא עובד כרגע']},
+     {k:'b1Role', l:'לווה 1 - תפקיד ומקום עבודה', q:'"מה התפקיד, ואיפה?"', in:'text'},
+     {k:'b1Sen', l:'לווה 1 - ותק', q:'"כמה זמן אתה שם?"', in:'text', ph:'שנים'},
+   ]},
+   {sub:'לווה 2'},
+   {grid:[
+     {k:'b2Name', l:'לווה 2', q:'שם', in:'text'},
+     {k:'b2Age', l:'לווה 2 - גיל', q:'"ואת/ה, בן/בת כמה?"', in:'num'},
+     {k:'b2Emp', l:'לווה 2 - תעסוקה', q:'"שכיר/ה או עצמאי/ת?"', in:'sel', o:['','שכיר','עצמאי','שכיר + עצמאי','פנסיונר','לא עובד/ת כרגע']},
+     {k:'b2Role', l:'לווה 2 - תפקיד ומקום עבודה', q:'"מה התפקיד, ואיפה?"', in:'text'},
+     {k:'b2Sen', l:'לווה 2 - ותק', q:'"כמה זמן שם?"', in:'text', ph:'שנים'},
+   ]},
+   {q:'"צפוי שינוי בהכנסות בשנים הקרובות? פרישה, לידה, מעבר עבודה?"', k:'change', l:'שינוי צפוי', in:'text'},
+   {sub:'ילדים, הכנסות והוצאות נוספות (נדרש לבקשה בבנק)'},
+   {grid:[
+     {k:'kidsN', l:'מספר ילדים', q:'"כמה ילדים יש לכם?"', in:'sel', o:['','0','1','2','3','4','5','6','7','8+']},
+     {k:'kidsAges', l:'גילאי הילדים', q:'"בני כמה הם?"', in:'text', ph:'למשל: 3, 7, 12'}
+   ]},
+   {bond:'מתעניינים באמת: "איך זה לעבוד ב...?" שאלה אנושית אחת באמצע שומרת על שיחה ולא על חקירה.'}
+ ]},
  {n:'6', t:'החשבון והתמונה הכללית', tm:'3 דק׳', goal:'דברים שמשנים את התיק: חשבון, הלוואות, חסכונות ותוכניות.', items:[
    {grid:[
      {k:'oshBank', l:'עו״ש היום (לאן נכנסת המשכורת)', q:'"איפה חשבון העו״ש שלכם היום?"', in:'sel', other:true, o:[''].concat(BANKS.map(b=>b[0]))},
@@ -510,7 +514,8 @@ const S = [
    {dyn:'price'},
    {silence:true},
    {q:'איך הלקוח הגיב?', k:'priceR', l:'תגובה למחיר', in:'sel', o:['','מקובל, בסדר','שאל שאלות','התלבט / נרתע'], plain:true},
-   {obj:true}
+   {obj:true},
+   {why:true}
  ]},
 
  {stage:'שלב 4', t:'סיכום וחתירה לסגירה', d:'מסכמים, בודקים כמה הלקוח מוכן, ומבקשים החלטה. לא מסיימים ב"נדבר".'},
@@ -551,23 +556,25 @@ const S = [
 ];
 
 const CHECK = [
- ['לפני השיחה',['בדקתי מאיפה הליד הגיע ומה הוא ראה (מודעה, מדריך, המלצה)','פתחתי דף חדש ("לקוח חדש") ומילאתי שם וטלפון','מקום שקט, אוזניות, ושני מועדים פנויים ביומן','ברור לי מה המטרה: לצאת עם הסכם, זום או דו״ח']],
- ['שלב 1 · קירוב וחיבור',['שאלתי אם זה זמן נוח לדבר','מצאתי משהו משותף ורשמתי פרט אישי אחד','קראתי ללקוח בשם, יותר מפעם אחת']],
- ['שלב 2 · בירור צרכים',['🤝 הסכמה 1: הלקוח הסכים לכללי השיחה','הלקוח דיבר יותר ממני','רשמתי את הכאב שלו במילים שלו, מילה במילה','שאלתי מה יקרה אם לא ישנו כלום, ושמעתי את התשובה','אספתי את כל המידע לבנק: גילאים, עבודה, הכנסות, ילדים, הכנסות והוצאות נוספות','⚡ בדיקה מהירה מיד אחרי החיבור: שווי, הון עצמי, הכנסות נטו והתחייבויות, וידעתי אם עומדים ביחס ההחזר ובאחוז המימון','דירה חליפית: שווי הדירה הנמכרת, המשכנתא עליה, עלויות המכירה, ההון שיישאר, הון נוסף ומתי יגיע הכסף (מימון עד 70%)','בדקתי מי מחליט, וששניהם מעורבים','🤝 הסכמה 2: הלקוח אמר "נכון" על השיקוף ורוצה לטפל בזה','לא נתתי ייעוץ ולא פתרונות בשלב הזה']],
- ['שלב 3 · התהליך והמחיר',['הסברתי את התהליך בשתי דקות, בלי פרטים מקצועיים','חיברתי את ההסבר למטרה שהלקוח אמר','🤝 הסכמה 3: "זה נשמע כמו מה שאתם צריכים?"','אמרתי את המחיר פעם אחת, בביטחון, ושתקתי','לא הצעתי הנחה בלי תמורה']],
- ['שלב 4 · סיכום וסגירה',['סיכמתי בקול, עם המשפט של הלקוח','שאלתי מ-1 עד 10, וטיפלתי במה שחסר','ביקשתי החלטה, ולא סיימתי ב"נדבר"','יצאנו עם צעד הבא ביום ובשעה','המסמך הראשון: הוצא בשיחה או נקבע תאריך יעד','סיימתי בתודה חמה ובמשפט אישי (הפרט שרשמתי)']],
- ['מה הלקוח קיבל ממני',['סיכום מקצועי בוואטסאפ, תוך 10 דקות מהשיחה','הזמנה ברורה להתחיל: "שלחו לי מתחילים" (אם לא נסגר בשיחה)','קישור אחד ברור למסמך הראשון, עם הוראות לבנק שלו','תאריך ושעה לצעד הבא, כתובים בהודעה','הרגשה שמישהו מקצועי לוקח אחריות: "אני כאן לכל שאלה"']],
- ['אחרי השיחה (תוך 10 דקות)',['הליד נשמר באפליקציה, והסטטוס נכון','רשמתי ביומן את הזום או את שיחת ההמשך, עם תזכורת','אם המסמך לא הגיע עד היעד: תזכורת או שיחה','אם נשלח הסכם: בדיקה אם נחתם תוך 24 שעות','רשמתי לעצמי משפט אחד: מה עבד ומה לשפר']]
+ ['לפני השיחה',['ליד חדש פתוח, יודע מאיפה הגיע, ויש 2 מועדים פנויים ביומן']],
+ ['שלב 1 · קירוב',['סמול טוק וחיבור: שם, משהו משותף, ורשמתי פרט אישי']],
+ ['שלב 2 · בירור',['🤝 הסכמה 1: כללי השיחה','⚡ בדיקה מהירה: עומדים ביחס ההחזר ובאחוז המימון?','שמעתי את הכאב במילים שלו ורשמתי','🤝 הסכמה 2: "נכון" על השיקוף']],
+ ['שלב 3 · מחיר',['תהליך בקצרה + 🤝 הסכמה 3','אמרתי מחיר פעם אחת ושתקתי (בלי הנחה)']],
+ ['שלב 4 · סגירה',['שאלתי 1–10 וטיפלתי במה שחסר','יצאנו עם צעד הבא ביום ובשעה + מסמך ראשון']],
+ ['אחרי השיחה',['סיכום בוואטסאפ נשלח, וזום/המשך ביומן']]
 ];
 
 const OBJ = [
- ['"זה יקר"','"אני מבין. בואו נשים את זה בפרופורציה: המטרה היא לחסוך לכם הרבה יותר ממה שהליווי עולה. השאלה היא לא כמה זה עולה, אלא כמה עולה להשאיר את המצב כמו שהוא." ואם צריך: "יקר ביחס למה?"'],
+ ['"זה יקר לי"','קודם מבודדים: "אני שומע. חוץ מהמחיר, יש עוד משהו שמעכב אתכם?" אם רק המחיר: "בואו נשים את זה בפרופורציה. שכר הטרחה הוא [___] ₪ פעם אחת, והמשכנתא איתכם 20–30 שנה. מספיק שאשיג לכם תנאים קצת יותר טובים, וזה מחזיר את עצמו כמה פעמים. השאלה היא לא כמה זה עולה, אלא כמה עולה להשאיר את המצב כמו שהוא."'],
+ ['"יקר ביחס למה?"','"כשאתם אומרים יקר, זה ביחס לתקציב שלכם כרגע, או ביחס להצעה אחרת שקיבלתם?" ככה מגלים מה באמת מפריע: תקציב (אפשר לפרוס תשלום), או השוואה (עונים כמו בשורה הבאה).'],
+ ['"קיבלתי הצעה ב-5,000 ₪ ואתה 7,500"','"טוב ששאלתם, זו בדיוק השאלה הנכונה. ההפרש הוא 2,500 ₪, פעם אחת, על משכנתא של מאות אלפי שקלים לעשרות שנים. השאלה האמיתית היא לא מי זול יותר, אלא מי ישיג לכם יותר. תשאלו אותו שלושה דברים: הוא מנהל בעצמו את המשא ומתן מול כמה בנקים? הוא מלווה אתכם עד החתימה ועד שהכסף עובר? ומה קורה אם בנק מסרב? אם התשובות זהות, אני הראשון שיגיד לכם לקחת את הזול. אצלי התשובה לשלושתן היא כן, ולכן המחיר הוא 7,500."'],
+ ['"אתה יכול להוריד?"','"אני לא מוריד מחיר, כי המחיר משקף את העבודה שאני עושה בשבילכם. מה שאני כן יכול לעשות: [תמורה, למשל תשלום מלא מראש / פריסה]." הנחה רק בתמורה למשהו, אף פעם לא סתם.'],
  ['"אני אחשוב על זה"','"בטח, זו החלטה חשובה. על מה בדיוק אתם מתלבטים: על המחיר, על התזמון, או שמשהו לא היה ברור?" ואז עונים על הדבר האמיתי.'],
  ['"נלך לבנק לבד"','"זו אפשרות. רק חשוב לדעת שהבנקאי מקבל משכורת מהבנק. אצלי כמה בנקים מתחרים עליכם, ואני יודע מה לבקש ומתי לא להסכים."'],
  ['"הבנק נתן הצעה טובה"','"מעולה, תשלחו לי אותה. אם אראה שאי אפשר להשיג יותר, אגיד לכם בכנות."'],
- ['"צריך לדבר עם בן/בת הזוג"','"בטח. בואו נקבע שיחה קצרה עם שניכם, מחר ב-[שעה] או ביום [___]?"'],
- ['"יועץ אחר זול יותר"','"יכול להיות. כדאי לשאול אם הוא מנהל בעצמו משא ומתן מול כמה בנקים ומלווה עד החתימה. ההבדל במחיר קטן מההבדל בתוצאה."']
+ ['"צריך לדבר עם בן/בת הזוג"','"בטח. בואו נקבע שיחה קצרה עם שניכם, מחר ב-[שעה] או ביום [___]?"']
 ];
+const WHYME = ['ליווי אישי שלי מההתחלה ועד החתימה. אתם מדברים איתי, לא עם מוקד או עם עוזר.','אני מביא כמה בנקים להתחרות עליכם ומנהל את המשא ומתן בעצמי.','חבר בהתאחדות יועצי המשכנתאות, ועובד בשקיפות מלאה: הכל כתוב בהסכם.','דירוג 5.0 בגוגל, מלקוחות אמיתיים.','את התשלום השני משלמים רק כשיש אישור עקרוני. אני מצליח רק כשאתם מתקדמים.'];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -575,13 +582,14 @@ const FIELDS = [];
 function field(f){
   FIELDS.push(f);
   let ctl='';
-  if(f.in==='sel') ctl=`<select data-k="${f.k}">${f.o.map(o=>`<option value="${esc(o)}">${o?esc(o):'—'}</option>`).join('')}</select>`;
-  if(f.other){ FIELDS.push({k:f.k+'O', l:f.l+' (אחר)', in:'text'}); ctl += `<input type="text" class="otherin" data-k="${f.k}O" placeholder="איזה? מקלידים ידנית" style="display:none;margin-top:6px">`; }
+  if(f.in==='sel' && !f.other && f.o.filter(Boolean).length<=8){ const opts=f.o.filter(Boolean); ctl=`<div class="chips radio" data-k="${f.k}">${opts.map(o=>`<label><input type="radio" name="r_${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`; }
+  else if(f.in==='sel') ctl=`<select data-k="${f.k}">${f.o.map(o=>`<option value="${esc(o)}">${o?esc(o):'—'}</option>`).join('')}</select>`;
   else if(f.in==='area') ctl=`<textarea data-k="${f.k}"></textarea>`;
   else if(f.in==='chips') ctl=`<div class="chips" data-k="${f.k}">${f.o.map(o=>`<label><input type="checkbox" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
   else if(f.in==='radio') ctl=`<div class="chips radio" data-k="${f.k}">${f.o.map(o=>`<label><input type="radio" name="r_${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
   else if(f.in==='date'||f.in==='time') ctl=`<input type="${f.in}" data-k="${f.k}">`;
-  else ctl=`<input type="text" data-k="${f.k}" ${f.in==='num'?'inputmode="numeric"':''} placeholder="${esc(f.ph||'')}">`;
+  else { const isMoney = f.in==='num' && /₪/.test(f.l||''); ctl=`<div class="${isMoney?'moneyw':''}"><input type="text" data-k="${f.k}" ${f.in==='num'?'inputmode="numeric"':''} ${isMoney?'class="money"':''} placeholder="${esc(f.ph||(isMoney?'0':''))}"></div>`; }
+  if(f.other){ FIELDS.push({k:f.k+'O', l:f.l+' (אחר)', in:'text'}); ctl += `<input type="text" class="otherin" data-k="${f.k}O" placeholder="איזה? מקלידים ידנית" style="display:none;margin-top:6px">`; }
   return `<div class="q"${f.t?` data-t="${f.t}"`:''}${f.showIf?` data-if="${f.showIf}"`:''}><div class="qt ${f.plain||f.in==='date'||f.in==='time'||!/^"/.test(f.q)?'plain':''}">${esc(f.q)}</div>${f.hint?`<div class="hint">${esc(f.hint)}</div>`:''}${ctl}</div>`;
 }
 function agreeHtml(it){ FIELDS.push({k:it.k,l:it.l,in:"chk"}); return `<div class="agree"><div class="ah">🤝 הסכמה ${it.agree} מתוך 3</div><div class="say">${esc(it.say)}</div><label class="check big"><input type="checkbox" data-k="${it.k}"> הלקוח הסכים</label></div>`; }
@@ -593,8 +601,10 @@ function itemHtml(it){
   if(it.bond) return `<div class="bond">${esc(it.bond)}</div>`;
   if(it.dyn) return `<div class="say dyn" id="d_${it.dyn}"></div>`;
   if(it.calc) return `<div class="calc" id="calc_${it.calc}"></div>`;
+  if(it.list) return `<div class="rules"><b>${esc(it.list)}</b><ul>${it.items.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
   if(it.rules) return `<div class="rules"><b>💜 חיבור לאורך כל השיחה</b><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
   if(it.silence) return `<div class="silence">🤫 <b>עכשיו שותקים.</b> נותנים ללקוח לענות ראשון, גם אם זה לוקח כמה שניות. לא מוסיפים הסברים, לא מצדיקים ולא מציעים הנחה.</div>`;
+  if(it.why) return `<details class="obj" open><summary>⭐ למה דווקא אני? (כשהלקוח משווה)</summary><div><b>"אתם יכולים לבחור כל יועץ. הנה למה לקוחות בוחרים בי:"</b></div>${WHYME.map(w=>`<div>• ${esc(w)}</div>`).join('')}<div class="small" style="color:var(--muted)">ומסיימים בשאלה: "מה מכל זה הכי חשוב לכם?"</div></details>`;
   if(it.obj) return `<details class="obj"><summary>התנגדות? פתח לתשובות מוכנות</summary>${OBJ.map(o=>`<div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div>`).join('')}</details>`;
   if(it.grid) return `<div class="grid">${it.grid.map(field).join('')}</div>`;
   if(it.checklist) return CHECK.map((g,gi)=>`<div class="subh">${esc(g[0])}</div>`+g[1].map((t,ti)=>{ const k=`cl${gi}_${ti}`; FIELDS.push({k,l:t,in:'chk',noexp:true}); return `<label class="check cl"><input type="checkbox" data-k="${k}"> ${esc(t)}</label>`; }).join('')).join('') + `<div class="clscore" id="clScore"></div>`;
@@ -605,9 +615,11 @@ function itemHtml(it){
   return field(it);
 }
 let html='';
+let secNo = 0;
 for(const s of S){
   if(s.stage){ html+=`<div class="stage"><span>${esc(s.stage)}</span><div><b>${esc(s.t)}</b><small>${esc(s.d)}</small></div></div>`; continue; }
-  html+=`<div class="sec"${s.tt?` data-t="${s.tt}"`:''}><h2><span class="n">${s.n}</span>${esc(s.t)}<span class="tm">${s.tm}</span></h2><div class="goal">${esc(s.goal)}</div>`;
+  const auto = /^[0-9]/.test(s.n); const nLbl = auto ? String(++secNo) : s.n;
+  html+=`<div class="sec"${s.tt?` data-t="${s.tt}"`:''}><h2><span class="n"${auto?" data-auto=\"1\"":""}>${nLbl}</span>${esc(s.t)}<span class="tm">${s.tm}</span></h2><div class="goal">${esc(s.goal)}</div>`;
   for(const it of s.items){
     const piece = itemHtml(it);
     html += (it.t && !(it.k && !it.agree && !it.say)) ? `<div data-t="${it.t}">${piece}</div>` : piece;
@@ -616,6 +628,7 @@ for(const s of S){
 }
 $('app').innerHTML = html;
 
+document.addEventListener('click', e=>{ const i=e.target.closest('.chips.radio input'); if(!i) return; if(i.dataset.was==='1'){ i.checked=false; i.dataset.was=''; i.dispatchEvent(new Event('change',{bubbles:true})); } else { document.querySelectorAll(`input[name="${i.name}"]`).forEach(x=>x.dataset.was=''); i.dataset.was='1'; } }, true);
 function get(k){
   const el=document.querySelector(`[data-k="${k}"]`); if(!el) return '';
   if(el.classList.contains('chips')) return [...el.querySelectorAll('input:checked')].map(i=>i.value).join(', ');
@@ -626,8 +639,9 @@ function setv(k,v){
   const el=document.querySelector(`[data-k="${k}"]`); if(!el) return;
   if(el.classList.contains('chips')) el.querySelectorAll('input').forEach(i=>i.checked=(v||'').split(', ').includes(i.value));
   else if(el.type==='checkbox') el.checked = v==='כן';
-  else el.value=v||'';
+  else el.value = el.classList.contains('money') && nums(v) ? Number(nums(v)).toLocaleString('he-IL') : (v||'');
 }
+document.addEventListener('input', e=>{ const el=e.target; if(!el.classList || !el.classList.contains('money')) return; const d=nums(el.value); el.value = d ? Number(d).toLocaleString('he-IL') : ''; }, true);
 const nums = v => String(v||'').replace(/[^\d]/g,'');
 const money = v => { const n=nums(v); return n ? Number(n).toLocaleString('he-IL') : ''; };
 const heDate = d => d ? d.split('-').reverse().join('.') : '';
@@ -717,6 +731,7 @@ function calcHtml(D){
 function update(){
   const name=get('name'), D=dealKey();
   document.querySelectorAll('#app [data-t]').forEach(e=>{ e.style.display = e.dataset.t.split(' ').includes(D) ? '' : 'none'; });
+  { let n=0; document.querySelectorAll('#app > .sec').forEach(sec=>{ const el=sec.querySelector('h2 .n[data-auto]'); if(!el || sec.style.display==='none') return; el.textContent=++n; }); }
   document.querySelectorAll('#app [data-if]').forEach(e=>{ if(e.style.display==='none') return; let c=e.dataset.if, neg=c[0]==='!'; if(neg) c=c.slice(1); const [k,v]=c.split('|'); const hit=get(k).includes(v); e.style.display = (neg?!hit:hit) ? '' : 'none'; });
   $('cName').textContent = (name || 'לקוח חדש') + ' · ' + (DEALS.find(d=>d[0]===D)[1]);
   document.title = 'שיחה ראשונה' + (name?' · '+name:'');
@@ -796,6 +811,16 @@ function update(){
     if(!sitTxt.includes('class="ph"')) und.push(plain(sitTxt).trim()+'.');
     if(quote && quote.length<=140) und.push(`ומה שאמרתם ונשאר איתי: "${quote}"`);
     if(und.length) cm += `*מה הבנתי מכם*\n` + und.map(x=>'• '+x).join('\n') + '\n\n';
+    const fx=[];
+    [[get('b1Name')||'לווה 1','b1'],[get('b2Name')||'לווה 2','b2']].forEach(([nm,p])=>{ const a=get(p+'Age'), em=get(p+'Emp'), inc=money(get(p+'Inc')); if(a||em||inc) fx.push(nm+': '+[a?'בן/בת '+a:'', em, inc?'נטו '+inc+' ₪':''].filter(Boolean).join(', ')); });
+    if(D==='refi'||D==='cons'){ if(N('bal')||bankTxt) fx.push('המשכנתא היום: '+[N('bal')?'כ-'+fmt(N('bal'))+' ₪':'', bankTxt?'ב'+bankTxt:''].filter(Boolean).join(' ')); if(pay) fx.push('החזר חודשי: כ-'+pay+' ₪'); }
+    if(D==='new'){ if(N('price')) fx.push('מחיר הדירה: '+fmt(N('price'))+' ₪'); if(equityNew()) fx.push('הון עצמי: '+fmt(equityNew())+' ₪'); if(N('price')) fx.push('משכנתא נדרשת: כ-'+fmt(Math.max(N('price')-equityNew(),0))+' ₪'); }
+    if(D==='dira'){ if(N('dPrice')) fx.push('מחיר בחוזה: '+fmt(N('dPrice'))+' ₪'); if(N('dEquity')) fx.push('הון עצמי: '+fmt(N('dEquity'))+' ₪'); }
+    if(D==='any'){ if(N('aVal')) fx.push('שווי הדירה: '+fmt(N('aVal'))+' ₪'); if(N('aMort')) fx.push('משכנתא קיימת: '+fmt(N('aMort'))+' ₪'+(get('aBank')?' ב'+(get('aBank')==='אחר'?get('aBankO'):'בנק '+get('aBank')):'')); if(N('aNeed')) fx.push('הסכום הדרוש: '+fmt(N('aNeed'))+' ₪'); }
+    if(D==='rev'){ if(N('vVal')) fx.push('שווי הדירה: '+fmt(N('vVal'))+' ₪'); if(N('vNeed')) fx.push('הסכום הדרוש: '+fmt(N('vNeed'))+' ₪'); }
+    const pain = get('why') || get('cost') || get('costN') || get('costA') || get('costV');
+    if(pain) fx.push('מה שהכי מטריד אתכם: '+pain);
+    if(fx.length) cm += '*הנתונים שמסרתם לי* (תקנו אותי אם משהו לא מדויק)\n' + fx.map(x=>'• '+x).join('\n') + '\n\n';
     cm += `*מה אני עושה בשבילכם*\n` + STEPS.map(s=>'• '+s.replace(/^אני /,'')).join('\n') + '\n\n*הצעדים הבאים*\n';
     const st=[];
     if(isClose) st.push(`הסכם הליווי: שלחתי לכם לחתימה${fee?`. שכר הטרחה ${fee} ₪ + מע״מ, 50% בחתימה והיתרה רק באישור עקרוני מהבנק`:''}.`);
