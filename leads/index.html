@@ -134,7 +134,7 @@ html,body{overflow-x:hidden}
 .card .cm{font-size:14.5px;color:var(--muted);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap}
 .card .cr{font-size:14px;color:#8a6a2c;margin-top:4px}
 .badge{border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;background:var(--soft);color:var(--deep);white-space:nowrap}
-.b-hot{background:#e3f4ea;color:#1f7a4d}.b-quote{background:#fff3d6;color:#8a6a2c}.b-work{background:#e5ecfa;color:#2c4a8a}.b-paid{background:#1f7a4d;color:#fff}.b-lost{background:#f3e1e4;color:#a3283b}.b-future{background:#eee;color:#555}
+.b-new{background:#5c2469;color:#fff}.b-hot{background:#e3f4ea;color:#1f7a4d}.b-quote{background:#fff3d6;color:#8a6a2c}.b-work{background:#e5ecfa;color:#2c4a8a}.b-paid{background:#1f7a4d;color:#fff}.b-lost{background:#f3e1e4;color:#a3283b}.b-future{background:#eee;color:#555}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .kpi{background:#fff;border-radius:14px;padding:10px;text-align:center;border:1px solid var(--line)}
@@ -207,6 +207,7 @@ html,body{overflow-x:hidden}
 <header class="topnav">
   <div class="ttl" id="navTitle">הלידים שלי<small>גיא ג׳רפי · ייעוץ משכנתאות</small></div>
   <span class="savest" id="saveState"></span>
+  <a class="btn soft" href="funnel.html" style="text-decoration:none">📊 הצ׳אט</a>
   <button class="btn soft" id="navList">👥 לקוחות</button>
 </header>
 
@@ -887,9 +888,9 @@ function update(){
 }
 
 // ===================== האפליקציה: שמירה בגוגל, רשימה ודף לקוח =====================
-const STATUSES = ['בתהליך חימום','ממתין למסמכים','בעבודה','ניתנה הצעת מחיר וטרם סגר','עסקה עתידית','נסגר – שולם','לא נסגר'];
+const STATUSES = ['ליד חדש מהצ׳אט','בתהליך חימום','ממתין למסמכים','בעבודה','ניתנה הצעת מחיר וטרם סגר','עסקה עתידית','נסגר – שולם','לא נסגר'];
 const REASONS = ['לא ענה / נעלם','לא עומד ביחס החזר','אין מספיק הון עצמי','אין היתכנות (שווי / תקרת מימון)','בחר יועץ אחר','הלך ישירות לבנק','שכר הטרחה','לא רלוונטי כרגע','אחר'];
-const BADGE = {'בתהליך חימום':'b-hot','ממתין למסמכים':'b-work','בעבודה':'b-work','ניתנה הצעת מחיר וטרם סגר':'b-quote','עסקה עתידית':'b-future','נסגר – שולם':'b-paid','לא נסגר':'b-lost'};
+const BADGE = {'ליד חדש מהצ׳אט':'b-new','בתהליך חימום':'b-hot','ממתין למסמכים':'b-work','בעבודה':'b-work','ניתנה הצעת מחיר וטרם סגר':'b-quote','עסקה עתידית':'b-future','נסגר – שולם':'b-paid','לא נסגר':'b-lost'};
 const API_URL = 'https:\/\/script.google.com/macros/s/AKfycbz_zivnWn_Zwb1mcQDb3exVv_Tg3LCI0H1kGV7b7RSE_JcXkbucbBv3c2ArimvBQAUlpw/exec';
 const DEMO = location.protocol === 'file:';
 async function api(fn, args){
