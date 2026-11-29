@@ -14,6 +14,19 @@
   history.replaceState(null, '', location.pathname + '?k=' + encodeURIComponent(KEY));
   $('app').hidden = false;
 
+  /* the iPhone home-screen app may keep an old copy of the page: check for a newer one and reload once */
+  (function () {
+    var me = document.querySelector('script[src*="admin.js"]'), cur = +((me && me.src.match(/v=(\d+)/)) || [0, 0])[1];
+    fetch('admin.html?r=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var nv = +((t.match(/admin\.js\?v=(\d+)/)) || [0, 0])[1], flag = 'hs-upd-' + nv;
+      var done = false; try { done = sessionStorage.getItem(flag); } catch (e) {}
+      if (nv > cur && !done) {
+        try { sessionStorage.setItem(flag, '1'); } catch (e) {}
+        location.replace(location.pathname + '?k=' + encodeURIComponent(KEY) + '&r=' + nv + location.hash);
+      }
+    }).catch(function () {});
+  })();
+
   var base = location.href.replace(/[^/]*([?#].*)?$/, '');
   var typeName = { fee: 'ייעוץ וליווי פיננסי', family: 'ליווי כלכלי למשפחה' };
 
