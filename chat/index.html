@@ -83,7 +83,7 @@ header.top .in{display:flex;align-items:center;justify-content:space-between;gap
 .chead b{display:block;font-size:15.5px;line-height:1.2}
 .chead small{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.9}
 .chead small i{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}
-.chead .rs{margin-inline-start:auto;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
+.chead .rs{margin-inline-start:8px;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer}
 #log{flex:1;overflow-y:auto;padding:14px 12px 10px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,#fbf8fd,#f5eff9);overscroll-behavior:contain}
 .row{display:flex;align-items:flex-end;gap:7px;max-width:100%}
 .row.me{justify-content:flex-end}
@@ -110,6 +110,15 @@ header.top .in{display:flex;align-items:center;justify-content:space-between;gap
 .opt.wa{background:var(--wa);border-color:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .opt.main{background:linear-gradient(135deg,var(--night),var(--purple));border-color:transparent;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center}
 .opt svg{width:19px;height:19px;flex:none}
+.multi .opt{text-align:right;padding-inline:16px}
+.opt.sel{background:var(--soft);border-color:var(--purple)}
+.opt.sel::before{content:"✓ ";font-weight:700}
+.opt.go[disabled]{opacity:.45;cursor:default}
+.undo{background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;cursor:pointer;justify-self:start;align-self:flex-start;padding:2px 4px}
+.opts.two .undo{grid-column:1/-1}
+.prog{height:4px;background:var(--soft)}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.ptxt{margin-inline-start:auto;font-size:12px;opacity:.9;white-space:nowrap}
 .res .lbl{font-size:13px;color:var(--muted)}
 .res .big{font-size:22px;font-weight:700;color:var(--purple);line-height:1.2;margin:2px 0 6px}
 .res .note{font-size:13.5px;color:var(--muted);margin:0}
@@ -206,8 +215,10 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       <div class="chead">
         <div class="av"><img src="data:image/webp;base64,UklGRlpDAABXRUJQVlA4IE5DAABQ4wGdASowAkgDPm00lkkkJaosoZEZkZANiWdu0ffptiA2i+85d+4UD7R2/5+biwmgKbL+65otHsQv9Z+wv57/VD5xPM5ePN6HfUXKz3jTFTmGrfFAnjM/X3sHfr71shN6oiypmlK3cb9rKmaRe10e1lTNKCnoNzLGnqDxmlBT0ID5fLNChbbzbt+7575Y0qgKxoXVOapmlB+0Z088iAGRr3/+zloYZKFnOEMg+38WZ97KekqBi6WQtkGbrvCbDosaVPR5ml9eA7hMf6QUjJdrRb3XGkn1ap64vLQAGhMsTVHw6P0EcZ3XpVH+8CoUQAzkt6hp46tN+6d7uwYImUhNn7+l6o2jmTSAxxPpJfdZXUWRZecNpU89+fTv6jdNrwhVdsQY5/iXUhMYWs7pkpvxddJZpQU9BBMnyrulMiFYVXEaIaZ9pTzceOgdjuaBLrozaAjq4E9wRva2+qp4ORrA8M2UmRN6Kh7WVNKH5p56akc0iNaPmbBDkVdfrQ1cK4Wfy+Ig9edTAKb3egjm93kl4FRy3xlIV4TOCQ3B2j0iEmFB7wbT2CrahbgLPbJgmRamRXRPLynm58c49U16UxIlXX0ccLAMqHucCoLzUfE2eR0NQpCzspX38P5zVs+cMITuX7yQO6bxzkZO624gwwaIoWQq33x/NQbccvJrDipF/hXeHLAEpBEntHLbNPDGW/OPSpm0HHi0S1Ln8ZUuKZbot5z5X0MR7AENc8MhNNcj52cfNsX83vrl6UGMLClamFhLqFyS3dVSoD8TwOAuKhb3eW0j56P0Pyw8QJG62YdBEZB1gqmaUFPnvn+yiVjRudvqt/BBZduGhnBSCrypRh/tWslT4ISBC5S8DuYeykqieDfmlz0CamXuxjh7hJQzyvGbvlA6lLY30w2DwEeOGOI7dZUfWaQ5ePFcb/e0rAqHtZUzTQZQvTIJmUcX8pVL/7r6rHN/8q770kKaN6akqRi8bFdMUHhZvJ7kQo8U6LHRiWkB5daqgll+5PykMl1gY7XDDNW0mUYFPDc3o7cfA7Py8YusDP7qblXHWkPNSMW6zx4n3IStmjNiCrhtuF1A2Jk0JiWcT0NClWtprGkz6L8iw6xppmFx75DFOBhV7tNBTwkAS4STLTQ783UTIftuWxZjdmOUjvfvuI5b/x3mov2j2HHzRsU7FR/Ul2/BGJN9LQg3qvoCh+8fz6oDxLD7tNhohxiSLuepzLt1XPsjMIjMP83nZKDKVHf12PIItCPQKU4BLImXd5JWw43rEh7FDeHcSX4AbN3KyfDS6YWFquIEEBaFCV8lk/rDirBCu71tKQNtAJ+Cnomht6YFQ9so1QaDik5fBWPEVSZsiJ8CXBq6kohBIkegrHQXsFvtQdR0S1c6/2rr2qUCat70grmI02/mx5O6j2uFi6mZ0yuseZ+mj7fou83vpEmXVEY3RAXZEFdKqMwtr9V9kaq83z67k3PzvAeaIXC7GRQRDk0tnjQyUhd+lQGg8CeBUWdEdvnj0U67n1Mpqc1TNjE9A8ZpKT9J0H6wGQwub1/JTIgaEOa7PpyxwSJ2ygGYJirUrAtDwiiUrlbcf5JqYOVNURZU+dUQBaQJNd9da/Z+eCCDzEesGh9xk9MTtkLGHgchYm7rFxljSp6B4zSisClb2hbjNfaIS/oK6kKTXeX3TebyVyvLP4bzbQd1rkP82GxdGt8Cg4BaLARfTXxM4EplZM8ZMdjxB2/gFQ8Ju9AzY9URUPGXktfxoereE0rndG+oqJ5Mpe5Mnf4EO4LFz24TfHnPHR7TZlPDXqnFfUoqnIrkWykCThEVZkhrlTkp3KVPQPGaaS+QxNAaR3ild37O/Bj52ptPUL9Pz24Tv6d9VW0RqW0EIk/QLIyJgtZ/JEkC9bcNBUxiU0P8K0Dl+qMZoVwqZpQU9A8plpq1Rwi7bAB6ckObDznJyCSyo6AEvKLcXRGLOIllKCY+a3kbCY73tXeQRwfR0pEuIsVl0s/wdUzQQDWQ/XkNIM5KegeKxaGVHxFQTo9pJEIjJj1JaniHeqBfovmt36BR+HrlXhXYOZv/L/BbyVpznE6KnTgBoB2dWYaldVWfNRmCmzISNtln9IHR7+SAUh9t3mXuhHaTfVgoKpQdgIjP+IsN+m/31r6IULSV8qF0aAjwheziP+2yZrJhMDhcWS3qfKTZaU93jEKQ91av/3bDStEHd5Uf5v8iWXLsV1P6/5frDq9qtVtr9cre/vkzvRAbgWO43sR2wjWhLp/vBOJbXltRJw4JeA4OuBw4cMnYXpJ9wpaqUKa1u9A7hmshN3L2WdOQ90pQAqjmSxvil4S7mG4MdHjBF9SD+w4TFLlsys86PrqyEL1EtzfVNQvqtzH77AFhAxSel9KqGwbm1GwwNmt0d8wpm1rwB2djbtoo7bS9RO3JRHfHYSe+vSeixKcn9URzmuOG2pe4OJuc82bltdW/UizUrL0IxmE2YztpplolGLBSC2JKHwFwdCOW3DEubkKYFX6kktun4j20pzll5Z6DUgJZ26rRa25vRZgxev9Mlqjv8JannoRifxiHa79O7oU/R1lGT1eHfgvcbs0QWH4zkVbRaZD8rVCL8Aa0YOibL/eTqgzTSma9R5WvWdETUTdDy07cDiRYTcpZXxa1n//DLNcy0Z/iZR+MNDwZKi2AO8xCcOlmhaJkgSxo+ns3pRTsDyEvOwPI/T5f7ZtaJJtA/RZTkdplktEOSy9tvC7LNI+oz+Na9+Bejtbeoz1L4wZcR3SNJGMyq2BRnFDKue2dooMNCqDugrIzf1v11KtaxSbG1OgGjMoTCdB89K9c1/OpSxhjyqbKaTpCv84RAgkO3ClH3E7asRhjSqAo5hg3YiLzDJI3jznHZ+A5m/HdEd7wRav3+2OExDzOEwey6m7hT4pTH6EHjVxUaJ5+EPheBFJ+OudVt48OtIV87fqNfTLLkF18772ZhgF/pu5dRLDomuUXfsdFbmtFfJ70xYyRJV0FfsEJcdsIQ5zam4sHvDcTXpd6uyNHIBLc/XT7zaWdR2YgfefNkxwTbFczEquXoRYxOD513VuwRePBAedstx31sKzszB8Bp0O8EIIKu4UB1q8ZiYJ7J8VwldvCaTEQPCCYRHWC+1oNm9Dr946aNd1bPYOZr4orYb8xKsP4yt+4ck3DNDT5c1L4nKgaAhY4GVmCkVRl+kgoynemHgjOfOO08ZxcfeChQCyCnNFjAjNj1wyY3Vk4nfDLA3uKEu/6ityZCs2vIZmKOitUHm9x7d9mc846NYbcdW3CU0s4UPfBtQkpnIaU7VLaLIuyLB+VVh35LcPRxPV4nj/X2oOnI7SIRP1b/BhU/ls81BQ3sgb/qrp3nT5vFDaVRV/+LfVDcLVxwxTy1wHVPXSvGPywM00ZPT32IsBBV4YmHkxHR0J+5NRkMsQ+0shixFTwnpwAqDfIGCjthMUevSfWM8evbWizq+Oz/ZX3k7CYBB2qCJK4RMt/uE9MftUJ75Q8xAuLIpq1zimimzUhhlimtADeRhBlIkR3a/jpf/1BzaRpwQAHPbEPewVzp3BsoGWLNBJL/OvphCRFbar2rgZJv8hbDKLy61uRp5BjPKM8C+IAVFj88UF9smzCnUXz55q7oFeW7iSYMGfyTUf/88s32P2bzXOtDsDQfzogntx3m3v0UreaLu8WSkcsw03p1PuQ2lokaeXaGMABEjvahMWXjpZiitKuKYzheeG2sJzl4bKbQi6BwRWSf3Zo+ABDO57HlL5aFJ2M1EOXUQxOPdPRdIsfXxhAd8ibxRFN4dJWRRk2hjoKj43UUxnM1bnK+Ublcssw6EeoO3w8iW8xeA9QGqyQOjvwGo2kdo2g/dgDV489DIxpPeS0bCPTExuFkya7JGwWtYy0LGu3PY1yhuI+3UGvH+F61sNFWNGUpTcQ+nYa+vIOBNmw1/teAXYs5kk4CHQ82Njq7v25hapLSq+27/19YKRdOWMmuLl71qHHOV7/xIegZagX3MP/UCNwPbfAy52u9+iVuLt+IWSFC/Mr7gkDzIGvcqNWO9smKumpPQvRGvO3axzeejCUYDGYnjFFyn6w+a9ZI8iSfNsV70rlFHE8ydEGANxQOMiXYs1gss40LDq3aLl8LRfeYdkqTkeHb1U+qCYiKs0xypbzHUaGXeY02ya4U15mrAumoPbgpBglElMCB0prqv2Cm6C1UoznS8UTIg+A0w4qvSgG23tiGtjGDIwAFQQfS7dQxjj06KtbIkDKhM703ymrT9g4I3ViQQEPpxyl2VXapiWuBdhwJlxfEC9qHGze8ry1tNJlu+1LK4U51ui8KOk5MLmb+T+j4jp/k5CP3EVbv1JoEJiCyM0WsAxgwXYYSKSkJLWIpk8zLfOyjAXagnji6AJaTwqtsXDd/1jQhNOa4KZAzJHab+dqv9hi+cUmz0vGJX/gjNGlZSwn9bqrekR9prd35JgDpqNMUx1vJ2QmPvZUrbI8Wcs4G8SXnQkD1ESTn3Rc+ydxW8vYWn+84nxA3fSeznv7sBkhm8haohf8bMt2VT90TLUBPAmtuv/lAW+5QL9BDIRPOUBsZ6TcO8XvANg0h1YA4H9AJcpTWVojSdRizx94/lbAz0xlvTSYhoIvXFQcokos6DhZ4GyVWoJr1y/FVzheNZ7Z6ZddpFWUxYEgzuwVzytfhDGF+4p4QN8cgjK2Ix7spw1bPLmFAi0Eor46weIkbQoafaeltkkXhTq2kKmsvs2PhIhZWb47qgVkDdBTWG0g6LOYaqWIvQMDfDSJA2Li/JcpLOoDYspOxzGH6K5t2tI7SiGlJ46w15EvHH/kOIShV6KO4lKuapFlj4KN8dRDQl3EpskEofNqckL72ccCXsmzWYep9um3GdHtpBaQtDn7iSJ/CAe2lOV4KI8re2Zm1dqi1GKBUChTECLQRGS8L0QP7D0Fjfgel555NWI7JGkAGZOFdxjRDuU1WV3KrAhU5mQIrHjEfdHpv5p/S45gBEY9AIpKiu7NIJFm2cIvmzE69siW0ruvwy029niPk16mHbQLhGl/HCKeBZFQTSomxglUMxvEoYxpTGAKlQCeULSF0DIyj84G7rzRgS3XP3+++/tgzVDIr7RAjTB0adCP7sShf6gnEGeSCr+8mdQhf8Zl7mrDC4X+HVL6tJftgOIHAAD++SqCKywLO+dqGqaDgMJBN/D7PrlgVADAITV8kAAABtABtSF2EAAJ+/TlLaMjoAGtwIKQF9dBPAAPMEn+3HlqaKYSGaVrgJKMZ0PrIKHPG8VDn/sMirRBPfDOtdOdKBcQhglFCCsYrFzAtOs29IdVyESKxMX4fRALd6ut+PRyq11NXYNJJVpseUim0gZV61+wJHqibaf8mXa1Gtrd4oUpdkRYsnKewjLHST4lyCxVdvKxEUFOAMkIATyAACqw7+yYEJWdnPoT5LL1MF5HOvm7NlGO2zes3gqjyu0ffha+UUhbbUGUcLzOjPGhNMxDt/OS6dODfGmgAozHU0fDuYhL+cQGNJaW6hRsJ61H/KCBBUw18UpUYhF7IAfcLEyXN4HSVk4frzfd5AJoroAO3FA+3XaWb3Be/2bgrYAl8D/0QofAAZ5KdyxCZBqv24aEUEU5rxUS7jKXJq1iNoOob79qt9cEE3jWuXtnjKc10D/oHoSYln6GJS9OlWq452nXC1G2H8y/NT+K7dxcWXgJlzH87DnGboyseATAa8XMQJvjIgUlb8/glARoAI2H+wuxCup5lPYgBer6g4NiAGELDnEpMg+PEZQrgy9x89td9qvrD18usWbRpaEJ7RyUPhAwJNlUZMSqNtk7epXFp8WRQvCiz6SrzrJPJhgNpYI2nvWkJIQxKBjJ1jhGxLRLhulxh5ygqsuXf/mG3uBIfpe0JW0XLrjCWVrBvq9woKiBURVAE8rp6wAAAAOuMe5eFU3+ckrhZSW9hsFlOPoeZTia40A43U3uNvyxY+Sc79xJvO0nmgvlgFDnoSTWIacFDlEWSPYhxRdRwyIuOQSJSXxWSIKwZttA3l19/zQWNqqEBdXXJ+vALkzxr+iPr6KePM3GBOfiN9vReJOPdoCnusDgdNPcyKvJIPTprKtjuMqqF/WYz7mC3f+fe249i1IY7EXul0VNWRFUx7wOkdjtC0II7tvI9gkkBioINzVDLqqGuVCEDOdJ7EmpvfDe1uYQc3+LBiTYHWcu+uQVsuvmzIGGzr2tdwnpjq+CDZj35BZLaOKSllWEudhIHtzozKd+8c8BkI6lWQNzVHZKPRboVl6QE4/8N4RGis+KV4Amq5/84XXWDIY9/PzLoGN43Q6eGH4j+UcNgYN6CV7ENXcusm0tFIHbxllvI3SqJ+vZSdu+rrJpkZfy+Xg4WeIbm7VoKwLI2cAeIpC33W7Sx2rOz46QwXyjMAmxVdDdsAF4RdrAVE5xPoB+chpT5qveBZE1+59tebK+0YtDYVb86xN3oSGnJNhJGxkZoF4/pG1aCyd+iA0W8K1wb1KaxJMkJleXOM5uv/dZLx8vh6zKlIswv6LUNtT4qskev+sM8epAldEUwpByJYAbpZSv1Lj57DU2KMITOGFip579RoiOURzvsazCDZUjKB6srcYfEBZ068AW6ioYx3JPX595TjiKG6c60ZwFakaT0AThS0dqUwqAMySWB6G5kzGl5C8zQfCKVdbym5/Mi1t55gAFHOAuzMCl0Vr3khjEVR+HoYwI62AdZR2D4LiiWAgWqXAuw19Zn4HOlDy67fn8PMMZBXChhHHUGBq0GrzPlYAipbGAz4UeT1mx3CrG95T31Gc0QDoH4n0xdx5pTLojqrlgrRNMbddISVnlBar1GnAOTedO1ykvL/1has7HJskXNY/BKQqohYHKuQIVJPlg/U/7W/QIfD9mbtU0ijunu+OH0IiZUJHx8YUb/JxvpWML35cgXn79ZDpghvJP1CMQwArX1LulcEyFWmcbyqXhbpIE9YBNMA5loAyB4ecxa0nyBQruF5O/nbkZmpPhhfH+L7dl+apbKJUP90m5bXOfYajIiaBSybXcniHE73QeedRo8pEKyhK3EwFdoMUPP3KtUZ9KL7uK4KRUJFNc9wC2ooBLaZSkoNfpPwFKxj5OPCWat5ugt2LQ8se0ylpzQKvLdLxIZGMAArVkqcYujoXTecN/tzLygXLYLmy0y0CTHClg8UZAkv4wHn1rdfNL0UqBnL82/DTtCYcGKQvLqPSnCZ0+5sFOY/OIkCrJJbzymhxEsxHdyXIKOvWUMrz/V5mlQ47gcVPoGIhAmEwoTP4s28XglChreQrfPvJ/L2pIroqg+4SvXHBFWch08p0q3nTQUiUT2LC7YGm1kFfHf2Jy+tlAGL5zrBFmEr4kWHJx9JCMU5sqg2pdq6/HIwm3mMRM8duT3sjbnq6yPQERw+9EBSIO4lcmr9LYX+3+VsEdbQ6U/bWXIOMMzERDFTydlj+GIt2PKbPPMw9u+iYwm9Z2DtfPGaePqI9ZiWjU2Dja3Q9glbpkisDdtMUgGDtD3yUqQ8HlG+YgRLajWC4myRxOlRggxM0ttVtTYk3G4hg+PgiP3z0/QxvIuHkIeAGAwUnRjqdpnTCI4H0zZdCfqwcXDGQn8irLg+PhQ5PV9p7nR0ZwGzIKIRNUy9AgxZa5eD9DxZcJwSiTIrb4HU2by28ZSsFu6fOuPZwrrSRKjtb9QwDQ4ratu40lC2GsuxOeGG9/iw+lB9mhh2Dir1b9t20sEBq6ErlXMWpSIwtTVb6RYYC8D/qBZiPOlvAtrgVqioqAkWXGQe+JnWbgcaqoXBCBWfkKk1UPPxzlNYtQbeAv6jaVc99sGRGfdn9nLLz30PfXaP5zScUKE9TGQDbnR9tP/55LfjRYBUJREowzojR/S5pCVi2mjFqmATMet2Qmn+Anc25QWDS4EeIgo5ta24rm2peUKRorfnMmkB8o4wHQ2kF9z8fsq84PV9RkZpeam0BeSRD09jBC713EGsfm0fxr8H/LjaPg9v5gkUmBq2iZapQqKHd6I5iomGUDRnh9BFSldhUtKIV85Ptmx0SOcmZeP8Hy9yLMFdgC2irLZFfdIz5J6UOHyGBMwQO6A2kF7RfMR+GVV+vYvsA5Ms6Wo6X7hvseFfvOyFX+P+347vAUlGS6P0GCYbHBTf6yyX7SFWE5V/jwaNZMXhu7plDpXKE4GiFGL3jo0R2Xp66yn/idXc9IlmwZNxzYICY4gQmK3Wb6B2eD6BdMbIp7Fg6MdVbyAwJ8NiQew4714HmYJimC3APxX0Y2DtXiahkTxHPwPzyWXM+eIuFMK3Tr/4Ni9f2kUh8cUvPF3HcEzIkH6jvWEQdqYbOgTJ1FKrqREsgPB/X1qrnHHKgIui6kE+AJTG9muGd5KSUl7YtpW3rqQXH+djnU907YnvVuxqIiPUqkfhz3OrrGXHhtcQwx5OrHlBEVlfXU0pVfEZh8aDcgAVahJxj5QzhAUx5ke6++ZpidX0pGptnntggPyiCVJmqm7Awcod4hQbkw9CPaca4tTt1HqwqsEEL+ggm4G0P7xkuJBAGtATYjBhjUcmGWEk00t1vxIQM0y+gMxFeYEnWJmB+s/C5xPvPAf17Y5zbt3y6V0p+pAL2k1gLeq3fApuIgpcQ5CmbxQz4rcbabQM7kFZC2rleodkNs9CfBFApizDR/CMZY5s0OR3tTWK43XC2mwo+RS8spk8RAZQ7cI9pxmSP95NGmNM/A7uW5bkD1heeFZUmubXF0ul7hl/RftkLIP5KAXxDfoz571XVXbikdMVbEksuXNKl4RkvZ2oWy/DEiy2ANJs8PfTB2Z9H+FCbxsKfhGpU8hQU8SjsVfpqaO+HT+iPUejYv1yPXu22LPd2/o4mH7jS+u4YYRx2gNVrHxBThfwTTTQ/b+WvFL64wksWz8c7vZGQfIRL6jXjp8dvTA8pWD8A+nAG0v4lj/X2T23VUabQtd5lRhkNlWDf/denCrloln7EjyUJM94ojPnttV3nXohRv+TpfIXRMzvRlujB14DtE3S9xgKkVzLpDPkNEMrvb6aFt9Rj1pvYUDb13UJ2qB0GwcdKEVS2cW1+PunwBeI+DS7H6Mf+RsC+kLS7ypoVKNSeMuz4DMpUwC1WWDgTh8FNwwJjF26nllSt739MvGFCkR7og6S/6aKC8upt6s8CRIm4F3PgUNeR+m/XjlciFj/+7Jila/W8cm7v4vaV92q0M1//GKhX0j3hsuecb9BGDXL9QBJEtWG6XyRekjXEZDy05EIBKHyzHhE0T+PEjHffzdRM0nQltamulxGsfcdtoc72Q0EeZqFYthB53YzF+rBtQnndcMx3NSzpmLPcr35HOZGpSJ37gTGj+24NOLYWPI3HHClWbT+0U8lgCFVmUpv+SAgeKtbqiMnNyEruaMubH4C+5J6Um/V+Q1fkY80rwQiHhUnwppyFlskWjbzoWKYi4TkH1RaMcLOuL+qH+fPkQ1bKhe87+roIL9IwopGTPWU2pqBSsZ2cC4ESatmolw7Zgq2XqP0aXNqY7j7XsPrlaVJBZQeGS5ZHCaL6XPQbzA9a5ok1KytQXHkdRh5GmQDcVkx4tJGJKjgneZBozF0OrhymfoGkmy24w1+cFh7nqtDUbi7/6C6VBTLWjpP/yBZW21XzIo7r3eSXN32Vaa85+fZ2TAggcQV2E6ukaR8eZHzPICvt0gkQgVFRIE2Z47qwIB5zQMjXYxHMysIBounQlh7PiN9rUES+hymlMBFgrpZE35joyg/G6XlQ8EJhJbacgxi6qMr29DBn3nbQ2/IvXu/sQMoIq5v7ELrwZxxFoZKytKq5DYFDxIdwMPzAUQw1OIRvU6SzDa7XIqR64At1rUYio/5AK2igY8lLrg68gyrN1DSCYBqn45gKUfpjIhjxEZr/cQiyVJpiQQ3Zb7/XKZHAZKEOnIKB3/Y7tLn/3ONPeBbmauyshyAEWJfq4+SaNkOwx+gmL5LAXyVS1MOa1LgIixTxfGgwrdyxpbF3VJ9Uu4QANhns6dXSRAAlyWVTmPO+ScSdgGHsLQTIT+dx8LDKPdPU4LiSkINTVvpjd8vxeiSo1swR4Jj1QKcimUkHwgoS5tgXV755nHUSyPzISLsxsq9FYFO+BCwKzGtvhZe/BazK/jaeOtpVo2FcwqnhP1aAGyS+KYI0kpAUcYow+VLaB4VRMqyzLHHviZD9BYCD3YlJ0YVPkIC5/iy/C/GiDGu1D2acKkfYyVUYidckaH5XAnXmZClCUu7Pl/SdTmPpRXo3X77M7QlmWXQ+47y3aJ8d6AjGmgA2ZqtGXW6O2VNjIIZC6HDs6QvLBSyzkyOftiARoK5FgnM2qdLA2qkeHI+WuLvR/lm0NI4InnvtFjCUWJt2SA7TjrbKQCfBi3LIVyRCu2B93Ae+Ye0bmdeyhWxT/GPN92ktMZ7opLB8gIEDGpRDLpszG6QwLZ9vMGVOXkb84k6gqFq/n6Y6Ak6RC+Qh7ClloaijRg61ios0c5I+MbSBur6ByVIIlO33KyotcPBaP8Pc71fIN2q/ao5JLKpkP9loEbJOJsz2h/AufAH6c7xUJpSy0LBXVX0dwkl7pAVR9R4hfw7INV94kteMc09w7pXYZIg+CQ3XMZgFUSam8cgEUHFMtz/iQYIed3uS0reDoZaUvUSlJ5zhEa7CfnPVgD4bSR2+10ax2SHFkC5d/Yp8RxPooRsHSak1/I3GPszrhT4d+1OIQjpPhVsbkxLcZOo/+MILoZtDz6tcRQKZQND/hgU//BTMCrQj9GE5QtV4O4/zS/q9qCl+G/xzLN1e1CL+In6EbxXGWEKc7nTX+uKjNBF2afFJ/PdNedq8JX1AFDFe4m2ILMrdvKUpD8jJ5qBWWcMJRBr8UTgBnSuc5UV17s+FeWqxn06iFDu485i7qevFvrOMT+vZb0bdtO5m1JD2/Tudq9+MOICFPZSEehBoS9/qpTH7cy09Rvc/m61BlgtbRc4abKSjMfTPXimIfxj4z0VGnucb0s3iVk+euFFgNtxPXcgSZ+GjlMZw1hbkScMt2Ezmx/eC3UQfV9TpcC5Wv0kbG/BcdBZY/0VPSMBlnnNRN9G9hXmC/71um7E2fh5v0CCP21CIykOCrIczofmBpxRm4Ex8+Lf1yURV7FAnhBq0l0ghJXlq8mGZzqk9LfukhHPjpLRnR/+Ddi4Sn1fs5H9fGM6luCZiGsTDSp71JJiLEJKol6q0vZuci9nPQKTUkwUy0ufjV0zXkOYxlaVion+frDABQFEOp21Nm9Zr4y35cmxWGGo3XaM5j4INVp0YKnYEO9ikzZhivG7dHZhNe/s83IZjm1wiW/lEIimJ8SHn6vrZl+3p372NE3mGdFL6xijLQLMnHfZFSk74mUoM+4oz1DbF/sM9gSI0uxZiFRa/hF3CcUYq8tAgJQCbNrXgQsKcMYjMGEhsPjpgzlOVSeAOWr6DNC7czLerdfIFBhVxBRvMi0i4P5oBAqmy/3JUqAFfjLpJKkncvp6Ak5NqAJ5IrVd6w9jIXL3GUf1etwpwq6nDxGc3dx/ZV/+H1/rnbrDjV22xFIk6emzCpypB85r4SQ30t9tN0PDjC5zfj5m+htHAs3DNiTNFsE/T7UKD9fSYJ2CMcYBas5dVJZST1hy1h0dXG/+ASRC1+QCtUK2ilNPRx/BxcFDlTalLkQHhkYYasXXP3hf8SqTdiIZ+9yVt2W1Qs28OZJ8v8b4SiU1MJIteTeUD6/A6f6J3P+cUP6HR1/xVzApus7jMEZL2YZ6WSWgAGxcEaNc6n6l3ol9SmUC2bYOBEBh2lteUPmoMqeWh6L9q+BxOoq9yHa3ySwOp/HBBjacOp6FVPwrMRmkAAXODkoA3/oTLtp/179/G4kHfbbmGqhKk0nsCU//x2iBhlLlj05u2AAHiemQVrXy81aFsbG3VbDMzQLIgxR6uSaECxdzGpp5gzxhxSRmDtnkpvltfwltLOfjlGRb/OsJLVoxRrdsV5aO57EfP9RiI6vX0z+4fxrTakEizu5xjYTzenIN95gefxlaKYMkCyp+pafXtReiY0+S+s/X8eRhgeuvUDR4UB3WKsf9qC7RgZ2yHKPjqlTanh50snZsB70+mSQA/ZG6Z17yGcFQrjDCbekjVmQ846G8D2DR/8MCNjTLB8dIQVQUksSyIaTFiVVSK/6nXhm61wJvME1YHNOkOlZriQiWKbdJAKtCuMi7UTZrqcL2lQgpqgAiiOVCys68WpZcmvhYobClTk54HYEdpwMZwR5qL3Y3WM4ekO2p8/xdumYolKnpexuweIeRnd23rb8oJyXLwWWZRP62zswyGOrkT3tbS67fcBfBnq0+0LupF1nWHX3ds6Mp/NrEUlcn2BHpeibiVh2ijnqx8U5f40C30MgZfaKUyTlfUbVW3bWqA4yzpPdSdv3DNlwgepee1T/70YFMyM1u5iNdnnyOf9U1LGOx2R6DglHoyMeqiNUrDt+ya1uLkfXpOPfvimLjxWMcQCsQukZlFeCKBsVXCWk6IABuGeEoDBfUrf1LdbdDsz6IDQFXs5GfIZAnIKrgbXBNzDg/U3C5iduKDlKwJ1nJB6i3Jhm7+qMtTFvYBypN0I8btp3qXpo4O31sUje776vzJJRs/eHWGLJ8omr2im1NkaT7iUbfVSBd13Xpy033bV5dN6PgX74P3WPzfOt12leweBI2CcKRPfLdN6YjbUYzOoHRu67pKoC9l5P/bjvx8bAHf+RJbNQE2hUHrguHTelL6uC/Pn2ByLvI4+jezXzIThyqRg3f+b1CAEplBylnqwB5k2U4+VFS7lO7+S9d7W1HQXcvqxTfmansHGllrCqZlGDNXYODZFw1dIOqlupr1Xg/r1QgQUvIVghnt3sCLreKc7EI6sPicMxw8WL6c2e9A/JYgHmqAC+BsfbFwfEWFQOg47NhMqPOHvLJny2VviutnixaQRsfHMkgdX/qd+LLRL0LZYUzI5nWZFq3BDewNRRCTHfDYrLMj8YlpqSv+FeJmk+yeRofSpXTuT2hLv82lBIH4zaa9+2w1tqa1o98/YirL+05ZJs9xIRszimktrFhyn1SxfVScJZcI/J+TqgwKQb2Kj1HRm3dpnQf++waS703yY09OkCNPnNVr+8H5t/G1ryPX7eQUrVkUUPXFWlyE3GQw6ZWk9xebVuKZRO6AEoUWrqvSRYxg6pJ9I1wgvBTLO8el9Y53ZeFLXFMQr5MuFXBEbAL8skZUrVuzPqjJAMI5RMcygyKnH3ySK+IS8HjuHni7B8PZHrTzAYx2SDQhZESKkkXJfRL0Mbzpk1qHP+oc1C7YXHjcqm7Ca1ZMEg3ZjDfh1hPfeXSStgNRRFvsWha0VTp2P4MBN+EVViILEUdVoesflaylbpDpWgg9TmemKITcnoTw05qOYqarrWEDL8V4aBXlwGvBpTKKViLrPRRuLkpUdhdbGFF0IZ5yXF2tScxFU2Mc7GRkSl8f3T7B4Yir4xF8CodXzElqzL9a9oyW9+8lFvW9/rj6+SaP9I+GNN7vtsX9CKn9Goo7h7BLN52+m/pnJPqsoVP8uIqK+/M3OfJhs8c3rgtC8CL93IEfThkTrpyF+0Uuh7pKgkZKS6zDbmCewwmvUTrBl5BclIeuHCMyvNwnPlIHs4Gc7+jFwh4d+WCI07om3ydqiBdy/u9Qb4N8nJwmEMwRpvwVTLVG08RG4gygkQQDbyz1jeSu2z5he2vTnqgbtp2yWtdw+fNy28OAlRDo2I4+jGKOItHvyW0nhYn+VzCi3mkTSJFMEJ+1Fj1HDfaJYUKcJf3jcWLQqeIFcEQSvqEQ92uMs7xgE48J4jTRs/9TBPxtrDhcybdoBwL50zl8JqGNANW56IN8aziWrnDSypK/Cn2nZEHhN0UqvV1hu1S0o2c0HC7dxTT0BX7Ls2KRyhu9cmJvs2jT9FNmbflVmrnnqGnzsBk8r2S1gx6bKROjKHrRuZ0Hv95iDecHV7ObR5AOGPHEoQJo6YY1GeekbZa3tgl6e7XkB2nU8GJZeH7xnyd+zaTovWgpQFzXxqRzgrJ8hvZt8nwoeCQdKcZC++5KWbQB3yovUwVpu1AsaD4EmKw1ZTAyOAIAvMzjefhlDGzjXjpIraCDaylhBpM8aoynOkWvcE5KCa5pJiguEhyYHuI1bwp5fh0wmBg9fAhqTVyRek+3KwpQyqYtopz87YEMxPcDbdRIwJLLZNx6veyc/z+itk9W+736QOqMlPd4253tad4ANT7gVeGZbIqrlX4HV1z7L3vsdjSqd0XAdLKjFJD0kn6lKRuBKl7ZARt+UDat5DKAI2NFwll+LDWINZbTZSK95gby6YZNqmtb2phs7ucwySgDdAVPsQ8kCUaRZIKF7r4fYjbySgRxpd/HqeCtW3nKt7JKWpt/a9NkzscmybggTwaQ7OQSX8KYl2RtS3pFOHdqH+/TGYzPpdg27j0YesI3PTbgRRB5EL79v+pzDhwFwZ+TqaN1F3PMClQSfXGxX6LQjjHR6pGGsxeGPmLw8Cl1L1z7QdIvJhTw9MqOvQudAhnB5fFQ+XSEk/G+QpBusJ05DrIet19AzHM1lusFV7RZUXrhhRsZPixek29CMzoqn65CIPfMxpu92hSswzolV9BiBHiRoxNWKs3vQ9LkmyAMnjX8AhUK15pI1xPkUyDWsMLn2/pPKfxNizWHhNGphwKqTi569QSwJ58gx2RR4EP7QvIM8xcyOCYM1I9e2H8wu/oz+uj1K8xijfOTf6m+ZutPMQ362CzmwBpHCurEnxGyuIo1YXcbuIjw3cqhn2+vjJMEDdjCfDkGIrfMD1Aem+LrxmSijK/vbqUrSgnusCnyOY4xPk77Im0dh/FW/VinHtAOYdYXP4AS0ckIOKGy4a7tVUX1g2YuCpSnjCuRmc0d2jLPIasdslBftSDvBxK4AlT4VVvkN1azFDDNAToK7uIgGrZjSDrZ3rFOzfPdE6JIV3qpdGoD6+WW3FSJQltaerdXd/AKhisGwGW0lOXiZ/v2ldx6uBBkz5WXqB4rPCm/EJK5d/KLIqkGyRRd2jbBLCliYoILJQYb3bku+LsuTy+ZMvXF1WWIlg0BL0rIFVoZjSaEtjQk2u0IcasGH4Fo0E3lKMHh5geHgaLkLIblHGKHTv/huB1erhSFHXgT+eX3N1keTNWBs6PP3Rv+UufXIOzEcww49EeAo1RYl4uxQwEMpVTaA1C17vS4NGwXz58PbMZwXhLC2jnF48+vIjg8CZCzJTO+FHhVTUmVghlnMlVuRi35vpg2yHgqUVJ3rOwOQREQw2vR2k5+DjtdBe2NAOF/jnayxQqU9AyvmyKfFvbSvEkxIx352ATN4DkmmucRyBCLrNLA+iceaNTlMxvq/l69lBbaB4pE02gQ9Qfe/VZM/yhp/4BFITMgrMutfZwVgX3CmsjOrNy1YTcVBCtKMR8v+PbIVQdBzIC+/KKipRJ+96l6hzAaZXePBCsXVl2vZLkEeGaNBi2EclGvFqbQtrMV9rcJK4UtQELO+NZ0pSVteCELVW1wYsFw4oBDOOnOjNAN/PUl7KBQwiFSTgn4uNdpcSz/DS+OZLtOXVjLMX9DGZukQDf44om37hYEsK23WGsBwBAd/gLiaGrge03EgkZ6iojUnFBhVV9jyvxyheyaCnOczGlATvDLaXxvuJ03HZ/SPy3+FwNjGkHJztO0Hz5eHzljoqpifbtEHqQ+/aDsMmwu/cjZTx6RrzSvcfQLDBqt7CEaat8H+ckl6G1tPvOSKH3KjEaWIrzfNVY82i1Vj+Kw9fmGhfqG5/SEiG04US66ZkW+lBcdudCzXx5yYPqVGcWPhjI9dAajE9as+7qlOyvZ9yajvHrIjXA3K9rOBeEWnQZylrwKHIc6RecogPSwU2L0PefZjtB1cYZrQwP9dzC/2T7ABvKGvCCTYZJIDh/XVADlTvItYVqBVomrnkDnb9nBkGBREjhas2OkovzJTBonLZXORCae7GUxJG5wfBbKKldRT2RKlNrehk3pBch5LmregQ0CCbJoqzeH+usMx9QQAzfqETcaFAdXYvKFoYGvBtO+16jtXG222VjaecWQYM6D9maJLtW8WmXxf1q/VPKXlCnNtTvA9g+1uJ2Yl5IbAMq2HTl/OY8EpMirVn4o2LTlCpplPOze+4w7oa6Sg8jgiMT1EZhM856QOa5I9yR+Ts+PZcVFImurrvRMoaaoQmZn+yxntWwPFqwSp9QfrhzK7AwUoZKRWKYJbnRe2g9IpWwkZ5uND8ZPB+3DT7n+FqlsN8CjFATg5GKlNgFDzYm/nB9pdsjqx7p+gvka4wGqLudLD4a18AkjQNoUEVaLYQguMBL7HOgQsD+dMrpB0S2j8QPmjOCz2b8Ai1NNroVVtfODNds7cVRmfa8nHJYatgbyKSZxkvERNyv3nNhHOgY6sO296hYxFl3xeh/O7nhwSe+3Exg6R9MzwPbPobmKv/j6l9CSuhIlgGIlTZ6kpQMPQ415D1FQqZf+NCmPk784X8rC3hOx8DBVOJ2i3T920ZB1vDJPda6A+9cgnmCKc6Er4AotW/BkY3hETbvAP6lSZrqV5nznAmfamNZwBDh4+00cEz8l4ho9yz3L0qs5+Ya95P7M4Ido/qc5goqLWclU6XSTSQLkZEsD8LUhvSnJd8xx9dh3gZaKvMNUeVVTxVbhwe6yupaPgKI2kmRKR0J0UQ03GNzC+xfLNat5yMCl/f9oRht1Cp22NLJAxIiwdI8B9UeF9QQTz1g1UNRrqvbtW33Yfl0rii2n6rnIrbMM1yzgj3oELvu1HxylAZ5c38i+fEkfQ5X+54oFEVLfuanLGCdT3hRHKcqC/8gWr3/fH+35AHrlYkTrKEDuGjTZ/6V/DFv58JQKUtKX7J++a7UMH28O4Dmm1sEf9yaYcXIHFzflCM4l/WO3Za38WFf+P9780YtS/35fU5P104B5HLdBYHsuV8QN9+pZDD/SkMqXCJPvdB1N9nnWzedH+jyBCPHsvkzcplPxseZw2q3fAAPGEfyrPxguMvroDl5eJRMgP9IVMCJQ1t+RWSrhn/qRdJxKd3i/jwF8hnE/oWpTfzlIQ9bBqpNqGxM/VB1k4vdj2QVstrZG2XkzsRD2W20wcNfEQR2ZVjxYbCMNVZ6YEKCx+GAjhqUIGZfbamU1ndb2lwY92aUWDVxeTfPQh1UDAQZNvosStFewtDGaIifYD+xE0r9dZIM5YwuzvrWpecOiA2BZDY1HEkxcw2CHDh4K+L+FyBsRfj6twp7SQAHbobXCmGQJ0tJD3ROX/Gsrbzkn6mkB/pIn7NFOIYbT8Cl/kZo3fBUE26Szo+U+8D5fiPXDFB53st4e58gNeUr4E/wnNyjnymsWn7hlKJlVE/35L1imCIVJ4YqNAWcTwEiBnPNlwUfRIvV718wvndwvB74mT6CAcBx1Bgs87CEalF/5qYgAHMWfC+v7fhnkwg6dhvwxbrB+fxo7GmyH2o/N5tbycTQpj4mvBjoV3q1q2gN/wDwr0mDXc8+4xJK0mitKddd5bJ9hfa6n+Y2jRoFvFTb0otw2CyRJVrFBUnwE2qX0YCmKyizG8rvOFe+HRs37X1sb47TCt1cGMyUp6ZgJ4TVRmpo2z9VDswgR66/YrTTMI1V/N5g0Kwx6E8ObEsAdreKy43m5GQ+ufANtdOiIMp4SiJCIOsaGgNPvp/XVjbSa1sR3R6oMXYz/c7T5Bo0A/a4kdt1FjKD6JfgOEX/C9GAZruWzQ+79d45OckPiuth4rL6+Fdno8IEoubTWVJsPbAKUUwY0J2XZQjSJGPT7AF44J8ZtqnUO0jv4zbyDwqjRtwTEd8Z2umrPvgdnyxvcmFvnVRHwdGscQ4XSBcLnrQVxjJvX+dMOlqNlmSG5X2CFTO89UDEKTglWi3mt0pNgS/8JoYbFP63/MaZzFvPP1ZrGq5iBtnZ1yV8auAWwrQUaKzZ4LJopd9tsd/slq5GTPKF9XGHQCnkEsAfE46xa9WY0wv/oXlc6+9gVjV1ABDKfikBoC1GHPJsDkZoA+b20afXLRPvfmeRNGRrtM68DLFbKyYkPNRRlTih/H8Aq1P2+a4HAxyR2ZFmncHBbW3+uC+PSQw4VJRY4RtnAfxI3XqXSVV4aZCHL1kQNjvTdVl3lz9WUMTaeHeVYq043A3IXsTqpsfnhrPL4RNUvo0iwlCFrPhn69xa40JIjQmK7aEmU65e4OlovjSBCD1MIAAWFUiM4txRcPtABAT4pjgLvJmCEPUhwACsdmjsq/yqJUeIBc0dEiHcJ9tGMqWXbw9psreYvdadh1AmoRg5nQ/F9DPmMzx5i3j96lG/W6bGykcU8F7okELbs8ZqOJrVf+E1UurvRvzV2cssudMLIbdImU/MbKorQvTuEPbgX2rmZaw8zjbuqcdgq4SriKSaXfxOVZdtZ0xlIk0RYdpJRlADJHJDd5RkxA9pihfOIuNOQir647qO5/LJdd/Lzto7YDl81t0mE6njugEPb1Qa8iqO/Ot+R+gkl7Ni2tj+9agr5VbyU4qTuHmRXC2C7phPjpNnxsM5tMNUepneCuSdt8iztW9u5YN/4H+Qrls07Q6NNZFOML/liZFL49B8BpZUbzXuVFUIslCQxcd8CdyfL2fcyfc4EEIrvj2OQDHQ2s3fWh6B7psYjOKvgClw7QwE97Sed4C6lzism+sxoDqOgfCBdCNtsEqm9dAOAq4jJsR7lzwhrSO71XdhPHOBGlj6C9cLMN1R6uLNhlYhS/1sf1Ncp4IA7SiNp5JNQRlzak/v6M0NdIY2vlbGwq2aC/8bMcEO3MIamM1RQNV07MLnN+D26IoEoazoOIuimWLkGeX1UTQgNUgOcp2BKGt8isMm9h6H3aBYjTENEcxp2lsBqysngAzNoer176C+xFtmWbdgqcz4AneQ9eEsZIomEmkY1rOiKQ0pwJrGQ7HDdKfK/6JxcxyE+FmL4hVLSAOLjilQKfIuMmKO2uivNl7RV/yEUdlf0msB3swodHV8k9AHWlmPMN6io2UTlPyxegl8x4kEDf/vu66k7SwgTDVhKv9AOALATLtx26SWJxhps/ay5BT+H+pJNttsLUzAEBqLVYeV3NxDcFQRmZCSaz+yRsi/t5gR6w7g5ICqMdhlitzyevdEajegqWiBOiEpt+WenclDViwp56ND60KkApY57OuqwmxhLJ/Y1a6bpQ9FNo5eToP1DPtdN0pxgS2HhXRFk0pBBWlNOneUS5fPW6TC0AV3SkEjF/B2kOrmnL0PjhbkpuWVvFjfL+IqyrUj8gK02f349XMAMXUnjLvK+ZpnYdYDqumGheuAB44kiogS8DSL0CZrsqLbXzd2Um+R5yN+z31kUN2WLrfyxFwpM4S0hXKW6nQU4cgsaYWqc2YHc0jMgrF7cSi76oZREIABDSSiV15GbyoqKPKB3IQqE9Uk652UtcMKvA3fuUS4NoA+yc3mjLMKsBsYFb6JQmS9wELezNES2vC/LOiOfVmfSTBqmXhTiaTWkWv20eu+VOz2cVwTsdk1S6vQWVuB/Hpf0UmninLHdKBfGdMIeivBj9s7Mfpq2677XfV8A8UMdF4cAgEus2oS7A0q00GOBsQ4PGUeBxwFDszzFKFd8PW7llx2GTZX6y2HrzmPi61kwIc0zkK7ELZE/beL/NAgkqZ7qMR5iIZh9SGmH+5bmf4PRJdwc0Jak8CnT/OplZJRcY8ggJLJslYgpJTtGIbuoZc7SNf/nawrSfyrj0eynJjSAHI/obiMAAG1oCnwunkKzcnFlydIW2BdI0UXAjWg6YJazOVDm4zl6eJT3dBszxG1ACbVJXW3Tioe2EqhPLlgRte9HtELu/AJk268/0KF4Abtpw5IZiRzSMW7vgfntWIG8b5jg9rGOX6G9ThapH7YJtw6JWWyjnslnVp95GR5f33uxz+DNTVFtt7Xx31Xv8mN2tZ0ygvFl+KiEQIo3r6vaXNW+EbTqx28Juojj5xk1zOTxzlONUX9UpbIhVB4SsaKROvyq1O3Ib54CfwTZm6VM3odQZagpqk4oGr04JRnnK+49E3m+XHXAdk2cerDOb4yeqdcukOvmIkPj78yqpY2KKCz7vFnRXqfkha13d230Q2SJz8kUDr7QVP2n6T6l+ihYa9L5m13PWgC3w3Php0/pOXOdLpQYHn4aX0xzUO67hKWtCIYzgbdBffiQwi0/gtW7fYZbT7GOaSk1/TkaCGhw5xcGV8jl0MjuB60+Np209E1UzbJkOUvhuUWowDW/slkxim6or7Jt6V1LfD0xQPn0sjm0OVEuq1uvMxaKxPAbL15TBd61b6owVh5hqZ1s1iCVAzX0lS4SOVYdVNhlUtsAKVH6LB9kXmHkcc76NPNkxbG0GJUBfHkKGGUxtbTgDgUj457ynI5y5FZgiX8lHjpb20kCkPICP19v5eTWg96JAV8wnLwztLQlbfM36n4jyz/JjtapsPc89s2lPOe3mtAFaE7og1U3AU2IJ0KAdBVS26wweerjeO4cmz3hQJqCgFCTuk5lsfSiWyZ+E/1HYLGoNeinQ8zEoGZuzB5dy74PYBWXbsSKEJePfIf63mM++jrGs3zFmELylnWdXpRp0LUHidCj8ODBgEYLh66l50PEoyIB6+XYJzWu/+rnkezsm8TXICVJoCPiM4cHTdDBMg05d05Teve5zTYenVEoqguLbVc5rqkdt5cPPaZ2fznqDS9Yefac2z3bGz3PXAHGSVXuLI8vHPmgDBxUw3W9Zm4f0pocZ9sX+sK0Da9GKRRWAePpBG95FF3ucRb60xz/n5iLkR0FOdlseSvX+uldu2GBHrTSSYf6dNnWZMh/YQrF5QMdiqDiFxzPnNElmRaocWdu+H3yeDeMish2BylhNz+egbv+1c3T6aIXuJiN0n2+vT5LZG+UdD7UyE7eYmlKg8hXz5b6tN+M9oiBz9Jkqh+ausIQOeHRmng7cxqQJL+IkvHK47581STawNuQkZIwNUwQKAxNhMsveoY53zJ9/l3wsTH7gnOBvBG2Gse1CIqn7JhRwh0HiFLllK+cJ89/oba2xbP4P/JzyH/OIoB2UHNj9/1ptxYiVwbENjuPdHsUnQhvEfT4WEPlKEOxhIrYITowrJduTvcd8CMZ9eU0S8MkGx/JXMchbrvxflh9dIFLAFZ3ApvqM9/nPgLuosPWQWK8sZa+WgX8k6qDY5cYbWIkQFxlqG0ar509lxoGtQho+QeYSHd/tO+x1CMWDePbd82GrseSa2tvjvviA1RIhz4mF0mQ0CdySkRRTFmFPgiAd74DHXl8LbZKKIPgrmuM9v6d4Kw/oRRfLIkhmonUdxQLnuNXDGR+duvcyOasR9cQ+oSv3zFPX3t+iSkcjroexzTC4xdHenzCeu9x0cjtrAqzhzm2/IDjiCCrKTelbG11CInBQp26+hRb5VmHY1fRlO7JBzcOaAErtBJZlYLiObj5TA6YZvpfmox7PYe72KlwNly04mMUZHC5x6Oyv1CmXzTvAVogEvUzDtVNeS0Z0sdt76/g1ZK5bx1czBn1b4Eg3zSuC/ZosnJtKe6SAQetzHNbrO26GlsQK8ppcs3QIefc60Z0UZkZXm/Q6w+l61pXB7u/H6r5d62h6vPaPh018gB20WRNG7uxyhmiS1W7to3rU9Syo6ut5lP68/trcTddhb+nwiTQzQ1Z3/f93MuO5qJ2Imx/ul7NdiLp9caZNSoLiLRtpK/Q/YPf+QlP8Gf4LAE8vuNkLg8gak+5KQHD+bHfAGSWMeUbekL9346m4SUvF55hCry6nDErvgS6flLgf4RsdsrNoSd8990i+JsUAId+4MsldIe3QGdwG1Q5FJyQVXmDCpV9yHoDdVKPGNHyu3/yUqdUNpRDK4pOpOEzXrJUu9EyUpfr2zFxL09OFBX60jB6GK1nIJfIoqQPJ2Z0BF+Trq/fCu7x6spzUPieLNdClpmk2clqtZb2+tqTJFInXfyFN/NsCzkJcHMw4xpLj+EfOqXX31dH6hGWUag2UQDG62auDSRpICA1sinbjAOONfmilpZ719VGcjn30adnMAUICLRNgrmkg+D/NgHT8qVBLNzOrFQHi68BKdGsn3uaFmmxvI7Su8hSPNQ4WIdm5Ivk5r41jkZ9S/2QWU6S5ipnkTUVGZtK/lTTzMh58TKHc1fwGDikYYg5qZk4Jo1SETOxoDwAItp7ZLd61Nw3zHPuw3ErB8IhvVOMYleA8AOJEHajq1BUQq/1mrgs5GsP+g5PZCX7oC77YI91phYqaQdAEG7LthndQ8E6DB05kvaLcsGT1lB8acM4Xd2ydDrCHrTaOvZUgz8kJ9m8RBhyPxWTtXzR/St6wvFE2/t4TXnJyhOPbMnB8DxepjOazbxL31q24pABemFa5VuG4krXYO6/WAiyq/pXh1LlCCSCvrcgZvPIM42PNFbkcmwjeibji9CzhpXegXUvVOJps2SWHmr5jGT9w7B/f92qHcTui9wSalzZByeFtshXQ6WM/ehcwl6qmXDIQzZgRmFIjwcU6DW8/t2a9UoUyFxhtLUCnc10EOSy6j6TaDxPGXLqEhza3UQfzsFo0LJTfPALFotqhEieVNY3nPjBcLSaEEfn7DtEm3FTYh6NveAOO7S1zYyuksJSPgEhlKgPyD3zYjeW+6G3fwVrkPO9k5hKIVbaq4vy7BTYx6RAJYFyKtGdJ0Nuc9clZ6z7w+U14SeyHzzIsyRwc7iJo2/TuuDVE79zqGuslbMiElaVuqv6mn6p2HGgB4iCFOBKUfilJComXwh+xkN8sme8nmW/mJrCDuK4mLdiEPKSJ8qIWJxZJ6fKb0m6cE/IKp6PRAYjYbjKI65PQGJ9ngbU6rfC7VHB3cOg9g3CS/adbdh3wD5t+xKLecnlpVKpWQKy+aGtjwiD+AHPvTXREofXnjRmpeBLk2lzPb2K7zPRR6fKfqS6CVo2te8rF9/+s1hNGNAde9QZ2+q8alnHUKZkeKQAA" alt="גיא ג׳רפי"></div>
         <div><b>גיא ג׳רפי</b><small><i></i>יועץ משכנתאות · מחובר</small></div>
+        <span class="ptxt" id="ptxt"></span>
         <button class="rs" id="restart" type="button" hidden>להתחיל מחדש</button>
       </div>
+      <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
       <div id="log" aria-live="polite"><p class="pv" id="pv" hidden>תצוגה לבדיקה בלבד: שום דבר לא נשלח ולא נספר.</p></div>
       <div class="cbar">
         <form id="cf" novalidate>
@@ -396,47 +407,99 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   };
   var ORDER = ["refi","buy","dira","loans","rejected","reverse","any"];
 
+  // p = lead score points. multi = several answers allowed ("pains"); their points add up to a cap of 12.
+  // fx = what Guy will check for that pain (shown in the result and in the lead note).
   var EQUITY = {id:"equity", q:"כמה הון עצמי יש לכם?", hint:"כולל חסכונות, קרנות השתלמות ועזרה מההורים", two:1, opts:[
-    {v:150000,t:"עד 200 אלף"},{v:300000,t:"200 עד 400 אלף",p:3},{v:550000,t:"400 עד 700 אלף",p:6},{v:850000,t:"700 אלף ומעלה",p:8}]};
+    {v:80000,t:"עד 100 אלף",p:-5},{v:150000,t:"100 עד 200 אלף"},{v:300000,t:"200 עד 400 אלף",p:3},{v:550000,t:"400 עד 700 אלף",p:6},{v:850000,t:"700 אלף עד מיליון",p:8},{v:1200000,t:"מעל מיליון",p:10}]};
   var INCOME = {id:"income", q:"מה ההכנסה החודשית נטו של משק הבית?", hint:"שני בני הזוג יחד, אחרי מס", two:1, opts:[
-    {v:8500,t:"עד 10,000 ₪",p:-5},{v:12500,t:"10,000 עד 15,000 ₪"},{v:17500,t:"15,000 עד 20,000 ₪",p:4},{v:25000,t:"20,000 עד 30,000 ₪",p:6},{v:35000,t:"30,000 ₪ ומעלה",p:8}]};
+    {v:7000,t:"עד 8,000 ₪",p:-8},{v:10000,t:"8,000 עד 12,000 ₪",p:-2},{v:14000,t:"12,000 עד 16,000 ₪"},{v:18000,t:"16,000 עד 20,000 ₪",p:3},{v:22500,t:"20,000 עד 25,000 ₪",p:5},{v:30000,t:"25,000 עד 35,000 ₪",p:7},{v:40000,t:"מעל 35,000 ₪",p:8}]};
   var DEBTS = {id:"debts", q:"ועל הלוואות, כמה אתם משלמים היום בחודש?", hint:"רק הלוואות שנשארה להן יותר משנה וחצי. בלי שכירות", two:1, opts:[
-    {v:0,t:"אין הלוואות"},{v:600,t:"עד 1,000 ₪"},{v:2000,t:"1,000 עד 3,000 ₪"},{v:4000,t:"מעל 3,000 ₪",p:-3}]};
+    {v:0,t:"אין הלוואות"},{v:500,t:"עד 1,000 ₪"},{v:1500,t:"1,000 עד 2,000 ₪"},{v:3000,t:"2,000 עד 4,000 ₪",p:-2},{v:5000,t:"מעל 4,000 ₪",p:-5}]};
   var OWN = {id:"own", q:"יש לכם דירה בבעלותכם?", opts:[{v:"כן, עם משכנתא",t:"כן, עם משכנתא",p:10},{v:"כן, בלי משכנתא",t:"כן, בלי משכנתא",p:12},{v:"אין דירה",t:"אין לנו דירה",p:-8}]};
   var WHEN = {id:"when", q:"מתי אתם רוצים להתחיל?", opts:[{v:"כמה שיותר מהר",t:"כמה שיותר מהר",p:20},{v:"בחודש הקרוב",t:"בחודש הקרוב",p:14},{v:"בחודשים הקרובים",t:"בחודשים הקרובים",p:4},{v:"רק בודקים בינתיים",t:"רק בודקים בינתיים",p:-15}]};
+  var MULTI_HINT = "אפשר לבחור כמה תשובות, ואז ללחוץ ״המשך״";
   var PATHS = {
     refi:[
-      {id:"balance", q:"כמה נשאר בערך לשלם על המשכנתא?", two:1, opts:[{v:"עד 300 אלף",t:"עד 300 אלף",p:-10},{v:"300 עד 700 אלף",t:"300 עד 700 אלף",p:5},{v:"700 אלף עד 1.2 מיליון",t:"700 אלף עד 1.2 מיליון",p:12},{v:"מעל 1.2 מיליון",t:"מעל 1.2 מיליון",p:15}]},
-      {id:"age", q:"מתי לקחתם אותה?", two:1, opts:[{v:"פחות משנתיים",t:"לפני פחות משנתיים"},{v:"2 עד 5 שנים",t:"לפני 2 עד 5 שנים",p:8},{v:"5 עד 10 שנים",t:"לפני 5 עד 10 שנים",p:10},{v:"יותר מ-10 שנים",t:"לפני יותר מ-10 שנים",p:3}]},
-      {id:"pain", q:"מה הכי מציק לכם במשכנתא היום?", opts:[{v:"ההחזר החודשי גבוה מדי",t:"ההחזר החודשי גבוה מדי",p:5},{v:"החוב כמעט לא יורד",t:"החוב כמעט לא יורד",p:8},{v:"המדד מגדיל את החוב",t:"המדד מגדיל את החוב",p:8},{v:"יש גם הלוואות נוספות",t:"יש לנו גם הלוואות נוספות",p:8},{v:"רוצה לוודא שאני לא משלם יותר מדי",t:"רוצה לוודא שאני לא משלם יותר מדי"}]},
+      {id:"pains", multi:1, q:"מה הסיבה שאתם רוצים לבדוק את המשכנתא?", hint:MULTI_HINT, opts:[
+        {v:"ההחזר החודשי גבוה ומכביד",p:4,fx:"איך מורידים את ההחזר החודשי, בלי להאריך את המשכנתא סתם"},
+        {v:"משלמים שנים והחוב כמעט לא יורד",p:5,fx:"למה החוב כמעט לא יורד, ואיך משנים את זה"},
+        {v:"המדד והאינפלציה מגדילים את החוב",p:5,fx:"איך עוצרים את הגדילה של החוב בגלל המדד"},
+        {v:"הריבית עלתה וההחזר קפץ",p:4,fx:"איך מקטינים את החשיפה לעליות ריבית"},
+        {v:"יש הלוואות שרוצים לאחד למשכנתא",p:5,fx:"אם כדאי להכניס את ההלוואות לתוך המשכנתא, בריבית נמוכה יותר"},
+        {v:"צריכים כסף נוסף (שיפוץ, ילדים)",p:4,fx:"איך משיגים כסף נוסף במסגרת המשכנתא, בריבית נמוכה"},
+        {v:"רוצים לסיים את המשכנתא מוקדם יותר",p:3,fx:"איך מקצרים את המשכנתא, בהחזר שמתאים לכם"},
+        {v:"ההכנסה השתנתה מאז שלקחנו",p:3,fx:"תמהיל שמתאים להכנסה שלכם היום"},
+        {v:"רק לוודא שאני לא משלם יותר מדי",fx:"אם אתם משלמים ריבית גבוהה מדי"}]},
+      {id:"balance", q:"כמה נשאר בערך לשלם על המשכנתא?", hint:"כתוב בדו״ח היתרות או באפליקציה של הבנק", two:1, opts:[{v:"עד 300 אלף",t:"עד 300 אלף",p:-10},{v:"300 עד 600 אלף",t:"300 עד 600 אלף",p:3},{v:"600 אלף עד מיליון",t:"600 אלף עד מיליון",p:8},{v:"1 עד 1.5 מיליון",t:"1 עד 1.5 מיליון",p:12},{v:"1.5 עד 2 מיליון",t:"1.5 עד 2 מיליון",p:15},{v:"מעל 2 מיליון",t:"מעל 2 מיליון",p:15}]},
+      {id:"payment", q:"וכמה אתם משלמים היום על המשכנתא בחודש?", two:1, opts:[{v:"עד 3,000 ₪",t:"עד 3,000 ₪",p:-3},{v:"3,000 עד 5,000 ₪",t:"3,000 עד 5,000 ₪"},{v:"5,000 עד 7,000 ₪",t:"5,000 עד 7,000 ₪",p:3},{v:"7,000 עד 10,000 ₪",t:"7,000 עד 10,000 ₪",p:5},{v:"מעל 10,000 ₪",t:"מעל 10,000 ₪",p:6}]},
+      {id:"age", q:"מתי לקחתם את המשכנתא?", two:1, opts:[{v:"פחות משנתיים",t:"לפני פחות משנתיים"},{v:"2 עד 5 שנים",t:"לפני 2 עד 5 שנים",p:8},{v:"5 עד 10 שנים",t:"לפני 5 עד 10 שנים",p:10},{v:"יותר מ-10 שנים",t:"לפני יותר מ-10 שנים",p:3}]},
+      {id:"bank", q:"באיזה בנק המשכנתא?", two:1, opts:[{v:"פועלים",t:"פועלים"},{v:"לאומי",t:"לאומי"},{v:"מזרחי טפחות",t:"מזרחי טפחות"},{v:"דיסקונט",t:"דיסקונט"},{v:"הבינלאומי",t:"הבינלאומי"},{v:"ירושלים",t:"ירושלים"},{v:"מרכנתיל",t:"מרכנתיל"},{v:"אחר",t:"אחר / לא בטוח"}]},
       WHEN],
     buy:[
       {id:"stage", q:"באיזה שלב אתם?", opts:[{v:"חתמנו או עומדים לחתום",t:"חתמנו או עומדים לחתום",p:20},{v:"מצאנו דירה",t:"מצאנו דירה",p:15},{v:"מחפשים דירה",t:"מחפשים דירה",p:5},{v:"רק בודקים אפשרויות",t:"רק בודקים אפשרויות",p:-10}]},
       {id:"kind", q:"איזו דירה זו בשבילכם?", opts:[{v:"first",t:"דירה ראשונה (או יחידה)"},{v:"upgrade",t:"מוכרים דירה וקונים אחרת"},{v:"invest",t:"דירה להשקעה"}]},
+      {id:"pains", multi:1, q:"מה הכי מעסיק אתכם לגבי המשכנתא?", hint:MULTI_HINT, opts:[
+        {v:"לא יודעים כמה הבנק יאשר לנו",p:3,fx:"כמה הבנקים יאשרו לכם בפועל, עוד לפני שחותמים"},
+        {v:"ההון העצמי לא מספיק",p:2,fx:"איך משלימים הון עצמי, ומה האפשרויות"},
+        {v:"מפחדים מהחזר חודשי גבוה",p:3,fx:"החזר חודשי שמתאים לתקציב שלכם"},
+        {v:"רוצים את הריבית והתנאים הכי טובים",p:4,fx:"השוואה בין הבנקים, כדי לקבל את התנאים הכי טובים"},
+        {v:"אחד מאיתנו עצמאי",p:3,fx:"איך מציגים לבנק נכון הכנסה של עצמאי"},
+        {v:"יש הלוואות או בעיות בחשבון",p:1,fx:"איך ההלוואות משפיעות על האישור, ומה עושים"},
+        {v:"לחץ זמן מול המוכר או הקבלן",p:5,fx:"לוח זמנים שמבטיח שהכסף יגיע בזמן"},
+        {v:"לא מבינים את המסלולים",p:2,fx:"הסבר פשוט על המסלולים, ותמהיל שמתאים לכם"}]},
       EQUITY, INCOME, DEBTS],
     dira:[
       {id:"stage", q:"איפה אתם בתהליך?", opts:[{v:"צריך לחתום מול הקבלן",t:"צריך לחתום מול הקבלן",p:20},{v:"בחרנו דירה",t:"כבר בחרנו דירה",p:15},{v:"יש מכתב מהבנק המלווה",t:"יש כבר מכתב מהבנק המלווה",p:15},{v:"רק זכינו",t:"רק זכינו בהגרלה",p:10}]},
+      {id:"pains", multi:1, q:"מה הכי מעסיק אתכם?", hint:MULTI_HINT, opts:[
+        {v:"לא ברור כמה הדירה תעלה בסוף",p:3,fx:"כמה הדירה תעלה בפועל, כולל מע״מ והצמדה"},
+        {v:"ההון העצמי לא מספיק",p:2,fx:"איך משלימים את ההון העצמי"},
+        {v:"הבנק המלווה לוחץ לחתום אצלו",p:4,fx:"השוואה מול הבנק המלווה, כדי לא להיתקע בתנאים שלו"},
+        {v:"לא יודעים כמה משכנתא נקבל",p:3,fx:"כמה משכנתא תקבלו לפי שווי הדירה"},
+        {v:"ההצמדה למדד עד המסירה",p:3,fx:"כמה ההצמדה למדד תוסיף, ואיך מתכוננים"},
+        {v:"לא מבינים את המסלולים",p:2,fx:"הסבר פשוט על המסלולים, ותמהיל שמתאים לכם"}]},
       EQUITY, INCOME, DEBTS],
     loans:[
-      {id:"total", q:"כמה כסף יש בכל ההלוואות יחד, בערך?", two:1, opts:[{v:"עד 50 אלף",t:"עד 50 אלף",p:-15},{v:"50 עד 150 אלף",t:"50 עד 150 אלף",p:5},{v:"150 עד 300 אלף",t:"150 עד 300 אלף",p:12},{v:"מעל 300 אלף",t:"מעל 300 אלף",p:15}]},
+      {id:"total", q:"כמה כסף יש בכל ההלוואות יחד, בערך?", two:1, opts:[{v:"עד 50 אלף",t:"עד 50 אלף",p:-15},{v:"50 עד 100 אלף",t:"50 עד 100 אלף"},{v:"100 עד 200 אלף",t:"100 עד 200 אלף",p:6},{v:"200 עד 350 אלף",t:"200 עד 350 אלף",p:10},{v:"350 עד 500 אלף",t:"350 עד 500 אלף",p:13},{v:"מעל 500 אלף",t:"מעל 500 אלף",p:15}]},
       {id:"count", q:"כמה הלוואות יש לכם?", two:1, opts:[{v:"אחת או שתיים",t:"אחת או שתיים"},{v:"3 עד 4",t:"3 עד 4",p:5},{v:"5 ומעלה",t:"5 ומעלה",p:8},{v:"לא בטוח",t:"לא בטוח"}]},
       OWN,
-      {id:"pressure", q:"ואיך מרגיש החודש?", opts:[{v:"לחוץ מאוד, נכנסים למינוס",t:"לחוץ מאוד, נכנסים למינוס",p:8},{v:"קצת לחוץ",t:"קצת לחוץ",p:4},{v:"בסדר, רוצים לחסוך",t:"בסדר, אבל רוצים לחסוך"}]},
+      {id:"pains", multi:1, q:"מה הכי קשה לכם עכשיו?", hint:MULTI_HINT, opts:[
+        {v:"ההחזרים החודשיים חונקים",p:5,fx:"איך להוריד את ההחזר החודשי ולהחזיר אוויר לתקציב"},
+        {v:"החשבון במינוס כל חודש",p:5,fx:"תוכנית ברורה לצאת מהמינוס ולהישאר בפלוס"},
+        {v:"ריביות גבוהות על ההלוואות",p:4,fx:"כמה כל הלוואה באמת עולה לכם, ואיך מורידים את הריבית"},
+        {v:"קשה לעקוב אחרי כל ההלוואות",p:3,fx:"הלוואה אחת מסודרת במקום כמה"},
+        {v:"הבנק לא מאשר יותר אשראי",p:3,fx:"לאן אפשר לפנות כשהבנק סוגר את הברז"},
+        {v:"רוצים להתחיל לחסוך ולא מצליחים",p:2,fx:"איך מתחילים לחסוך כבר אחרי האיחוד"}]},
       WHEN],
     rejected:[
       {id:"what", q:"על מה קיבלתם סירוב?", opts:[{v:"משכנתא לקניית דירה",t:"משכנתא לקניית דירה"},{v:"מחזור משכנתא",t:"מחזור משכנתא"},{v:"משכנתא או הלוואה לכל מטרה",t:"משכנתא או הלוואה לכל מטרה"},{v:"הלוואה או מסגרת בבנק",t:"הלוואה או מסגרת בבנק",p:-5}]},
-      {id:"why", q:"הבנק אמר למה?", opts:[{v:"ההכנסה לא מספיקה",t:"ההכנסה לא מספיקה להחזר"},{v:"חובות או בעיות מהעבר",t:"חובות או בעיות מהעבר",p:-5},{v:"עצמאי או הכנסה לא קבועה",t:"עצמאי או הכנסה לא קבועה",p:5},{v:"לא אמרו",t:"לא אמרו לנו"}]},
+      {id:"why", q:"הבנק אמר למה?", opts:[{v:"ההכנסה לא מספיקה",t:"ההכנסה לא מספיקה להחזר"},{v:"חובות או בעיות מהעבר",t:"חובות או בעיות מהעבר",p:-5},{v:"עצמאי או הכנסה לא קבועה",t:"עצמאי או הכנסה לא קבועה",p:5},{v:"גיל או תקופת ההלוואה",t:"הגיל או תקופת ההלוואה"},{v:"לא אמרו",t:"לא אמרו לנו"}]},
+      {id:"pains", multi:1, q:"מה הכי חשוב לכם עכשיו?", hint:MULTI_HINT, opts:[
+        {v:"כבר חתמנו על דירה ואין מימון",p:8,fx:"איך משיגים מימון בזמן לדירה שכבר חתמתם עליה"},
+        {v:"להבין למה סירבו",p:2,fx:"למה באמת הגיע הסירוב"},
+        {v:"למצוא בנק או גוף אחר שיאשר",p:4,fx:"לאילו בנקים או גופים חוץ בנקאיים כדאי לפנות"},
+        {v:"לשפר את דירוג האשראי",p:2,fx:"מה עושים כדי לשפר את דירוג האשראי"},
+        {v:"לא לקבל עוד סירוב",p:3,fx:"איך מגישים נכון, כדי לא לקבל עוד סירוב"}]},
       OWN, WHEN],
     reverse:[
       {id:"who", q:"בשביל מי הבדיקה?", opts:[{v:"בשביל עצמי",t:"בשביל עצמי (ובן או בת הזוג)"},{v:"בשביל ההורים",t:"בשביל ההורים שלי",p:5}]},
       {id:"age", q:"מה הגיל של הצעיר מבין בני הזוג?", hint:"אם יש רק לווה אחד, הגיל שלו", two:1, opts:[{v:50,t:"פחות מ-55",p:-30},{v:60,t:"55 עד 64",p:5},{v:70,t:"65 עד 74",p:10},{v:80,t:"75 ומעלה",p:10}]},
-      {id:"value", q:"כמה שווה הדירה בערך?", two:1, opts:[{v:900000,t:"עד מיליון",p:-15},{v:1500000,t:"1 עד 2 מיליון",p:8},{v:2500000,t:"2 עד 3 מיליון",p:12},{v:3500000,t:"מעל 3 מיליון",p:15}]},
+      {id:"value", q:"כמה שווה הדירה בערך?", two:1, opts:[{v:900000,t:"עד מיליון",p:-15},{v:1250000,t:"1 עד 1.5 מיליון",p:6},{v:1750000,t:"1.5 עד 2 מיליון",p:8},{v:2500000,t:"2 עד 3 מיליון",p:12},{v:3500000,t:"3 עד 4 מיליון",p:15},{v:4500000,t:"מעל 4 מיליון",p:15}]},
       {id:"mort", q:"יש היום משכנתא על הדירה?", opts:[{v:"אין",t:"אין משכנתא",p:5},{v:"יש, קטנה",t:"יש, נשאר מעט"},{v:"יש, גדולה",t:"יש, נשאר הרבה",p:-5}]},
-      {id:"purpose", q:"למה צריך את הכסף?", two:1, opts:[{v:"לעזור לילדים",t:"לעזור לילדים"},{v:"תוספת לפנסיה",t:"תוספת להכנסה החודשית"},{v:"לסגור חובות או משכנתא",t:"לסגור חובות או משכנתא"},{v:"שיפוץ או טיפול רפואי",t:"שיפוץ או טיפול רפואי"}]},
+      {id:"pains", multi:1, q:"למה צריך את הכסף?", hint:MULTI_HINT, opts:[
+        {v:"הפנסיה לא מספיקה לחודש",p:3,fx:"כמה תוספת חודשית אפשר לקבל"},
+        {v:"לעזור לילדים לקנות דירה",p:4,fx:"כמה כסף אפשר לשחרר לילדים, ומה זה אומר על הירושה"},
+        {v:"לסגור משכנתא או חובות",p:4,fx:"איך סוגרים את החובות ונשארים בלי החזר חודשי"},
+        {v:"טיפול רפואי או סיעוד",p:3,fx:"כסף זמין לטיפול, בלי למכור את הבית"},
+        {v:"שיפוץ או התאמת הבית",p:2,fx:"כמה אפשר לקבל לשיפוץ"},
+        {v:"ליהנות יותר מהפנסיה",p:2,fx:"כמה כסף אפשר לקבל, לפי הגיל ושווי הדירה"}]},
       WHEN],
     any:[
-      {id:"purpose", q:"למה צריך את הכסף?", two:1, opts:[{v:"שיפוץ",t:"שיפוץ"},{v:"עזרה לילדים",t:"עזרה לילדים"},{v:"רכב או הוצאה גדולה",t:"רכב או הוצאה גדולה"},{v:"סגירת הלוואות",t:"סגירת הלוואות יקרות",p:5}]},
-      {id:"amount", q:"כמה כסף צריך בערך?", two:1, opts:[{v:"עד 100 אלף",t:"עד 100 אלף",p:-5},{v:"100 עד 300 אלף",t:"100 עד 300 אלף",p:5},{v:"300 עד 600 אלף",t:"300 עד 600 אלף",p:10},{v:"מעל 600 אלף",t:"מעל 600 אלף",p:10}]},
+      {id:"pains", multi:1, q:"למה צריך את הכסף?", hint:MULTI_HINT, opts:[
+        {v:"שיפוץ",p:2},{v:"עזרה לילדים",p:2},{v:"רכב או הוצאה גדולה",p:1},
+        {v:"סגירת הלוואות יקרות",p:5,fx:"כמה תחסכו אם תסגרו את ההלוואות היקרות"},
+        {v:"מינוס בבנק",p:3,fx:"איך יוצאים מהמינוס ולא חוזרים אליו"},
+        {v:"עסק או השקעה",p:2},{v:"אירוע (חתונה, בר מצווה)",p:1}]},
+      {id:"amount", q:"כמה כסף צריך בערך?", two:1, opts:[{v:"עד 100 אלף",t:"עד 100 אלף",p:-5},{v:"100 עד 250 אלף",t:"100 עד 250 אלף",p:3},{v:"250 עד 500 אלף",t:"250 עד 500 אלף",p:8},{v:"500 אלף עד מיליון",t:"500 אלף עד מיליון",p:10},{v:"מעל מיליון",t:"מעל מיליון",p:10}]},
       OWN, WHEN]
   };
   var ACKS = ["הבנתי 👍", "מעולה, עוד קצת", "רשמתי", "תודה, כמעט סיימנו"];
@@ -500,7 +563,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       }, m.wait || Math.min(1400, 420 + txt.length * 13));
     })(0);
   }
-  function choices(opts, two, onPick){
+  function choices(opts, two, onPick, back){
     var box = document.createElement("div"); box.className = "opts" + (two ? " two" : "");
     opts.forEach(function(o){
       var el;
@@ -514,12 +577,40 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       });
       box.appendChild(el);
     });
+    if (back) box.appendChild(undoBtn(box, back));
+    log.appendChild(box); down();
+  }
+  function undoBtn(box, back){
+    var u = document.createElement("button"); u.type = "button"; u.className = "undo"; u.textContent = "↩ לתקן את התשובה הקודמת";
+    u.addEventListener("click", function(){ box.remove(); back(); });
+    return u;
+  }
+  // several answers ("pains"): tap to mark, then "המשך"
+  function multi(st, back, cb){
+    var box = document.createElement("div"), sel = []; box.className = "opts multi";
+    var go = document.createElement("button"); go.type = "button"; go.className = "opt main go"; go.disabled = true; go.textContent = "המשך";
+    st.opts.forEach(function(o){
+      var el = document.createElement("button"); el.type = "button"; el.className = "opt"; el.textContent = o.t || o.v;
+      el.addEventListener("click", function(){
+        var k = sel.indexOf(o);
+        if (k >= 0){ sel.splice(k, 1); el.classList.remove("sel"); } else { sel.push(o); el.classList.add("sel"); }
+        go.disabled = !sel.length; go.textContent = sel.length ? "המשך (" + sel.length + " נבחרו)" : "המשך";
+      });
+      box.appendChild(el);
+    });
+    go.addEventListener("click", function(){
+      if (!sel.length) return;
+      var ordered = st.opts.filter(function(o){ return sel.indexOf(o) >= 0; });
+      box.remove(); me(ordered.map(function(o){ return o.t || o.v; }).join(" · ")); cb(ordered);
+    });
+    box.appendChild(go);
+    if (back) box.appendChild(undoBtn(box, back));
     log.appendChild(box); down();
   }
 
   function start(pre){
     run++; log.querySelectorAll(".row,.opts").forEach(function(x){ x.remove(); });
-    lastSide = ""; ans = {}; est = ""; name = ""; mode = ""; score = 40; picks = []; lead = {}; barOff();
+    lastSide = ""; ans = {}; est = ""; name = ""; mode = ""; score = 40; picks = []; lead = {}; path = []; barOff(); prog(0);
     $("restart").hidden = true;
     var intro = ["היי, נעים מאוד 👋", "שמי גיא ג׳רפי, ואני יועץ משכנתאות ופיננסים, חבר בהתאחדות יועצי המשכנתאות."];
     if (pre){ say(intro, function(){ pick(pre); }); return; }
@@ -532,19 +623,46 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     $("restart").hidden = false;
     say([NEEDS[k].hello], function(){ ask(0); });
   }
+  var marks = [], snaps = [];
+  function prog(i){
+    var n = path.length;
+    $("pbar").style.width = (n ? Math.round(Math.min(i, n) / n * 100) : 0) + "%";
+    $("ptxt").textContent = !n ? "" : i < n ? "שאלה " + (i + 1) + " מתוך " + n : "כמעט סיימנו";
+  }
   function ask(i){
-    if (i >= path.length) return result();
+    if (i >= path.length){ prog(path.length); return result(); }
     var st = path[i], pre = [];
+    marks[i] = log.lastElementChild; snaps[i] = {score:score, n:picks.length, side:lastSide};
+    prog(i);
     if (i >= 2 && i % 2 === 0) pre.push(ACKS[(i / 2 - 1) % ACKS.length]);
     pre.push(st.q); if (st.hint) pre.push({hint:st.hint});
     say(pre, function(){
-      choices(st.opts, st.two, function(o){
-        ans[st.id] = o.v; score += o.p || 0; picks.push([st.q.replace("?", ""), o.t]);
-        track("step", {step:st.id, i:i + 1, val:o.t});
+      function next(val, text, pts){
+        ans[st.id] = val; score += pts; picks.push([st.q.replace("?", ""), text]);
+        track("step", {step:st.id, i:i + 1, val:String(text).slice(0, 80)});
         ask(i + 1);
+      }
+      var back = i > 0 ? function(){ undo(i - 1); } : null;
+      if (st.multi) multi(st, back, function(sel){
+        next(sel.map(function(o){ return o.v; }), sel.map(function(o){ return o.t || o.v; }).join(", "), Math.min(12, sel.reduce(function(a, o){ return a + (o.p || 0); }, 0)));
       });
+      else choices(st.opts, st.two, function(o){ next(o.v, o.t, o.p || 0); }, back);
     });
   }
+  // back to question j: remove everything after it, restore the score and answers
+  function undo(j){
+    run++;
+    var m = marks[j], sn = snaps[j];
+    while (m.nextElementSibling) m.nextElementSibling.remove();
+    score = sn.score; picks.length = sn.n; lastSide = sn.side; delete ans[path[j].id];
+    ask(j);
+  }
+  function fxList(){
+    var st = path.filter(function(x){ return x.id === "pains"; })[0];
+    if (!st || !ans.pains) return [];
+    return st.opts.filter(function(o){ return ans.pains.indexOf(o.v) >= 0 && o.fx; }).map(function(o){ return o.fx; });
+  }
+  function uniq(a){ return a.filter(function(x, i){ return x && a.indexOf(x) === i; }); }
 
   // ===== Estimates: Guy's rules =====
   // payment up to 40% of net income minus loans; 500 ₪ per 100K over 30 years; financing 75% / 70% / 50%.
@@ -573,36 +691,22 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       est = "דירה בערך " + nis(lo) + " עד " + nis(hi) + " · משכנתא עד " + nis(r10k(e.loan)) + " · החזר כ-" + nis(pay);
       msgs.push("לפי מה שסיפרתם, זו ההערכה הראשונית:");
       msgs.push({wait:1000, html:'<div class="res"><div class="lbl">דירה שאפשר לקנות, בערך</div><div class="big">' + nis(lo) + " עד " + nis(hi) + '</div><p class="note">משכנתא עד כ-' + nis(r10k(e.loan)) + ", בהחזר חודשי של כ-" + nis(pay) + " ל-30 שנה.</p></div>"});
-      msgs.push(k === "dira" ? "בדירה בהנחה הבנק מממן לפי שווי הדירה בשוק, ולכן לרוב אפשר לקבל יותר מימון מאשר בדירה רגילה. בשיחה אבדוק את המספרים המדויקים לפי ההגרלה שלכם."
-                             : "זו הערכה לפי טווחים. בשיחה אבדוק את המספרים המדויקים, ומה הבנקים יאשרו לכם בפועל.");
+      var fxb = fxList();
+      var after = k === "dira" ? "בדירה בהנחה הבנק מממן לפי שווי הדירה בשוק, ולכן לרוב אפשר לקבל יותר מימון מאשר בדירה רגילה. בשיחה אבדוק את המספרים המדויקים לפי ההגרלה שלכם."
+                             : "זו הערכה לפי טווחים. בשיחה אבדוק את המספרים המדויקים, ומה הבנקים יאשרו לכם בפועל.";
+      msgs.push(after);
+      if (k === "dira" && ans.equity < 100000) msgs.push("חשוב לדעת: בדירה בהנחה צריך הון עצמי של לפחות 100,000 ₪ (או 60,000 ₪ באזורים עם מענק). אם חסר, בשיחה נבדוק איך להשלים.");
+      if (fxb.length){ msgs.push("ובשיחה נעבור גם על מה שמעסיק אתכם:"); msgs.push({wait:900, html:li(fxb.slice(0, 4))}); }
     } else {
+      var fx = fxList().slice(0, 3);
       var items = {
-        refi:[
-          ans.pain === "המדד מגדיל את החוב" ? "איך עוצרים את הגדילה של החוב בגלל המדד" : ans.pain === "החוב כמעט לא יורד" ? "למה החוב כמעט לא יורד, ואיך משנים את זה" : ans.pain === "ההחזר החודשי גבוה מדי" ? "איך מורידים את ההחזר החודשי" : ans.pain === "יש גם הלוואות נוספות" ? "אם כדאי להכניס את ההלוואות לתוך המשכנתא" : "אם אתם משלמים ריבית גבוהה מדי",
-          "השוואה בין כמה בנקים, לא רק הבנק שלכם",
-          "כמה עולה עמלת הפירעון המוקדם מול החיסכון, כדי לדעת אם זה כדאי",
-          "תמהיל שמתאים למטרה שלכם"],
-        loans:[
-          "כמה כל הלוואה באמת עולה לכם",
-          ans.own && ans.own.indexOf("כן") === 0 ? "אם כדאי לאחד את ההלוואות במשכנתא, בריבית נמוכה יותר" : "הלוואה אחת מסודרת במקום כמה",
-          "איך להוריד את ההחזר החודשי ולהחזיר אוויר לתקציב",
-          "תוכנית פשוטה כדי לא לחזור למינוס"],
-        rejected:[
-          ans.why === "לא אמרו" ? "למה באמת הגיע הסירוב" : "מה אפשר לתקן בנקודה שהבנק העלה",
-          "לאילו בנקים או גופים חוץ בנקאיים כדאי לפנות במקרה שלכם",
-          "איך להגיש את הבקשה מסודרת, כדי לא לקבל עוד סירוב",
-          "כמה אפשר לקבל ובאיזה החזר חודשי"],
-        reverse:[
-          "כמה כסף אפשר לקבל, לפי הגיל ושווי הדירה",
-          "השוואה בין החברות שנותנות משכנתא הפוכה",
-          "מה קורה עם החוב לאורך השנים, ומה זה אומר לילדים",
-          "חלופות שכדאי להכיר לפני שמחליטים"],
-        any:[
-          ans.own && ans.own.indexOf("כן") === 0 ? "משכנתא לכל מטרה מול הלוואה רגילה: מה זול יותר" : "האפשרויות המשתלמות להלוואה, גם בלי דירה",
-          "כמה אפשר לקבל, ובאיזו ריבית",
-          "החזר חודשי שמתאים לתקציב שלכם",
-          "הצעות מכמה גופים, לא רק מהבנק שלכם"]
+        refi: fx.concat(["השוואה בין כמה בנקים, לא רק " + (ans.bank && ans.bank !== "אחר" ? "בנק " + ans.bank : "הבנק שלכם"), "כמה עולה עמלת הפירעון המוקדם מול החיסכון, כדי לדעת אם זה כדאי"]),
+        loans: fx.concat([ans.own && ans.own.indexOf("כן") === 0 ? "אם כדאי לאחד את ההלוואות במשכנתא, בריבית נמוכה יותר" : "הלוואה אחת מסודרת במקום כמה", "איך להוריד את ההחזר החודשי ולהחזיר אוויר לתקציב"]),
+        rejected: fx.concat([ans.why === "לא אמרו" ? "למה באמת הגיע הסירוב" : "מה אפשר לתקן בנקודה שהבנק העלה", "כמה אפשר לקבל ובאיזה החזר חודשי"]),
+        reverse: fx.concat(["השוואה בין החברות שנותנות משכנתא הפוכה", "מה קורה עם החוב לאורך השנים, ומה זה אומר לילדים"]),
+        any: fx.concat([ans.own && ans.own.indexOf("כן") === 0 ? "משכנתא לכל מטרה מול הלוואה רגילה: מה זול יותר" : "האפשרויות המשתלמות להלוואה, גם בלי דירה", "כמה אפשר לקבל, ובאיזו ריבית", "הצעות מכמה גופים, לא רק מהבנק שלכם"])
       }[k];
+      items = uniq(items).slice(0, 5);
       // under 55 there is no reverse mortgage: show the alternatives instead
       if (k === "reverse" && ans.age < 55) items = ["משכנתא לכל מטרה: כמה אפשר לקבל ובאיזו ריבית", "החזר חודשי שמתאים להכנסה שלכם", "השוואה בין כמה גופים, לא רק הבנק שלכם", "מתי משכנתא הפוכה תהיה רלוונטית בשבילכם"];
       est = "";
@@ -610,12 +714,15 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       else if (k === "reverse" && ans.value < 1000000) msgs.push("חשוב לדעת: חלק מהחברות דורשות דירה ששווה יותר ממיליון ₪. יש גם אפשרויות אחרות, ונבדוק מה מתאים לכם.");
       msgs.push(k === "rejected" ? "תודה ששיתפתם. הנה מה שאבדוק אצלכם:" : "יש פה בהחלט מה לבדוק. זה מה שאבדוק בשבילכם:");
       msgs.push({wait:1000, html:li(items)});
-      if (k === "refi") msgs.push("לדוגמה, אצל לקוחות שהחוב שלהם כמעט לא ירד, המחזור חסך מעל 400,000 ₪ לאורך חיי המשכנתא. אצל כל אחד זה אחרת, ולכן בודקים.");
+      if (k === "refi") msgs.push((ans.pains || []).indexOf("המדד והאינפלציה מגדילים את החוב") >= 0
+        ? "לדוגמה, זוג שאחרי 5.5 שנים של תשלומים חייב יותר ממה שלקח בגלל המדד. אחרי המחזור החוב התחיל לרדת, והחיסכון הכולל עבר 200,000 ₪. אצל כל אחד זה אחרת, ולכן בודקים."
+        : "לדוגמה, אצל לקוחות שהחוב שלהם כמעט לא ירד, המחזור חסך מעל 400,000 ₪ לאורך חיי המשכנתא. אצל כל אחד זה אחרת, ולכן בודקים.");
       if (k === "loans") msgs.push("לדוגמה, זוג עם שלושה ילדים הוריד את ההחזר החודשי מ-13,000 ₪ ל-7,500 ₪ אחרי שאיחדנו את ההלוואות.");
     }
-    msgs.push("שיחת הייעוץ הראשונה איתי ללא עלות. אם תחליטו להתקדם, הליווי המלא עד החתימה בבנק הוא שירות בתשלום. מה מתאים לכם?");
+    msgs.push("חשוב לי שתדעו מראש: הבדיקה והשיחה הראשונה עליי, בלי עלות ובלי התחייבות. אם נחליט להמשיך יחד, אלווה אתכם עד החתימה בבנק, ועל התנאים נדבר בשיחה.");
+    msgs.push("מה הכי מתאים לכם עכשיו?");
     say(msgs, function(){
-      choices([{t:"רוצים ליווי מקצועי עד הסוף", v:"ready", p:25}, {t:"קודם רוצים לשמוע ולהבין", v:"hear", p:5}, {t:"מחפשים רק טיפ קצר", v:"tip", p:-35}], 0, function(o){
+      choices([{t:"רוצים שתלווה אותנו עד הסוף", v:"ready", p:25}, {t:"קודם רוצים לשמוע מה אפשר לעשות", v:"hear", p:5}, {t:"רק רוצים כיוון כללי", v:"tip", p:-35}], 0, function(o){
         ans.commit = o.t; score += o.p; track("commit", {val:o.v});
         if (o.v === "tip") return tip();
         askTime();
@@ -632,7 +739,12 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     track("form", {});
     say(["מעולה. מתי הכי נוח שאחזור אליכם?"], function(){
       choices([{t:"בבוקר"},{t:"בצהריים"},{t:"אחר הצהריים"},{t:"בערב"}], 1, function(o){
-        ans.callTime = o.t; say(["ואיך קוראים לך?"], function(){ mode = "name"; barOn("כתבו את השם שלכם", "text"); });
+        ans.callTime = o.t;
+        say(["ואיך נוח לך שאחזור, בשיחה או בוואטסאפ?"], function(){
+          choices([{t:"שיחת טלפון"},{t:"הודעת וואטסאפ"}], 1, function(o2){
+            ans.via = o2.t; say(["ואיך קוראים לך?"], function(){ mode = "name"; barOn("כתבו את השם שלכם", "text"); });
+          });
+        });
       });
     });
   }
@@ -640,7 +752,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   function temp(){ return score >= 75 ? "🔥 חם" : score >= 50 ? "🙂 פושר" : "❄️ קר"; }
   function deal(){
     var k = ans.need;
-    if (k === "refi") return ans.pain === "יש גם הלוואות נוספות" ? "מחזור + איחוד הלוואות" : "מחזור משכנתא";
+    if (k === "refi") return (ans.pains || []).indexOf("יש הלוואות שרוצים לאחד למשכנתא") >= 0 ? "מחזור + איחוד הלוואות" : "מחזור משכנתא";
     if (k === "buy") return "משכנתא חדשה";
     if (k === "dira") return "מחיר למשתכן";
     if (k === "reverse") return "משכנתא הפוכה";
@@ -648,7 +760,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     if (k === "rejected") return ans.what === "משכנתא לקניית דירה" ? "משכנתא חדשה" : ans.what === "מחזור משכנתא" ? "מחזור משכנתא" : "הלוואה לכל מטרה";
     return "הלוואה לכל מטרה";
   }
-  function summary(){ return [NEEDS[ans.need].label].concat(picks.map(function(p){ return p[0] + ": " + p[1]; })).concat(["רוצים: " + (ans.commit || ""), "לחזור: " + (ans.callTime || "")]).join(" | "); }
+  function summary(){ return [NEEDS[ans.need].label].concat(picks.map(function(p){ return p[0] + ": " + p[1]; })).concat(["רוצים: " + (ans.commit || ""), "לחזור: " + (ans.callTime || "") + " · " + (ans.via || "")]).join(" | "); }
   function waLink(n){
     var t = "היי גיא, דיברתי איתך בצ׳אט באתר ואשמח לשיחה." + (n ? "\nשם: " + n : "") + (ans.need ? "\nנושא: " + NEEDS[ans.need].label : "") + (est ? "\nהערכה: " + est : "");
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
@@ -683,12 +795,12 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   function send(phone){
     var t = temp();
     lead = {sid:SID, name:name, phone:phone, need:NEEDS[ans.need].label, deal:deal(), temp:t, score:Math.max(0, Math.min(100, score)),
-            callTime:ans.callTime || "", commit:ans.commit || "", answers:summary(), estimate:est || "", src:SRC, dev:DEV};
+            callTime:(ans.callTime || "") + (ans.via ? " · " + ans.via : ""), commit:ans.commit || "", answers:summary(), estimate:est || "", src:SRC, dev:DEV};
     $("f_name").value = name; $("f_phone").value = phone;
     $("f_need").value = lead.need;
     $("f_answers").value = t + " (" + lead.score + "/100) | " + lead.answers;
     $("f_estimate").value = est || "—";
-    $("f_subject").value = t + " ליד מהצ׳אט: " + name + " · " + lead.need + " · " + phone + " · לחזור " + (ans.callTime || "");
+    $("f_subject").value = t + " ליד מהצ׳אט: " + name + " · " + lead.need + " · " + phone + " · לחזור " + (ans.callTime || "") + (ans.via === "הודעת וואטסאפ" ? " בוואטסאפ" : "");
     var p;
     if (!LIVE) p = new Promise(function(ok){ setTimeout(ok, 400); });
     else {
@@ -711,7 +823,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     }
     track("lead", {val:lead.temp});
     try{ if (window.gtag) gtag("event", "generate_lead", {need:ans.need, page:"chat"}); }catch(e){}
-    var msgs = ["תודה " + first + ", קיבלתי! 🙏", "אחזור אליך " + (ans.callTime || "בהקדם") + ". השיחה ללא עלות וללא התחייבות."], btns = [];
+    var msgs = ["תודה " + first + ", קיבלתי! 🙏", (ans.via === "הודעת וואטסאפ" ? "אכתוב לך בוואטסאפ " : "אחזור אליך ") + (ans.callTime || "בהקדם") + ". הכול ללא עלות וללא התחייבות."], btns = [];
     if (ans.need === "refi"){
       msgs.push("רוצה לחסוך זמן? אפשר כבר עכשיו לשלוח לי דו״ח יתרות לסילוק מהבנק. בקישור יש מדריך קצר לכל בנק.");
       btns.push({t:"לשליחת דו״ח היתרות", cls:"main", href:"https://tinyurl.com/gerafi-yitrot", keep:1, ev:"yitrot"});
