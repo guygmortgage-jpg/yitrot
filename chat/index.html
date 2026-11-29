@@ -74,7 +74,9 @@ header.top .in{display:flex;align-items:center;justify-content:space-between;gap
 .heroside .pains b{color:var(--night);font-weight:600}
 .heroside .pains p{margin:0;font-size:15px;color:var(--muted)}
 .heroside .pains svg{width:20px;height:20px;flex:none;color:var(--ok);margin-top:3px}
-@media (max-width:900px){.heroside .pains{display:none}.hero .sub{margin-bottom:12px}}
+@media (max-width:900px){.heroside .pains{display:none}.hero .sub{margin-bottom:12px}
+  .hero .chat{height:calc(100vh - 78px);height:calc(100dvh - 78px);min-height:430px;border-radius:20px}
+  .hero #log{padding-bottom:72px}}
 
 .chat{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -34px rgba(46,19,56,.55);overflow:hidden;display:flex;flex-direction:column;height:min(680px,calc(100svh - 100px));min-height:500px;scroll-margin-top:80px}
 .chead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,var(--night),var(--purple));color:#fff}
@@ -125,15 +127,14 @@ header.top .in{display:flex;align-items:center;justify-content:space-between;gap
 .res ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
 .res li{display:flex;gap:7px;align-items:flex-start;font-size:14.5px}
 .res li svg{width:17px;height:17px;flex:none;color:var(--ok);margin-top:3px}
-.cbar{border-top:1px solid var(--line);padding:9px 10px;background:#fff}
-.cbar form{display:flex;gap:8px;align-items:center}
-.cbar input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font-size:16px;background:var(--mist);color:var(--ink);outline:none}
-.cbar input:focus{border-color:var(--purple);background:#fff}
-.cbar input.ltr{direction:ltr;text-align:right}
-.cbar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--night),var(--purple));color:#fff;display:grid;place-items:center;cursor:pointer}
-.cbar button:disabled{background:#cbbfd2;cursor:default}
-.cbar button svg{width:20px;height:20px}
-.cbar .fine{margin:6px 0 0;font-size:11.5px;color:var(--muted);text-align:center}
+.cbar{border-top:1px solid var(--line);padding:7px 10px;background:#fff}
+.inf{display:flex;gap:7px;align-items:center;width:min(92%,380px);animation:pop .22s ease-out}
+.inf input{flex:1;min-width:0;border:2px solid var(--purple);border-radius:999px;padding:12px 16px;font-size:16px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
+.inf input:focus{box-shadow:0 0 0 3px rgba(198,161,91,.45)}
+.inf input.ltr{direction:ltr;text-align:right}
+.inf button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--night),var(--purple));color:#fff;display:grid;place-items:center;cursor:pointer}
+.inf button svg{width:20px;height:20px}
+.cbar .fine{margin:0;font-size:11.5px;color:var(--muted);text-align:center}
 .pv{background:#fff6e0;color:#6b4e12;border:1px solid #ecd9a8;border-radius:12px;padding:7px 12px;font-size:12.5px;margin:0 0 10px;text-align:center}
 
 /* sections */
@@ -221,10 +222,6 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
       <div id="log" aria-live="polite"><p class="pv" id="pv" hidden>תצוגה לבדיקה בלבד: שום דבר לא נשלח ולא נספר.</p></div>
       <div class="cbar">
-        <form id="cf" novalidate>
-          <input id="cin" type="text" placeholder="בחרו תשובה למעלה" disabled aria-label="הודעה">
-          <button id="csend" type="submit" disabled aria-label="שליחה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-        </form>
         <p class="fine">הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד</p>
       </div>
     </div>
@@ -367,7 +364,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       sub:"הבנק לא יתקשר להגיד לכם שאתם משלמים יותר מדי. בבדיקה קצרה בצ׳אט תדעו אם יש לכם מה לחסוך.",
       pain:"משלמים כל חודש, והחוב כמעט לא יורד? המדד מגדיל לכם את המשכנתא?",
       fix:"אני בודק את המסלולים, משווה בין הבנקים ומחזר רק כשזה באמת משתלם לכם.",
-      hello:"אני שומע את זה מהרבה לקוחות: משלמים כל חודש, והחוב כמעט לא זז. הבנק לא יתקשר להגיד לכם שאפשר לשלם פחות. אני כן אבדוק."},
+      hello:"החלטה נכונה. הבנק לא יתקשר להגיד לכם שאפשר לשלם פחות, אז אני אבדוק את זה בשבילכם."},
     buy:{btn:"משכנתא חדשה לקניית דירה", label:"משכנתא חדשה",
       h1:'קונים דירה? <em>תדעו כמה משכנתא תקבלו, לפני שחותמים</em>',
       sub:"הטעות הכי יקרה היא לחתום על דירה, ורק אחר כך לגלות מה הבנק מאשר. בדיקה קצרה בצ׳אט, והערכה ראשונית מיד.",
@@ -417,6 +414,15 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     {v:0,t:"אין הלוואות"},{v:500,t:"עד 1,000 ₪"},{v:1500,t:"1,000 עד 2,000 ₪"},{v:3000,t:"2,000 עד 4,000 ₪",p:-2},{v:5000,t:"מעל 4,000 ₪",p:-5}]};
   var OWN = {id:"own", q:"יש לכם דירה בבעלותכם?", opts:[{v:"כן, עם משכנתא",t:"כן, עם משכנתא",p:10},{v:"כן, בלי משכנתא",t:"כן, בלי משכנתא",p:12},{v:"אין דירה",t:"אין לנו דירה",p:-8}]};
   var WHEN = {id:"when", q:"מתי אתם רוצים להתחיל?", opts:[{v:"כמה שיותר מהר",t:"כמה שיותר מהר",p:20},{v:"בחודש הקרוב",t:"בחודש הקרוב",p:14},{v:"בחודשים הקרובים",t:"בחודשים הקרובים",p:4},{v:"רק בודקים בינתיים",t:"רק בודקים בינתיים",p:-15}]};
+  var PAIN_ACK = {
+   "refi": "אני מבין כמה זה מתסכל: משלמים כל חודש ולא מרגישים שמתקדמים. החדשות הטובות: לכל אחד מהדברים שסימנתם יש פתרון, ובשביל זה אני כאן.",
+   "buy": "אלה בדיוק הדאגות שאני פוגש אצל רוב הזוגות. בשביל זה אני כאן: לעשות לכם סדר ולהוריד מכם את הלחץ מול הבנק.",
+   "dira": "זה בדיוק המקום שבו הרבה זוכים מסתבכים. אני כאן כדי שזה לא יקרה לכם.",
+   "loans": "אני יודע כמה זה מעיק. יש דרך לצאת מזה, ואני כאן כדי לבנות אותה איתכם.",
+   "rejected": "אני מבין את התסכול. סירוב הוא לא סוף הדרך, ויש לי פתרונות גם למצבים כאלה.",
+   "reverse": "אלה צרכים מוכרים מאוד, ומשכנתא הפוכה נבנתה בדיוק בשבילם. אבדוק מה הכי מתאים לכם.",
+   "any": "מצוין. יש כמה דרכים לממן את זה, ואני אמצא לכם את הזולה ביותר."
+  };
   var MULTI_HINT = "אפשר לבחור כמה תשובות, ואז ללחוץ ״המשך״";
   var PATHS = {
     refi:[
@@ -434,7 +440,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       {id:"payment", q:"וכמה אתם משלמים היום על המשכנתא בחודש?", two:1, opts:[{v:"עד 3,000 ₪",t:"עד 3,000 ₪",p:-3},{v:"3,000 עד 5,000 ₪",t:"3,000 עד 5,000 ₪"},{v:"5,000 עד 7,000 ₪",t:"5,000 עד 7,000 ₪",p:3},{v:"7,000 עד 10,000 ₪",t:"7,000 עד 10,000 ₪",p:5},{v:"מעל 10,000 ₪",t:"מעל 10,000 ₪",p:6}]},
       {id:"age", q:"מתי לקחתם את המשכנתא?", two:1, opts:[{v:"פחות משנתיים",t:"לפני פחות משנתיים"},{v:"2 עד 5 שנים",t:"לפני 2 עד 5 שנים",p:8},{v:"5 עד 10 שנים",t:"לפני 5 עד 10 שנים",p:10},{v:"יותר מ-10 שנים",t:"לפני יותר מ-10 שנים",p:3}]},
       {id:"bank", q:"באיזה בנק המשכנתא?", two:1, opts:[{v:"פועלים",t:"פועלים"},{v:"לאומי",t:"לאומי"},{v:"מזרחי טפחות",t:"מזרחי טפחות"},{v:"דיסקונט",t:"דיסקונט"},{v:"הבינלאומי",t:"הבינלאומי"},{v:"ירושלים",t:"ירושלים"},{v:"מרכנתיל",t:"מרכנתיל"},{v:"אחר",t:"אחר / לא בטוח"}]},
-      WHEN],
+      {id:"hurt", q:"וכמה המשכנתא מכבידה עליכם היום?", opts:[{v:"מאוד, רוצים פתרון עכשיו",t:"מאוד, רוצים פתרון עכשיו",p:20},{v:"מכבידה, והגיע הזמן לטפל בזה",t:"מכבידה, והגיע הזמן לטפל בזה",p:14},{v:"לא מכבידה, אבל לא רוצים לשלם יותר מדי",t:"לא מכבידה, אבל לא רוצים לשלם יותר מדי",p:4}]}],
     buy:[
       {id:"stage", q:"באיזה שלב אתם?", opts:[{v:"חתמנו או עומדים לחתום",t:"חתמנו או עומדים לחתום",p:20},{v:"מצאנו דירה",t:"מצאנו דירה",p:15},{v:"מחפשים דירה",t:"מחפשים דירה",p:5},{v:"רק בודקים אפשרויות",t:"רק בודקים אפשרויות",p:-10}]},
       {id:"kind", q:"איזו דירה זו בשבילכם?", opts:[{v:"first",t:"דירה ראשונה (או יחידה)"},{v:"upgrade",t:"מוכרים דירה וקונים אחרת"},{v:"invest",t:"דירה להשקעה"}]},
@@ -482,7 +488,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       OWN, WHEN],
     reverse:[
       {id:"who", q:"בשביל מי הבדיקה?", opts:[{v:"בשביל עצמי",t:"בשביל עצמי (ובן או בת הזוג)"},{v:"בשביל ההורים",t:"בשביל ההורים שלי",p:5}]},
-      {id:"age", q:"מה הגיל של הצעיר מבין בני הזוג?", hint:"אם יש רק לווה אחד, הגיל שלו", two:1, opts:[{v:50,t:"פחות מ-55",p:-30},{v:60,t:"55 עד 64",p:5},{v:70,t:"65 עד 74",p:10},{v:80,t:"75 ומעלה",p:10}]},
+      {id:"age", q:"מה הגיל של הצעיר מבין הלווים?", hint:"אם יש לווה אחד, הגיל שלו. אם הבדיקה בשביל ההורים, הגיל של ההורה הצעיר", two:1, opts:[{v:50,t:"פחות מ-55",p:-30},{v:60,t:"55 עד 64",p:5},{v:70,t:"65 עד 74",p:10},{v:80,t:"75 ומעלה",p:10}]},
       {id:"value", q:"כמה שווה הדירה בערך?", two:1, opts:[{v:900000,t:"עד מיליון",p:-15},{v:1250000,t:"1 עד 1.5 מיליון",p:6},{v:1750000,t:"1.5 עד 2 מיליון",p:8},{v:2500000,t:"2 עד 3 מיליון",p:12},{v:3500000,t:"3 עד 4 מיליון",p:15},{v:4500000,t:"מעל 4 מיליון",p:15}]},
       {id:"mort", q:"יש היום משכנתא על הדירה?", opts:[{v:"אין",t:"אין משכנתא",p:5},{v:"יש, קטנה",t:"יש, נשאר מעט"},{v:"יש, גדולה",t:"יש, נשאר הרבה",p:-5}]},
       {id:"pains", multi:1, q:"למה צריך את הכסף?", hint:MULTI_HINT, opts:[
@@ -528,7 +534,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       sv.appendChild(c);
     });
   })();
-  function goChat(){ $("chat").scrollIntoView({behavior:"smooth", block:"start"}); }
+  function goChat(){ fit(true); }
   document.addEventListener("click", function(e){
     if (e.target.closest("[data-go]")){ e.preventDefault(); goChat(); }
     if (e.target.closest("[data-wa]")) track("wa", {val:"page"});
@@ -536,7 +542,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
 
   // ===== Chat engine =====
   var log = $("log"), lastSide = "", path = [], est = "", name = "", run = 0, mode = "", score = 40, picks = [], lead = {};
-  function down(){ setTimeout(function(){ try{ log.scrollTo({top:log.scrollHeight, behavior:"smooth"}); }catch(e){ log.scrollTop = log.scrollHeight; } }, 30); }
+  function down(){ log.scrollTop = log.scrollHeight; setTimeout(function(){ log.scrollTop = log.scrollHeight; }, 60); }
   function row(side){
     var r = document.createElement("div"); r.className = "row " + side + (lastSide !== side ? " first" + (lastSide ? " gap" : "") : "");
     if (side === "bot") r.innerHTML = '<div class="mini"><img alt="" src="' + PORTRAIT + '"></div>';
@@ -560,7 +566,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
         else if (m.hint){ t.innerHTML = '<span class="hint"></span>'; t.firstChild.textContent = m.hint; }
         else t.innerHTML = m.html;
         down(); setTimeout(function(){ next(i + 1); }, 240);
-      }, m.wait || Math.min(1400, 420 + txt.length * 13));
+      }, m.wait || Math.min(1150, 380 + txt.length * 11));
     })(0);
   }
   function choices(opts, two, onPick, back){
@@ -573,7 +579,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       el.innerHTML = (o.cls === "wa" ? WAICON : "") + "<span></span>"; el.querySelector("span").textContent = o.t;
       el.addEventListener("click", function(){
         if (o.keep){ if (o.ev) track(o.ev, {val:o.t}); return; }
-        box.remove(); me(o.t); onPick(o);
+        box.remove(); me(o.t); fit(); onPick(o);
       });
       box.appendChild(el);
     });
@@ -601,7 +607,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     go.addEventListener("click", function(){
       if (!sel.length) return;
       var ordered = st.opts.filter(function(o){ return sel.indexOf(o) >= 0; });
-      box.remove(); me(ordered.map(function(o){ return o.t || o.v; }).join(" · ")); cb(ordered);
+      box.remove(); me(ordered.map(function(o){ return o.t || o.v; }).join(" · ")); fit(); cb(ordered);
     });
     box.appendChild(go);
     if (back) box.appendChild(undoBtn(box, back));
@@ -634,13 +640,14 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     var st = path[i], pre = [];
     marks[i] = log.lastElementChild; snaps[i] = {score:score, n:picks.length, side:lastSide};
     prog(i);
-    if (i >= 2 && i % 2 === 0) pre.push(ACKS[(i / 2 - 1) % ACKS.length]);
+    if (i >= 2 && i % 2 === 0 && !(path[i - 1] && path[i - 1].id === "pains")) pre.push(ACKS[(i / 2 - 1) % ACKS.length]);
     pre.push(st.q); if (st.hint) pre.push({hint:st.hint});
     say(pre, function(){
       function next(val, text, pts){
         ans[st.id] = val; score += pts; picks.push([st.q.replace("?", ""), text]);
         track("step", {step:st.id, i:i + 1, val:String(text).slice(0, 80)});
-        ask(i + 1);
+        if (st.id === "pains" && PAIN_ACK[ans.need]) say([PAIN_ACK[ans.need]], function(){ ask(i + 1); });
+        else ask(i + 1);
       }
       var back = i > 0 ? function(){ undo(i - 1); } : null;
       if (st.multi) multi(st, back, function(sel){
@@ -712,7 +719,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
       est = "";
       if (k === "reverse" && ans.age < 55) msgs.push("חשוב לדעת: משכנתא הפוכה ניתנת בדרך כלל מגיל 55. אבל יש חלופות, כמו משכנתא לכל מטרה, ואשמח לבדוק אותן איתכם.");
       else if (k === "reverse" && ans.value < 1000000) msgs.push("חשוב לדעת: חלק מהחברות דורשות דירה ששווה יותר ממיליון ₪. יש גם אפשרויות אחרות, ונבדוק מה מתאים לכם.");
-      msgs.push(k === "rejected" ? "תודה ששיתפתם. הנה מה שאבדוק אצלכם:" : "יש פה בהחלט מה לבדוק. זה מה שאבדוק בשבילכם:");
+      msgs.push(k === "rejected" ? "תודה ששיתפתם. יש לי כמה כיוונים לפתרון, וזה מה שאבדוק אצלכם:" : "יש פה מה לעשות, ויש לי פתרונות. זה מה שאבדוק בשבילכם:");
       msgs.push({wait:1000, html:li(items)});
       if (k === "refi") msgs.push((ans.pains || []).indexOf("המדד והאינפלציה מגדילים את החוב") >= 0
         ? "לדוגמה, זוג שאחרי 5.5 שנים של תשלומים חייב יותר ממה שלקח בגלל המדד. אחרי המחזור החוב התחיל לרדת, והחיסכון הכולל עבר 200,000 ₪. אצל כל אחד זה אחרת, ולכן בודקים."
@@ -731,20 +738,17 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   }
   // People who want only a free tip get free tools instead of a call (they can still ask for one)
   function tip(){
-    say(["בשמחה. בינתיים אפשר להשתמש בחינם במחשבון המשכנתא שלי, הוא נותן תמונה טובה.", "ואם בכל זאת תרצו שיחה קצרה, אני כאן."], function(){
-      choices([{t:"למחשבון המשכנתא", cls:"main", href:CALC, keep:1, ev:"calc"}, {t:"בכל זאת לקבוע שיחה", v:"call"}, {t:"לכתוב לגיא בוואטסאפ", cls:"wa", href:waLink(""), keep:1, ev:"wa"}], 0, function(){ askTime(); });
+    var calc = ["buy","dira","refi"].indexOf(ans.need) >= 0;
+    say([calc ? "בשמחה. בינתיים אפשר להשתמש בחינם במחשבון המשכנתא שלי, הוא נותן תמונה טובה." : "בשמחה.", "ואם תרצו שיחה קצרה כדי לקבל כיוון ברור, אני כאן בשבילכם. בלי עלות ובלי התחייבות."], function(){
+      choices((calc ? [{t:"למחשבון המשכנתא", cls:"main", href:CALC, keep:1, ev:"calc"}] : []).concat([{t:"בעצם, אשמח לשיחה קצרה", v:"call"}]), 0, function(){ askTime(); });
     });
   }
   function askTime(){
     track("form", {});
-    say(["מעולה. מתי הכי נוח שאחזור אליכם?"], function(){
+    say(["מעולה! כדי שאתקשר בזמן שנוח לכם, מתי הכי מתאים לדבר?"], function(){
       choices([{t:"בבוקר"},{t:"בצהריים"},{t:"אחר הצהריים"},{t:"בערב"}], 1, function(o){
         ans.callTime = o.t;
-        say(["ואיך נוח לך שאחזור, בשיחה או בוואטסאפ?"], function(){
-          choices([{t:"שיחת טלפון"},{t:"הודעת וואטסאפ"}], 1, function(o2){
-            ans.via = o2.t; say(["ואיך קוראים לך?"], function(){ mode = "name"; barOn("כתבו את השם שלכם", "text"); });
-          });
-        });
+        say(["רשמתי, " + o.t + ".", "אגב, עוד לא הכרנו 😊 איך קוראים לך?"], function(){ mode = "name"; barOn("השם שלך", "text"); });
       });
     });
   }
@@ -760,47 +764,62 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     if (k === "rejected") return ans.what === "משכנתא לקניית דירה" ? "משכנתא חדשה" : ans.what === "מחזור משכנתא" ? "מחזור משכנתא" : "הלוואה לכל מטרה";
     return "הלוואה לכל מטרה";
   }
-  function summary(){ return [NEEDS[ans.need].label].concat(picks.map(function(p){ return p[0] + ": " + p[1]; })).concat(["רוצים: " + (ans.commit || ""), "לחזור: " + (ans.callTime || "") + " · " + (ans.via || "")]).join(" | "); }
+  function summary(){ return [NEEDS[ans.need].label].concat(picks.map(function(p){ return p[0] + ": " + p[1]; })).concat(["רוצים: " + (ans.commit || ""), "לחזור: " + (ans.callTime || "")]).join(" | "); }
   function waLink(n){
     var t = "היי גיא, דיברתי איתך בצ׳אט באתר ואשמח לשיחה." + (n ? "\nשם: " + n : "") + (ans.need ? "\nנושא: " + NEEDS[ans.need].label : "") + (est ? "\nהערכה: " + est : "");
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
   }
 
-  // ===== chat bar: name, then phone =====
+  // ===== typing (name, then phone): a field inside the conversation, right under the question =====
+  var SEND_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   function barOn(ph, type){
-    var i = $("cin"); i.disabled = false; i.value = ""; i.placeholder = ph;
+    barOff();
+    var r = document.createElement("div"); r.className = "row me"; r.id = "inrow";
+    r.innerHTML = '<form class="inf" novalidate><input aria-label="' + (type === "tel" ? "מספר נייד" : "שם") + '"><button type="submit" aria-label="שליחה">' + SEND_SVG + '</button></form>';
+    var i = r.querySelector("input");
     i.type = type === "tel" ? "tel" : "text"; i.inputMode = type === "tel" ? "tel" : "text";
-    i.autocomplete = type === "tel" ? "tel" : "name"; i.className = type === "tel" ? "ltr" : "";
-    $("csend").disabled = false; setTimeout(function(){ try{ i.focus({preventScroll:true}); }catch(e){} }, 50);
+    i.autocomplete = type === "tel" ? "tel" : "given-name"; i.placeholder = ph; i.enterKeyHint = "send";
+    if (type === "tel") i.className = "ltr";
+    r.querySelector("form").addEventListener("submit", onSend);
+    log.appendChild(r); down();
+    fit(true);
+    setTimeout(function(){ log.scrollTop = log.scrollHeight; try{ i.focus({preventScroll:true}); }catch(e){} }, 120);
   }
-  function barOff(){ var i = $("cin"); i.disabled = true; i.value = ""; i.placeholder = "בחרו תשובה למעלה"; i.className = ""; $("csend").disabled = true; }
+  function barOff(){ var r = $("inrow"); if (r) r.remove(); }
+  // phones: keep the whole chat card on screen once the visitor starts answering
+  function fit(force){
+    var c = $("chat"), r = c.getBoundingClientRect(), head = document.querySelector("header.top").offsetHeight;
+    // phones: the card sits right under the header. computers: only when the card bottom is off screen
+    if (window.innerWidth <= 900){ if (Math.abs(r.top - head - 6) > 12) window.scrollTo({top:r.top + window.pageYOffset - head - 6, behavior:"instant"}); }
+    else if (force && (r.bottom > window.innerHeight || r.top < 0)) window.scrollTo({top:r.top + window.pageYOffset - head - 10, behavior:"instant"});
+  }
   // Israeli mobile only (05X-XXXXXXX, also +972): fake or landline numbers are asked again
   function mobile(v){ var d = v.replace(/\D/g, ""); if (d.indexOf("972") === 0) d = "0" + d.slice(3); return /^05\d{8}$/.test(d) ? d.slice(0,3) + "-" + d.slice(3) : ""; }
 
-  $("cf").addEventListener("submit", function(e){
+  function onSend(e){
     e.preventDefault();
-    var v = $("cin").value.trim(); if (!v || !mode) return;
+    var i = this.querySelector("input"), v = i.value.trim(); if (!v || !mode) return;
     if (mode === "name"){
-      if (v.replace(/[^א-תa-zA-Z]/g, "").length < 2) return;
-      name = v.slice(0, 60); me(name); barOff(); mode = ""; track("name", {});
-      say(["נעים מאוד, " + name.split(" ")[0] + "! לאיזה מספר נייד לחזור אליך?"], function(){ mode = "phone"; barOn("לדוגמה: 050-1234567", "tel"); });
+      if (v.replace(/[^א-תa-zA-Z]/g, "").length < 2 || /\d{3}/.test(v)){ i.value = ""; i.placeholder = "רק השם, שם פרטי מספיק 🙂"; return; }
+      name = v.slice(0, 60); barOff(); me(name); mode = ""; track("name", {});
+      say(["נעים להכיר, " + name.split(" ")[0] + "! 😊", "לאיזה מספר נייד אוכל להתקשר אליך?"], function(){ mode = "phone"; barOn("050-1234567", "tel"); });
     } else if (mode === "phone"){
-      me(v); barOff(); mode = "";
+      barOff(); me(v); mode = "";
       var ph = mobile(v);
-      if (!ph){ track("badphone", {}); say(["המספר לא נראה כמו מספר נייד תקין. אפשר לכתוב שוב? (10 ספרות, מתחיל ב-05)"], function(){ mode = "phone"; barOn("לדוגמה: 050-1234567", "tel"); }); return; }
+      if (!ph){ track("badphone", {}); say(["נראה שחסרה ספרה, או שזה לא מספר נייד. אפשר לכתוב שוב? (10 ספרות, מתחיל ב-05)"], function(){ mode = "phone"; barOn("050-1234567", "tel"); }); return; }
       send(ph);
     }
-  });
+  }
 
   function send(phone){
     var t = temp();
     lead = {sid:SID, name:name, phone:phone, need:NEEDS[ans.need].label, deal:deal(), temp:t, score:Math.max(0, Math.min(100, score)),
-            callTime:(ans.callTime || "") + (ans.via ? " · " + ans.via : ""), commit:ans.commit || "", answers:summary(), estimate:est || "", src:SRC, dev:DEV};
+            callTime:ans.callTime || "", commit:ans.commit || "", answers:summary(), estimate:est || "", src:SRC, dev:DEV};
     $("f_name").value = name; $("f_phone").value = phone;
     $("f_need").value = lead.need;
     $("f_answers").value = t + " (" + lead.score + "/100) | " + lead.answers;
     $("f_estimate").value = est || "—";
-    $("f_subject").value = t + " ליד מהצ׳אט: " + name + " · " + lead.need + " · " + phone + " · לחזור " + (ans.callTime || "") + (ans.via === "הודעת וואטסאפ" ? " בוואטסאפ" : "");
+    $("f_subject").value = t + " ליד מהצ׳אט: " + name + " · " + lead.need + " · " + phone + " · לחזור " + (ans.callTime || "");
     var p;
     if (!LIVE) p = new Promise(function(ok){ setTimeout(ok, 400); });
     else {
@@ -823,13 +842,11 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     }
     track("lead", {val:lead.temp});
     try{ if (window.gtag) gtag("event", "generate_lead", {need:ans.need, page:"chat"}); }catch(e){}
-    var msgs = ["תודה " + first + ", קיבלתי! 🙏", (ans.via === "הודעת וואטסאפ" ? "אכתוב לך בוואטסאפ " : "אחזור אליך ") + (ans.callTime || "בהקדם") + ". הכול ללא עלות וללא התחייבות."], btns = [];
+    var msgs = ["תודה " + first + ", קיבלתי את כל הפרטים! 🙏", "אתקשר אליך " + (ans.callTime || "בהקדם") + " מהמספר 052-8907598. כדאי לשמור אותו, כדי לזהות שזה אני.", "נדבר בקרוב, גיא"];
     if (ans.need === "refi"){
-      msgs.push("רוצה לחסוך זמן? אפשר כבר עכשיו לשלוח לי דו״ח יתרות לסילוק מהבנק. בקישור יש מדריך קצר לכל בנק.");
-      btns.push({t:"לשליחת דו״ח היתרות", cls:"main", href:"https://tinyurl.com/gerafi-yitrot", keep:1, ev:"yitrot"});
-    } else msgs.push("רוצה להתחיל כבר עכשיו? אפשר לכתוב לי גם בוואטסאפ.");
-    btns.push({t:"להמשך בוואטסאפ", cls:"wa", href:waLink(name), keep:1, ev:"wa"});
-    say(msgs, function(){ choices(btns, 0); });
+      msgs.splice(2, 0, "כדי שהשיחה תהיה מדויקת יותר, אפשר כבר עכשיו לשלוח לי דו״ח יתרות לסילוק מהבנק. בקישור יש מדריך קצר לכל בנק.");
+      say(msgs, function(){ choices([{t:"לשליחת דו״ח היתרות", cls:"main", href:"https://tinyurl.com/gerafi-yitrot", keep:1, ev:"yitrot"}], 0); });
+    } else say(msgs);
   }
 
   $("restart").addEventListener("click", function(){ track("restart", {}); start(); });
