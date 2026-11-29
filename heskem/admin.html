@@ -9,7 +9,7 @@
 <title>הכנת הסכם לחתימה | גיא ג׳רפי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2820">
+<link rel="stylesheet" href="style.css?v=2821">
 <style>
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg label{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
@@ -84,9 +84,9 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
     <section class="card">
       <h2><span class="n" id="nPrice">3</span>מחיר ותשלום</h2>
       <div class="grid" style="margin-top:10px">
-        <label class="f">שכר טרחה מלא, לפני מע״מ (₪)<input class="inp" id="fee" type="number" inputmode="numeric" min="0" step="100"></label>
+        <label class="f">שכר טרחה מלא, לפני מע״מ (₪)<input class="inp" id="fee" type="text" inputmode="numeric" autocomplete="off" dir="ltr" style="text-align:right"></label>
         <label class="f">מע״מ %<input class="inp" id="vat" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="18"></label>
-        <label class="f">הנחה <small>(ריק = בלי הנחה)</small><span style="display:flex;gap:8px"><input class="inp" id="discVal" type="number" inputmode="decimal" min="0" step="5" value=""><select class="inp" id="discType" style="width:90px;flex:none"><option value="pct">%</option><option value="ils">₪</option></select></span></label>
+        <label class="f">הנחה <small>(ריק = בלי הנחה)</small><span style="display:flex;gap:8px"><input class="inp" id="discVal" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value=""><select class="inp" id="discType" style="width:90px;flex:none"><option value="pct">%</option><option value="ils">₪</option></select></span></label>
         <label class="f" id="discKindWrap">סוג ההנחה<select class="inp" id="discKind"><option value="mil">הנחת מילואים</option><option value="sec">הנחה לשוטרים וכוחות הביטחון</option><option value="free">הנחה אחרת (מלל חופשי)</option></select></label>
         <label class="f full" id="discWhyWrap" hidden>סיבת ההנחה <small>(תיכתב בהסכם)</small><input class="inp" id="discWhy" maxlength="60" placeholder="למשל: לקוח חוזר"></label>
         <label class="f">מקדמה בחתימה %
@@ -149,8 +149,8 @@ details.prev .paper{margin-top:10px;max-height:520px;overflow:auto}
   <button class="btn pv-close-big" id="pvClose2" type="button">✕ סגירה וחזרה לעריכה</button>
 </div>
 
-<script src="content.js?v=2820"></script>
-<script src="doc.js?v=2820"></script>
-<script src="admin.js?v=2820"></script>
+<script src="content.js?v=2821"></script>
+<script src="doc.js?v=2821"></script>
+<script src="admin.js?v=2821"></script>
 </body>
 </html>

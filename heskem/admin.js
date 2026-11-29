@@ -18,6 +18,20 @@
   var typeName = { fee: 'ייעוץ וליווי פיננסי', family: 'ליווי כלכלי למשפחה' };
 
   /* price summary */
+  /* money fields: show commas (7,500), read the plain number */
+  function num(id) { return parseFloat(String($(id).value).replace(/[^0-9.]/g, '')) || 0; }
+  function fmtMoney(el) {
+    var v = String(el.value), caret = el.selectionStart == null ? v.length : el.selectionStart;
+    var before = v.slice(0, caret).replace(/[^0-9.]/g, '').length;
+    var clean = v.replace(/[^0-9.]/g, ''), dot = clean.indexOf('.');
+    if (dot > -1) clean = clean.slice(0, dot + 1) + clean.slice(dot + 1).replace(/\./g, '').slice(0, 2);
+    var parts = clean.split('.'), out = parts[0].replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (parts.length > 1 ? '.' + parts[1] : '');
+    if (out === v) return;
+    el.value = out;
+    var pos = 0, seen = 0; while (pos < out.length && seen < before) { if (/[0-9.]/.test(out[pos])) seen++; pos++; }
+    try { if (document.activeElement === el) el.setSelectionRange(pos, pos); } catch (e) {}
+  }
+  ['fee', 'discVal'].forEach(function (id) { $(id).addEventListener('input', function () { fmtMoney(this); }); });
   function type() { return document.querySelector('input[name="type"]:checked').value; }
   $('deals').innerHTML = HS.DEAL_TYPES.concat(['אחר']).map(function (d) {
     return '<label><input type="checkbox" value="' + d + '"> ' + d + '</label>';
@@ -30,7 +44,7 @@
   function deal() {
     var ds = Array.prototype.filter.call($('deals').querySelectorAll('input:checked'), function (c) { return c.value !== 'אחר'; }).map(function (c) { return c.value; });
     var otherOn = !!$('deals').querySelector('input[value="אחר"]:checked');
-    var full = +$('fee').value || 0, dv = Math.max(+$('discVal').value || 0, 0), dt = $('discType').value;
+    var full = num('fee'), dv = Math.max(num('discVal'), 0), dt = $('discType').value;
     if (dt === 'pct') dv = Math.min(dv, 100);
     var fin = HS.applyDisc(full, dv, dt);
     return { type: type(), fee: fin, vat: +$('vat').value || 0, showTotal: $('showTotal').checked,
@@ -46,7 +60,7 @@
     $('dealCard').hidden = fam;
     ['nPrice', 'nNotes', 'nSig'].forEach(function (id, i) { $(id).textContent = (fam ? 2 : 3) + i; });
     $('other').hidden = !$('deals').querySelector('input[value="אחר"]:checked');
-    var hasD = (+$('discVal').value || 0) > 0;
+    var hasD = num('discVal') > 0;
     $('discKindWrap').style.display = hasD ? '' : 'none';
     $('discWhyWrap').hidden = !(hasD && $('discKind').value === 'free');
     $('when2Wrap').style.display = o.pc === 100 ? 'none' : '';
@@ -65,7 +79,7 @@
   document.querySelector('#app').addEventListener('input', sum);
   document.querySelector('#app').addEventListener('change', sum);
   document.querySelectorAll('input[name="type"]').forEach(function (r) {
-    r.addEventListener('change', function () { if (type() === 'family' && !$('fee').value) $('fee').value = 2900; fillWhen(); sum(); });
+    r.addEventListener('change', function () { if (type() === 'family' && !$('fee').value) $('fee').value = '2,900'; fillWhen(); sum(); });
   });
   fillWhen();
 
@@ -73,7 +87,7 @@
     if (p.type === 'family') document.querySelector('input[name="type"][value="family"]').checked = true;
     fillWhen();
     var set = function (id, v) { if (v != null && v !== '') $(id).value = v; };
-    set('fee', p.fee); set('vat', p.vat); set('discVal', p.discVal > 0 ? p.discVal : ''); set('discType', p.discType); set('discKind', p.discKind); set('discWhy', p.discWhy);
+    set('fee', p.fee); set('vat', p.vat); set('discVal', p.discVal > 0 ? p.discVal : ''); fmtMoney($('fee')); fmtMoney($('discVal')); set('discType', p.discType); set('discKind', p.discKind); set('discWhy', p.discWhy);
     if (p.advPct != null && p.advPct !== '') {
       var pv = String(Math.min(Math.max(+p.advPct || 0, 0), 100));
       if (!Array.prototype.some.call($('advPct').options, function (o) { return o.value === pv; })) $('advPct').insertAdjacentHTML('beforeend', '<option value="' + pv + '">' + pv + '%</option>');
@@ -121,7 +135,7 @@
 
   var pendingId = null; /* reused when "create" is pressed again after a slow answer, so no duplicates */
   $('create').addEventListener('click', function () {
-    var fee = +$('fee').value;
+    var fee = num('fee');
     if (!fee || fee < 100) { setStatus('חסר שכר טרחה.', true); $('fee').focus(); return; }
     if (!guySig) { setStatus('קודם שומרים את החתימה הקבועה שלך (למטה).', true); return; }
     var deal = window.__deal = deal_();
