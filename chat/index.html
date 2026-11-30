@@ -202,9 +202,9 @@ header.top .in{display:flex;align-items:center;justify-content:space-between;gap
 .final p{margin:0 0 20px;opacity:.9}
 .final .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .final .pill.main{background:var(--gold);color:var(--night)}
-footer{padding-block:22px 28px;font-size:13px;color:var(--muted);text-align:center}
-footer a{color:var(--muted)}
-footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
+body>footer{padding-block:22px 28px;font-size:13px;color:var(--muted);text-align:center}
+body>footer a{color:var(--muted)}
+body>footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
 .hpf{position:absolute;left:-9999px}
 /* hook + trust in the hero */
 .gbadge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;text-decoration:none;color:var(--night);font-size:14px;box-shadow:0 8px 20px -14px rgba(46,19,56,.5)}
@@ -237,7 +237,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
 .bigq .st{color:#e8c46c;letter-spacing:2px;font-size:18px}
 .bigq p{font-size:clamp(20px,3vw,28px);line-height:1.45;margin:10px 0 14px;font-weight:500;text-wrap:balance}
 .bigq p em{font-style:normal;color:var(--gold-soft)}
-.bigq footer{opacity:.85;font-size:14px}
+.bigq footer{color:#fff;opacity:.9;font-size:14px;font-weight:500}
 /* about with video */
 .about2{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:center}
 @media (max-width:760px){.about2{grid-template-columns:1fr}}
@@ -728,7 +728,7 @@ footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
     var intro = ["היי, נעים מאוד 👋", "שמי גיא ג׳רפי, ואני יועץ משכנתאות ופיננסים, חבר בהתאחדות יועצי המשכנתאות."];
     if (pre){ say(intro, function(){ pick(pre); }); return; }
     say(intro.concat(["ענו על כמה שאלות קצרות, רק בלחיצה, ותקבלו הערכה ראשונית למצב שלכם. זה לוקח בערך דקה.", "במה אוכל לעזור לכם?"]), function(){
-      choices(ORDER.map(function(k){ return {t:NEEDS[k].btn, v:k}; }), 0, function(o){ pick(o.v); });
+      choices(ORDER.map(function(k){ return {t:NEEDS[k].btn, v:k}; }), 1, function(o){ pick(o.v); });
     });
   }
   function pick(k){
