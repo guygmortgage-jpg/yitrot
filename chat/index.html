@@ -649,7 +649,8 @@ body>footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
 
   // ===== Chat engine =====
   var log = $("log"), lastSide = "", path = [], est = "", name = "", run = 0, mode = "", score = 40, picks = [], lead = {};
-  function down(){ log.scrollTop = log.scrollHeight; setTimeout(function(){ log.scrollTop = log.scrollHeight; }, 60); }
+  var intro = false; // the greeting stays visible from its first line until the visitor picks a topic
+  function down(){ if (intro){ log.scrollTop = 0; return; } log.scrollTop = log.scrollHeight; setTimeout(function(){ log.scrollTop = log.scrollHeight; }, 60); }
   function row(side){
     var r = document.createElement("div"); r.className = "row " + side + (lastSide !== side ? " first" + (lastSide ? " gap" : "") : "");
     if (side === "bot") r.innerHTML = '<div class="mini"><img alt="" src="' + PORTRAIT + '"></div>';
@@ -724,15 +725,15 @@ body>footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   function start(pre){
     run++; log.querySelectorAll(".row,.opts").forEach(function(x){ x.remove(); });
     lastSide = ""; ans = {}; est = ""; name = ""; mode = ""; score = 40; picks = []; lead = {}; path = []; barOff(); prog(0);
-    $("restart").hidden = true;
-    var intro = ["היי, נעים מאוד 👋", "שמי גיא ג׳רפי, ואני יועץ משכנתאות ופיננסים, חבר בהתאחדות יועצי המשכנתאות."];
-    if (pre){ say(intro, function(){ pick(pre); }); return; }
-    say(intro.concat(["ענו על כמה שאלות קצרות, רק בלחיצה, ותקבלו הערכה ראשונית למצב שלכם. זה לוקח בערך דקה.", "במה אוכל לעזור לכם?"]), function(){
+    $("restart").hidden = true; intro = !pre;
+    var hello0 = ["היי, נעים מאוד 👋", "שמי גיא ג׳רפי, ואני יועץ משכנתאות ופיננסים, חבר בהתאחדות יועצי המשכנתאות."];
+    if (pre){ say(hello0, function(){ pick(pre); }); return; }
+    say(hello0.concat(["ענו על כמה שאלות קצרות, רק בלחיצה, ותקבלו הערכה ראשונית למצב שלכם. זה לוקח בערך דקה.", "במה אוכל לעזור לכם?"]), function(){
       choices(ORDER.map(function(k){ return {t:NEEDS[k].btn, v:k}; }), 1, function(o){ pick(o.v); });
     });
   }
   function pick(k){
-    ans.need = k; path = PATHS[k]; track("start", {need:k});
+    intro = false; ans.need = k; path = PATHS[k]; track("start", {need:k});
     $("restart").hidden = false;
     say([NEEDS[k].hello], function(){ ask(0); });
   }
