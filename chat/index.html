@@ -437,12 +437,17 @@ body>footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   var LIVE = /(netlify\.app|github\.io)$/.test(location.hostname);
   var FORM_URL = /netlify\.app$/.test(location.hostname) ? "/" : "https://guy-bdika.netlify.app/";   // Netlify form "bdika" → email to Guy
   var GA_ID = "G-MEEYGK05SE";
+  var META_PIXEL_ID = "1657841735838099";   // Meta dataset "גיא ג׳רפי - בדיקה" (business 962825326921168)
   var API = "https://script.google.com/macros/s/AKfycbz_zivnWn_Zwb1mcQDb3exVv_Tg3LCI0H1kGV7b7RSE_JcXkbucbBv3c2ArimvBQAUlpw/exec"; // app "הלידים שלי"
   var WA = "972528907598";
   var CALC = "https://guy-mashkanta.netlify.app/?utm_source=chat";
   var $ = function(id){ return document.getElementById(id); };
   if (!LIVE) $("pv").hidden = false;
 
+  if (LIVE && META_PIXEL_ID){
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+  }
   if (LIVE && GA_ID){
     var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(gs);
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
@@ -461,8 +466,19 @@ body>footer .ph{direction:ltr;unicode-bidi:isolate;font-weight:600}
   var ans = {};
 
   // funnel events → Google Analytics + the funnel report (Apps Script). Never blocks the chat.
+  var META_EV = {start:"ChatStart", result:"ChatResult", form:"ChatContactStep", wa:"Contact", tel:"Contact"};
   function track(ev, d){
     d = d || {};
+    try{
+      if (window.fbq){
+        var need = d.need || ans.need || "";
+        if (ev === "lead"){
+          fbq("track", "Lead", {content_name: need, content_category: "chat", lead_temp: d.val || ""});
+          if (/חם/.test(d.val || "")) fbq("trackCustom", "HotLead", {content_name: need});
+        } else if (ev === "step" && d.i === 1) fbq("trackCustom", "ChatFirstAnswer", {content_name: need});
+        else if (META_EV[ev]) (ev === "wa" || ev === "tel" ? fbq("track", "Contact", {method: ev}) : fbq("trackCustom", META_EV[ev], {content_name: need}));
+      }
+    }catch(e){}
     try{ if (window.gtag) gtag("event", "chat_" + ev, {need:d.need || ans.need || "", step:d.step || ""}); }catch(e){}
     if (!LIVE) return;
     try{
