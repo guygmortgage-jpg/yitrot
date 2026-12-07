@@ -201,6 +201,10 @@ html,body{overflow-x:hidden}
 .recent button:last-child{border-bottom:0}
 .recent button small{color:var(--muted);font-size:13px;white-space:nowrap}
 .recent .empty{padding:12px;color:var(--muted);text-align:center}
+
+/* חזרה לרשימת הלידים מדף לקוח */
+.backbtn{display:block;width:100%;margin:0 0 12px;font-size:16px;padding:12px}
+#vClient textarea{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -208,7 +212,7 @@ html,body{overflow-x:hidden}
   <div class="ttl" id="navTitle">הלידים שלי<small>גיא ג׳רפי · ייעוץ משכנתאות</small></div>
   <span class="savest" id="saveState"></span>
   <a class="btn soft" href="funnel.html" style="text-decoration:none">📊 הצ׳אט</a>
-  <button class="btn soft" id="navList">👥 לקוחות</button>
+  <button class="btn gold" id="navList">👥 כל הלידים</button>
 </header>
 
 <!-- ===== מסך 1: רשימת לקוחות ===== -->
@@ -899,7 +903,7 @@ async function api(fn, args){
   if(!d.ok) throw new Error(d.error);
   return d.result;
 }
-let LEAD_ID = '', LOADING = false, saveT = null, LIST = [], FILTER = 'פתוחים', CUR = null;
+let LEAD_ID = '', LOADING = false, saveT = null, LIST = [], FILTER = 'הכל', CUR = null;
 const newId = () => new Date().toISOString().replace(/\D/g,'').slice(0,14) + Math.random().toString(36).slice(2,6);
 function collect(){ const o={}; FIELDS.forEach(f=>o[f.k]=get(f.k)); o._id=LEAD_ID; return o; }
 
@@ -939,7 +943,16 @@ async function doSave(){
 window.addEventListener('beforeunload', e=>{ if(saveT && $('saveState').textContent.startsWith('שומר')){ e.preventDefault(); e.returnValue=''; } });
 
 // --- ניווט ---
+// כפתור "חזור" של הטלפון: מכל מסך חוזרים לרשימת הלידים, ולא יוצאים מהאפליקציה
+let CUR_VIEW='vList';
+window.addEventListener('popstate', ()=>{
+  if(CUR_VIEW==='vList') return;
+  clearTimeout(saveT); if(CUR_VIEW==='vCall' && (get('name')||get('phone'))) doSave();
+  openList(true);
+});
 function show(v, title){
+  if(v!=='vList' && CUR_VIEW==='vList'){ try{ history.pushState({v}, ''); }catch(e){} }
+  CUR_VIEW=v;
   ['vList','vCall','vClient'].forEach(x=>$(x).classList.toggle('on', x===v));
   $('navTitle').innerHTML = (title||'הלידים שלי') + '<small>גיא ג׳רפי · ייעוץ משכנתאות</small>';
   $('navList').style.display = v==='vList' ? 'none' : '';
@@ -958,7 +971,8 @@ function openCall(rec){
 }
 
 // --- רשימה ---
-async function openList(){
+async function openList(fromBack){
+  if(!fromBack && CUR_VIEW!=='vList' && history.state && history.state.v){ try{ history.back(); }catch(e){} return; }
   show('vList');
   $('lst').innerHTML='<div class="empty">טוען…</div>';
   try{ LIST = await run('apiList') || []; renderList(); }
@@ -986,6 +1000,7 @@ $('q').addEventListener('input', renderList);
 $('lst').addEventListener('click', e=>{ const c=e.target.closest('.card'); if(c) openClient(c.dataset.id); });
 
 // --- דף לקוח ---
+function reasonVal(){ const s=$('cRs').value, t=($('cRsT').value||'').trim(); return s&&t ? s+' – '+t : (s||t); }
 async function openClient(id){
   show('vClient','דף לקוח');
   $('cv').innerHTML='<div class="empty">טוען…</div>';
@@ -996,7 +1011,12 @@ async function openClient(id){
   let ph=nums(d.phone); if(ph.startsWith('0')) ph='972'+ph.slice(1);
   const opt=(arr,v)=>['',...arr].map(o=>`<option ${o===v?'selected':''} value="${esc(o)}">${o?esc(o):'—'}</option>`).join('');
   const fact=(l,v)=>v?`<div><span>${esc(l)}</span>${esc(v)}</div>`:'';
+  // סיבה: בחירה מהרשימה + מלל חופשי. נשמר כ"בחירה – מלל"
+  let rsSel='', rsTxt='', rs=r.reason||'';
+  const hit=REASONS.find(o=>rs===o || rs.startsWith(o+' – '));
+  if(hit){ rsSel=hit; rsTxt=rs.slice(hit.length).replace(/^ – /,''); } else if(rs){ rsSel='אחר'; rsTxt=rs; }
   $('cv').innerHTML = `
+  <button class="btn soft backbtn" id="cBack">→ חזרה לכל הלידים</button>
   <div class="chead"><h1>${esc(d.name||'ללא שם')}</h1>
     <div class="meta">${esc(d.phone||'')} ${d.src?'· '+esc(d.src)+(d.ref?' ('+esc(d.ref)+')':''):''} · נוצר ${esc((r.created||'').slice(0,10).split('-').reverse().join('.'))}</div>
     <div class="acts">
@@ -1006,7 +1026,8 @@ async function openClient(id){
     </div></div>
   <div class="panel"><h3>סטטוס וצעד הבא</h3>
     <label>סטטוס<select id="cSt">${opt(STATUSES,r.status)}</select></label>
-    <label>סיבת אי סגירה (אם לא נסגר)<select id="cRs">${opt(REASONS,r.reason)}</select></label>
+    <label>סיבת אי סגירה (אם לא נסגר)<select id="cRs">${opt(REASONS,rsSel)}</select></label>
+    <label>סיבה במילים שלך (לא חובה)<input type="text" id="cRsT" value="${esc(rsTxt)}" placeholder="למשל: אין לו דירה, לא ניתן לאחד"></label>
     <div class="grid"><label>זום / המשך – תאריך<input type="date" id="cNd" value="${esc(r.nextDate||'')}"></label><label>שעה<input type="time" id="cNt" value="${esc(r.nextTime||'')}"></label></div>
     <label>הערה אחרונה<textarea id="cNo" style="min-height:70px">${esc(r.note||'')}</textarea></label>
     <div class="row"><button class="btn gold" id="cSave">שמירה</button></div></div>
@@ -1015,15 +1036,28 @@ async function openClient(id){
     ${fact('מטרה',d.goal)}${fact('במילים שלהם',d.quote)}${fact('בנק',d.bank)}${fact('החזר חודשי',d.pay?money(d.pay)+' ₪':'')}
     ${fact('יתרה',d.bal?money(d.bal)+' ₪':'')}${fact('שנים שנותרו',d.years)}${fact('שכר טרחה',d.fee?money(d.fee)+' ₪ + מע״מ':'')}${fact('דו״ח יתרות',d.rep)}
     ${fact('צ׳ק ליסט',d._check)}</div>${d._calc?'<div class="ci" style="margin-top:8px;font-size:14px;color:var(--muted)">'+esc(d._calc)+'</div>':''}</div>
-  <div class="panel"><h3>✉ הסיכום ששלחת / לשליחה ללקוח</h3><textarea id="cMsg" readonly>${esc(d._clientMsg||'')}</textarea>
-    <div class="row"><a class="btn wa" href="${esc(d._waLink||'#')}" target="_blank">שליחה בוואטסאפ</a><button class="btn soft" id="cCopyM">העתקה</button></div></div>
-  <div class="panel"><h3>הסיכום הפנימי</h3><textarea id="cSum" readonly style="min-height:220px">${esc(d._summary||'')}</textarea>
-    <div class="row"><button class="btn soft" id="cCopyS">העתקה</button></div></div>`;
+  <div class="panel"><h3>✉ הסיכום ללקוח</h3><p class="hint" style="font-size:13.5px;color:var(--muted);margin:0 0 6px">אפשר לערוך, להעתיק, או להדביק לכאן טקסט מהוואטסאפ. לוחצים "שמירת הסיכומים".</p><textarea id="cMsg" style="min-height:200px">${esc(d._clientMsg||'')}</textarea>
+    <div class="row"><a class="btn wa" id="cWa" href="#" target="_blank">שליחה בוואטסאפ</a><button class="btn soft" id="cCopyM">📋 העתקה</button></div></div>
+  <div class="panel"><h3>הסיכום שלי</h3><textarea id="cSum" style="min-height:220px">${esc(d._summary||'')}</textarea>
+    <div class="row"><button class="btn soft" id="cCopyS">📋 העתקה</button><button class="btn gold" id="cSaveTxt">שמירת הסיכומים</button></div></div>
+  <button class="btn soft backbtn" id="cBack2">→ חזרה לכל הלידים</button>`;
+  const waHref=()=>`https:\/\/wa.me/${ph}?text=${encodeURIComponent($('cMsg').value)}`;
+  $('cWa').href=waHref(); $('cMsg').addEventListener('input',()=>{ $('cWa').href=waHref(); });
+  $('cBack').onclick=$('cBack2').onclick=()=>openList();
+  $('cSaveTxt').onclick=async()=>{
+    $('cSaveTxt').textContent='שומר…';
+    try{
+      await run('apiUpdate', r.id, {status:$('cSt').value, reason:reasonVal(), nextDate:$('cNd').value, nextTime:$('cNt').value, note:$('cNo').value.trim()});
+      await run('apiSave', Object.assign({}, d, {_id:r.id, _clientMsg:$('cMsg').value, _summary:$('cSum').value}));
+      toast('הסיכומים נשמרו ✓');
+    }catch(e){ toast('⚠ לא נשמר, נסה שוב'); }
+    $('cSaveTxt').textContent='שמירת הסיכומים';
+  };
   $('cEdit').onclick=()=>openCall(Object.assign({}, d, {_id:r.id}));
   $('cCopyM').onclick=()=>copy($('cMsg').value,'הועתק');
   $('cCopyS').onclick=()=>copy($('cSum').value,'הועתק');
   $('cSave').onclick=async()=>{
-    const m={status:$('cSt').value, reason:$('cRs').value, nextDate:$('cNd').value, nextTime:$('cNt').value, note:$('cNo').value.trim()};
+    const m={status:$('cSt').value, reason:reasonVal(), nextDate:$('cNd').value, nextTime:$('cNt').value, note:$('cNo').value.trim()};
     $('cSave').textContent='שומר…';
     try{ await run('apiUpdate', r.id, m); toast('נשמר ✓'); $('cSave').textContent='שמירה'; }
     catch(e){ toast('⚠ לא נשמר, נסה שוב'); $('cSave').textContent='שמירה'; }
@@ -1068,7 +1102,20 @@ $('toClient').onclick=async()=>{ if(!get('name')&&!get('phone')){ toast('קוד�
 document.addEventListener('input', e=>{ if(e.target.closest('#vCall')){ update(); scheduleSave(); } });
 document.addEventListener('change', e=>{ if(e.target.closest('#vCall')){ update(); scheduleSave(); } });
 function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1800); }
-async function copy(txt,m){ try{ await navigator.clipboard.writeText(txt); }catch(e){ const a=document.createElement('textarea'); a.value=txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(m); }
+// העתקה שעובדת גם באייפון ובאנדרואיד (גם כשהדף נפתח מתוך וואטסאפ)
+async function copy(txt,m){
+  if(!txt){ toast('אין עדיין טקסט להעתקה'); return; }
+  let ok=false;
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); ok=true; } }catch(e){}
+  if(!ok){
+    const a=document.createElement('textarea'); a.value=txt; a.setAttribute('readonly','');
+    a.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+    document.body.appendChild(a); a.focus(); a.select(); a.setSelectionRange(0, txt.length);
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    a.remove();
+  }
+  toast(ok ? m : 'לחיצה ארוכה על הטקסט ← העתק');
+}
 $('copyClient').onclick=()=>copy($('clientMsg').value,'ההודעה הועתקה');
 $('copySum').onclick=()=>copy($('summary').value,'הסיכום הועתק');
 $('copyLink').onclick=()=>copy($('link').dataset.u,'הקישור הועתק');
