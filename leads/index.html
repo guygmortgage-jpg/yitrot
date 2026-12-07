@@ -888,9 +888,9 @@ function update(){
 }
 
 // ===================== האפליקציה: שמירה בגוגל, רשימה ודף לקוח =====================
-const STATUSES = ['ליד חדש מהצ׳אט','בתהליך חימום','ממתין למסמכים','בעבודה','ניתנה הצעת מחיר וטרם סגר','עסקה עתידית','נסגר – שולם','לא נסגר'];
+const STATUSES = ['ליד חדש מהצ׳אט','אין מענה','בתהליך חימום','ממתין למסמכים','בעבודה','ניתנה הצעת מחיר וטרם סגר','עסקה עתידית','נסגר – שולם','לא נסגר','לא מעוניין','לא רלוונטי','לא ניתן לסייע'];
 const REASONS = ['לא ענה / נעלם','לא עומד ביחס החזר','אין מספיק הון עצמי','אין היתכנות (שווי / תקרת מימון)','בחר יועץ אחר','הלך ישירות לבנק','שכר הטרחה','לא רלוונטי כרגע','אחר'];
-const BADGE = {'ליד חדש מהצ׳אט':'b-new','בתהליך חימום':'b-hot','ממתין למסמכים':'b-work','בעבודה':'b-work','ניתנה הצעת מחיר וטרם סגר':'b-quote','עסקה עתידית':'b-future','נסגר – שולם':'b-paid','לא נסגר':'b-lost'};
+const BADGE = {'ליד חדש מהצ׳אט':'b-new','אין מענה':'b-future','לא מעוניין':'b-lost','לא רלוונטי':'b-lost','לא ניתן לסייע':'b-lost','בתהליך חימום':'b-hot','ממתין למסמכים':'b-work','בעבודה':'b-work','ניתנה הצעת מחיר וטרם סגר':'b-quote','עסקה עתידית':'b-future','נסגר – שולם':'b-paid','לא נסגר':'b-lost'};
 const API_URL = 'https:\/\/script.google.com/macros/s/AKfycbz_zivnWn_Zwb1mcQDb3exVv_Tg3LCI0H1kGV7b7RSE_JcXkbucbBv3c2ArimvBQAUlpw/exec';
 const DEMO = location.protocol === 'file:';
 async function api(fn, args){
@@ -964,7 +964,7 @@ async function openList(){
   try{ LIST = await run('apiList') || []; renderList(); }
   catch(e){ $('lst').innerHTML='<div class="empty">⚠ לא הצלחתי לטעון. בדוק חיבור לאינטרנט ונסה שוב.</div>'; }
 }
-const isOpen = s => !['נסגר – שולם','לא נסגר'].includes(s);
+const isOpen = s => !['נסגר – שולם','לא נסגר','לא מעוניין','לא רלוונטי','לא ניתן לסייע'].includes(s);
 function renderList(){
   const q=$('q').value.trim(), qd=nums(q);
   const F={'פתוחים':r=>isOpen(r.status),'הכל':()=>true,'זום / המשך':r=>!!r.nextDate && isOpen(r.status)}; STATUSES.forEach(s=>F[s]=r=>r.status===s);
