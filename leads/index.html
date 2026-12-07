@@ -1101,17 +1101,19 @@ $('pinGo').onclick = async ()=>{
   try{
     if($('pinOv').dataset.mode==='setup') await gs('apiSetPin', p);
     const c = await gs('apiCheck', p);
-    if(c.ok){ putPin(p); $('pinOv').classList.remove('on'); openList(); }
+    if(c.ok){ putPin(p); $('pinOv').classList.remove('on'); startApp(); }
     else showPin(c.locked?'locked':'bad');
   }catch(e){ $('pinD').textContent='⚠ '+(e&&e.message||e); }
   $('pinGo').textContent='כניסה';
 };
+// קישור ישיר מהדוח היומי: #lead=<id> פותח את דף הלקוח
+function startApp(){ const m=(location.hash||'').match(/lead=([A-Za-z0-9]+)/); if(m){ history.replaceState(null,'',location.pathname+location.search); openClient(m[1]); } else openList(); }
 $('pinIn').addEventListener('keydown', e=>{ if(e.key==='Enter') $('pinGo').click(); });
 (async ()=>{
   if(DEMO){ openList(); return; }
   try{
     const c = await gs('apiCheck', getPin());
-    if(c.setup) showPin('setup'); else if(c.locked) showPin('locked'); else if(c.ok) openList(); else showPin('login');
+    if(c.setup) showPin('setup'); else if(c.locked) showPin('locked'); else if(c.ok) startApp(); else showPin('login');
   }catch(e){ $('lst').innerHTML='<div class="empty">⚠ לא הצלחתי להתחבר. בדוק חיבור לאינטרנט ונסה שוב.</div>'; }
 })();
 </script>
