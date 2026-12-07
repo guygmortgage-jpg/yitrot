@@ -154,8 +154,8 @@ footer a{color:var(--purple)}
   <section class="hero">
     <span class="kicker">שיחת ייעוץ ללא עלות וללא התחייבות</span>
     <h1 id="h1">בלי טפסים ובלי לחכות שיחזרו אליכם. <span class="hl">בוחרים שעה</span> ומדברים.</h1>
-    <p class="sub">3 שאלות קצרות בלחיצה, ואתם בוחרים מתי נוח לכם שאתקשר.</p>
-    <ol class="how"><li><b>1</b>3 שאלות</li><li><b>2</b>בוחרים שעה</li><li><b>3</b>גיא מתקשר</li></ol>
+    <p class="sub" id="sub">3 שאלות קצרות בלחיצה, ואתם בוחרים מתי נוח לכם שאתקשר.</p>
+    <ol class="how"><li><b>1</b><span id="howq">3 שאלות</span></li><li><b>2</b>בוחרים שעה</li><li><b>3</b>גיא מתקשר</li></ol>
   </section>
 
   <section class="card" id="card" aria-live="polite">
@@ -283,9 +283,9 @@ footer a{color:var(--purple)}
   // ===== calendar =====
   function demoSlots(){
     var out = [], d = new Date(); d.setHours(0,0,0,0);
-    for (var k = 1; out.length < 14 && k < 10; k++){
+    for (var k = 1; k < 12; k++){
       var x = new Date(d.getTime() + k * 864e5); if (x.getDay() === 5 || x.getDay() === 6) continue;
-      ["09:30","10:00","11:30","17:00","17:30","20:00"].forEach(function(t, j){ if ((j + k) % 3) out.push({d: iso(x), t: t}); });
+      ["10:00","11:00","12:00","15:00","16:00","17:00","18:00","19:00","20:00"].forEach(function(t){ out.push({d: iso(x), t: t}); });   // same as Guy's real hours (preview only)
     }
     return out;
   }
@@ -419,6 +419,7 @@ footer a{color:var(--purple)}
   // ===== start =====
   var pre = TOPICS.filter(function(t){ return t.key === preset; })[0];
   if (pre && HOOKS[pre.key]) $("h1").innerHTML = HOOKS[pre.key];
+  if (pre){ $("sub").textContent = "2 שאלות קצרות בלחיצה, ואתם בוחרים מתי נוח לכם שאתקשר."; $("howq").textContent = "2 שאלות"; }
   track("open");
   if (pre){ setTopic(pre); stepQ2(); }
   else stepTopic();
