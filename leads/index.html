@@ -205,6 +205,21 @@ html,body{overflow-x:hidden}
 /* חזרה לרשימת הלידים מדף לקוח */
 .backbtn{display:block;width:100%;margin:0 0 12px;font-size:16px;padding:12px}
 #vClient textarea{-webkit-user-select:text;user-select:text}
+
+/* סטטוס והערה ישר מהרשימה */
+.card.isnew{border-color:var(--purple);border-width:2px}
+.stbtn{border:0;font:inherit;font-size:15px;font-weight:700;padding:9px 15px;min-height:44px;cursor:pointer}
+.stpick{display:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;margin:10px 0 6px}
+.card.pick .stpick{display:grid}
+.stpick button{border:1.5px solid #cfc5d8;background:#fff;border-radius:12px;padding:9px 8px;min-height:46px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.stpick button.on{background:var(--night);color:#fff;border-color:var(--night)}
+.card .tel{color:var(--deep);font-weight:600;text-decoration:none;padding:4px 0}
+.card .was{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qn{display:flex;gap:8px;margin-top:9px;cursor:default}
+.qn input{flex:1;min-width:0;width:auto;font-size:16px;min-height:46px;border-radius:12px}
+.qn .qsave{flex:none;border:0;border-radius:999px;background:var(--soft);color:var(--deep);font:inherit;font-size:15px;font-weight:700;padding:0 16px;min-height:46px;cursor:pointer}
+.kpis{grid-template-columns:repeat(5,1fr)}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}.stpick{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -903,6 +918,13 @@ async function api(fn, args){
   if(!d.ok) throw new Error(d.error);
   return d.result;
 }
+// ליד שעוד לא נבחר לו סטטוס. בטבלה ובאקסל השם נשאר "ליד חדש מהצ׳אט", ובמסך מוצג "ליד חדש"
+const isNew = s => !s || s==='ליד חדש מהצ׳אט';
+const stName = s => isNew(s) ? 'ליד חדש' : s;
+// ההערה של גיא מופרדת מפרטי הפנייה שהלקוח מילא (אותו כלל כמו בשרת)
+const INTAKE='פרטי הפנייה: ';
+function splitNote(n){ n=n||''; const i=n.indexOf(INTAKE); if(i>=0) return [n.slice(0,i).replace(/ ¦ $/,''), n.slice(i+INTAKE.length)]; return /^(📞 לחזור|📅 קבע)/.test(n) ? ['',n] : [n,'']; }
+function joinNote(mine,was){ return was ? (mine?mine+' ¦ ':'')+INTAKE+was : mine; }
 let LEAD_ID = '', LOADING = false, saveT = null, LIST = [], FILTER = 'הכל', CUR = null;
 const newId = () => new Date().toISOString().replace(/\D/g,'').slice(0,14) + Math.random().toString(36).slice(2,6);
 function collect(){ const o={}; FIELDS.forEach(f=>o[f.k]=get(f.k)); o._id=LEAD_ID; return o; }
@@ -920,6 +942,7 @@ function demoApi(fn, args){
   if(fn==='apiList') return Promise.resolve(Object.entries(db).map(([id,m])=>rowOf(id,m)));
   if(fn==='apiGet'){ const m=db[args[0]]; return Promise.resolve(m?Object.assign(rowOf(args[0],m),{data:m.data}):null); }
   if(fn==='apiUpdate'){ const m=db[args[0]]; Object.assign(m,args[1],{manual:true,updated:now}); put(); return Promise.resolve({ok:true}); }
+  if(fn==='apiQuick'){ const m=db[args[0]], q=args[1]; if(q.status){ m.status=q.status; m.manual=true; } if(q.note!==undefined) m.note=joinNote(q.note, splitNote(m.note)[1]); m.updated=now; put(); return Promise.resolve({ok:true,note:m.note,updated:now}); }
   return Promise.resolve(null);
 }
 function autoStatus(r){ const o=r.outcome||''; return o.includes('סוגרים')?'ניתנה הצעת מחיר וטרם סגר' : o.includes('לחשוב')&&r.fee?'ניתנה הצעת מחיר וטרם סגר' : o.includes('לא מתאים')?'לא נסגר' : 'בתהליך חימום'; }
@@ -975,29 +998,82 @@ async function openList(fromBack){
   if(!fromBack && CUR_VIEW!=='vList' && history.state && history.state.v){ try{ history.back(); }catch(e){} return; }
   show('vList');
   $('lst').innerHTML='<div class="empty">טוען…</div>';
-  try{ LIST = await run('apiList') || []; renderList(); }
+  try{ LIST = await run('apiList') || []; LOADED=Date.now(); renderList(); }
   catch(e){ $('lst').innerHTML='<div class="empty">⚠ לא הצלחתי לטעון. בדוק חיבור לאינטרנט ונסה שוב.</div>'; }
 }
 const isOpen = s => !['נסגר – שולם','לא נסגר','לא מעוניין','לא רלוונטי','לא ניתן לסייע'].includes(s);
-function renderList(){
-  const q=$('q').value.trim(), qd=nums(q);
-  const F={'פתוחים':r=>isOpen(r.status),'הכל':()=>true,'זום / המשך':r=>!!r.nextDate && isOpen(r.status)}; STATUSES.forEach(s=>F[s]=r=>r.status===s);
+function listFilters(){
+  const F={'מחכים לסטטוס':r=>isNew(r.status),'פתוחים':r=>isOpen(r.status),'הכל':()=>true,'זום / המשך':r=>!!r.nextDate && isOpen(r.status)}; STATUSES.slice(1).forEach(s=>F[s]=r=>r.status===s);
+  return F;
+}
+function paintTop(){
+  const F=listFilters();
   $('fchips').innerHTML = Object.keys(F).map(k=>`<button class="${k===FILTER?'on':''}" data-f="${esc(k)}">${esc(k)} (${LIST.filter(F[k]).length})</button>`).join('');
   const open=LIST.filter(r=>isOpen(r.status)).length, paid=LIST.filter(r=>r.status==='נסגר – שולם').length, tot=LIST.length;
   const today=new Date().toISOString().slice(0,10), next=LIST.filter(r=>r.nextDate && r.nextDate>=today && isOpen(r.status)).length;
-  $('kpis').innerHTML = `<div class="kpi"><b>${tot}</b><span>לידים</span></div><div class="kpi"><b>${open}</b><span>פתוחים</span></div><div class="kpi"><b>${next}</b><span>זומים / המשך קרובים</span></div><div class="kpi"><b>${tot?Math.round(paid/tot*100):0}%</b><span>סגירה</span></div>`;
+  $('kpis').innerHTML = `<div class="kpi"><b>${tot}</b><span>לידים</span></div><div class="kpi"><b>${open}</b><span>פתוחים</span></div><div class="kpi"><b>${LIST.filter(r=>isNew(r.status)).length}</b><span>מחכים לסטטוס</span></div><div class="kpi"><b>${next}</b><span>זומים / המשך קרובים</span></div><div class="kpi"><b>${tot?Math.round(paid/tot*100):0}%</b><span>סגירה</span></div>`;
+}
+function renderList(){
+  const q=$('q').value.trim(), qd=nums(q), F=listFilters();
+  paintTop();
   let rows=LIST.filter(F[FILTER]||F['הכל']);
   if(q) rows=rows.filter(r=>(r.name||'').includes(q) || (qd && nums(r.phone).includes(qd)));
-  rows.sort((a,b)=> FILTER==='זום / המשך' ? (a.nextDate+a.nextTime).localeCompare(b.nextDate+b.nextTime) : (b.updated||'').localeCompare(a.updated||''));
-  $('lst').innerHTML = rows.length ? rows.map(r=>`<div class="card" data-id="${esc(r.id)}">
-    <div class="cn"><b>${esc(r.name||'ללא שם')}</b><span class="badge ${BADGE[r.status]||''}">${esc(r.status||'חדש')}</span></div>
-    <div class="cm">${r.phone?`<span>📞 ${esc(r.phone)}</span>`:''}${r.nextDate?`<span>🗓 ${esc(heDate(r.nextDate))} ${esc(r.nextTime||'')}</span>`:''}${r.deal?`<span>${esc(r.deal)}</span>`:''}${r.temp?`<span>${esc(r.temp)}</span>`:''}${r.score?`<span>מוכנות ${esc(r.score)}/10</span>`:''}</div>
-    ${r.reason?`<div class="cr">סיבה: ${esc(r.reason)}</div>`: r.note?`<div class="cr">${esc(r.note)}</div>`:''}
-  </div>`).join('') : `<div class="empty">${LIST.length?'אין לקוחות שמתאימים לחיפוש':'עוד אין לידים. לוחצים "➕ ליד חדש" כדי להתחיל.'}</div>`;
+  rows.sort((a,b)=> FILTER==='זום / המשך' ? (a.nextDate+a.nextTime).localeCompare(b.nextDate+b.nextTime) : (isNew(b.status)-isNew(a.status)) || (b.updated||'').localeCompare(a.updated||''));
+  $('lst').innerHTML = rows.length ? rows.map(cardHtml).join('') : `<div class="empty">${LIST.length?'אין לקוחות שמתאימים לחיפוש':'עוד אין לידים. לוחצים "➕ ליד חדש" כדי להתחיל.'}</div>`;
 }
+function cardHtml(r){
+  const [mine,was]=splitNote(r.note), nw=isNew(r.status);
+  return `<div class="card${nw?' isnew':''}" data-id="${esc(r.id)}">
+    <div class="cn"><b>${esc(r.name||'ללא שם')}</b><button type="button" class="stbtn badge ${nw?'b-new':BADGE[r.status]||''}" aria-expanded="false">${nw?'לבחור סטטוס':esc(r.status)} ▾</button></div>
+    <div class="stpick">${STATUSES.slice(1).map(s=>`<button type="button" data-st="${esc(s)}" class="${s===r.status?'on':''}">${esc(s)}</button>`).join('')}</div>
+    <div class="cm">${r.phone?`<a class="tel" href="tel:${esc(nums(r.phone))}">📞 ${esc(r.phone)}</a>`:''}${r.created?`<span>נכנס ${esc(r.created.slice(8,10)+'.'+r.created.slice(5,7)+' '+r.created.slice(11,16))}</span>`:''}${r.nextDate?`<span>🗓 ${esc(heDate(r.nextDate))} ${esc(r.nextTime||'')}</span>`:''}${r.deal?`<span>${esc(r.deal)}</span>`:''}${r.temp?`<span>${esc(r.temp)}</span>`:''}${r.score?`<span>מוכנות ${esc(r.score)}/10</span>`:''}</div>
+    ${r.reason?`<div class="cr">סיבה: ${esc(r.reason)}</div>`:''}${was?`<div class="cr was">${esc(was)}</div>`:''}
+    <div class="qn"><input type="text" class="qnote" value="${esc(mine)}" placeholder="הערה: מה היה בשיחה" maxlength="600" enterkeyhint="done"><button type="button" class="qsave">שמירה</button></div>
+  </div>`;
+}
+// שמירה ישר מהרשימה: לחיצה על סטטוס שומרת מיד, יחד עם מה שכתוב בהערה
+const QSAVING={};
+async function quickSave(card, status){
+  const r=LIST.find(x=>x.id===card.dataset.id), inp=card.querySelector('.qnote'), note=inp.value.trim(), btn=card.querySelector('.qsave');
+  if(!r) return;
+  const m={}; if(status && status!==r.status) m.status=status; if(note!==splitNote(r.note)[0]) m.note=note;
+  if(!('status' in m) && !('note' in m)){ if(status){ card.classList.remove('pick'); } return; }
+  const key=r.id+JSON.stringify(m); if(QSAVING[key]) return; QSAVING[key]=1;
+  btn.textContent='שומר…';
+  try{
+    const res=await run('apiQuick', r.id, m);
+    if(m.status) r.status=m.status;
+    r.note=res.note; r.updated=res.updated;
+    toast('נשמר ✓');
+    if(m.status){
+      const typed=inp.value, box=document.createElement('div'); box.innerHTML=cardHtml(r);
+      const fresh=box.firstElementChild; fresh.querySelector('.qnote').value=typed;
+      card.replaceWith(fresh); paintTop();
+    } else { btn.textContent='נשמר ✓'; setTimeout(()=>btn.textContent='שמירה',1500); }
+  }catch(e){ btn.textContent='שמירה'; toast('⚠ לא נשמר, נסה שוב'); }
+  delete QSAVING[key];
+}
+// חזרה לאפליקציה אחרי זמן ברקע: מרעננים כדי לראות לידים חדשים (לא באמצע כתיבה)
+let LOADED=0;
+document.addEventListener('visibilitychange', ()=>{
+  const el=document.activeElement;
+  if(document.hidden || CUR_VIEW!=='vList' || !LOADED || Date.now()-LOADED<60000 || $('pinOv').classList.contains('on')) return;
+  if((el && el.classList.contains('qnote')) || Object.keys(QSAVING).length || document.querySelector('.card.pick')) return;
+  run('apiList').then(l=>{ LIST=l||[]; LOADED=Date.now(); if(CUR_VIEW==='vList') renderList(); }).catch(()=>{});
+});
 $('fchips').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; FILTER=b.dataset.f; renderList(); });
 $('q').addEventListener('input', renderList);
-$('lst').addEventListener('click', e=>{ const c=e.target.closest('.card'); if(c) openClient(c.dataset.id); });
+$('lst').addEventListener('click', e=>{
+  const c=e.target.closest('.card'); if(!c) return;
+  const st=e.target.closest('[data-st]');
+  if(st){ quickSave(c, st.dataset.st); return; }
+  if(e.target.closest('.stbtn')){ const on=c.classList.toggle('pick'); c.querySelector('.stbtn').setAttribute('aria-expanded', on); return; }
+  if(e.target.closest('.qsave')){ quickSave(c); return; }
+  if(e.target.closest('.qn, .stpick, .tel')) return;
+  openClient(c.dataset.id);
+});
+$('lst').addEventListener('change', e=>{ if(e.target.classList.contains('qnote')) quickSave(e.target.closest('.card')); });
+$('lst').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.classList.contains('qnote')) e.target.blur(); });
 
 // --- דף לקוח ---
 function reasonVal(){ const s=$('cRs').value, t=($('cRsT').value||'').trim(); return s&&t ? s+' – '+t : (s||t); }
@@ -1006,10 +1082,10 @@ async function openClient(id){
   $('cv').innerHTML='<div class="empty">טוען…</div>';
   let r; try{ r=await run('apiGet', id); }catch(e){ $('cv').innerHTML='<div class="empty">⚠ לא הצלחתי לטעון</div>'; return; }
   if(!r){ $('cv').innerHTML='<div class="empty">הלקוח לא נמצא</div>'; return; }
-  CUR=r; const d=r.data||{};
+  CUR=r; const d=r.data||{}, [mineN,wasN]=splitNote(r.note);
   show('vClient', d.name||'דף לקוח');
   let ph=nums(d.phone); if(ph.startsWith('0')) ph='972'+ph.slice(1);
-  const opt=(arr,v)=>['',...arr].map(o=>`<option ${o===v?'selected':''} value="${esc(o)}">${o?esc(o):'—'}</option>`).join('');
+  const opt=(arr,v)=>['',...arr].map(o=>`<option ${o===v?'selected':''} value="${esc(o)}">${o?esc(o===STATUSES[0]?stName(o):o):'—'}</option>`).join('');
   const fact=(l,v)=>v?`<div><span>${esc(l)}</span>${esc(v)}</div>`:'';
   // סיבה: בחירה מהרשימה + מלל חופשי. נשמר כ"בחירה – מלל"
   let rsSel='', rsTxt='', rs=r.reason||'';
@@ -1029,7 +1105,7 @@ async function openClient(id){
     <label>סיבת אי סגירה (אם לא נסגר)<select id="cRs">${opt(REASONS,rsSel)}</select></label>
     <label>סיבה במילים שלך (לא חובה)<input type="text" id="cRsT" value="${esc(rsTxt)}" placeholder="למשל: אין לו דירה, לא ניתן לאחד"></label>
     <div class="grid"><label>זום / המשך – תאריך<input type="date" id="cNd" value="${esc(r.nextDate||'')}"></label><label>שעה<input type="time" id="cNt" value="${esc(r.nextTime||'')}"></label></div>
-    <label>הערה אחרונה<textarea id="cNo" style="min-height:70px">${esc(r.note||'')}</textarea></label>
+    <label>הערה אחרונה<textarea id="cNo" style="min-height:70px">${esc(mineN)}</textarea></label>${wasN?`<p class="hint" style="font-size:14px;color:var(--muted);margin:8px 0 0"><b>מה הלקוח מילא:</b> ${esc(wasN)}</p>`:''}
     <div class="row"><button class="btn gold" id="cSave">שמירה</button></div></div>
   <div class="panel"><h3>תמונת מצב</h3><div class="facts">
     ${fact('סוג הפנייה',d.deal||'מחזור משכנתא')}${fact('תוצאת השיחה',d.outcome)}${fact('מצב הליד',d._temp)}${fact('מוכנות',d.score?d.score+'/10':'')}${fact('הסכמות',d._agree)}
@@ -1047,7 +1123,7 @@ async function openClient(id){
   $('cSaveTxt').onclick=async()=>{
     $('cSaveTxt').textContent='שומר…';
     try{
-      await run('apiUpdate', r.id, {status:$('cSt').value, reason:reasonVal(), nextDate:$('cNd').value, nextTime:$('cNt').value, note:$('cNo').value.trim()});
+      await run('apiUpdate', r.id, {status:$('cSt').value, reason:reasonVal(), nextDate:$('cNd').value, nextTime:$('cNt').value, note:joinNote($('cNo').value.trim(), wasN)});
       await run('apiSave', Object.assign({}, d, {_id:r.id, _clientMsg:$('cMsg').value, _summary:$('cSum').value}));
       toast('הסיכומים נשמרו ✓');
     }catch(e){ toast('⚠ לא נשמר, נסה שוב'); }
@@ -1057,7 +1133,7 @@ async function openClient(id){
   $('cCopyM').onclick=()=>copy($('cMsg').value,'הועתק');
   $('cCopyS').onclick=()=>copy($('cSum').value,'הועתק');
   $('cSave').onclick=async()=>{
-    const m={status:$('cSt').value, reason:reasonVal(), nextDate:$('cNd').value, nextTime:$('cNt').value, note:$('cNo').value.trim()};
+    const m={status:$('cSt').value, reason:reasonVal(), nextDate:$('cNd').value, nextTime:$('cNt').value, note:joinNote($('cNo').value.trim(), wasN)};
     $('cSave').textContent='שומר…';
     try{ await run('apiUpdate', r.id, m); toast('נשמר ✓'); $('cSave').textContent='שמירה'; }
     catch(e){ toast('⚠ לא נשמר, נסה שוב'); $('cSave').textContent='שמירה'; }
@@ -1154,7 +1230,7 @@ $('pinGo').onclick = async ()=>{
   $('pinGo').textContent='כניסה';
 };
 // קישור ישיר מהדוח היומי: #lead=<id> פותח את דף הלקוח
-function startApp(){ const m=(location.hash||'').match(/lead=([A-Za-z0-9]+)/); if(m){ history.replaceState(null,'',location.pathname+location.search); openClient(m[1]); } else openList(); }
+function startApp(){ const m=(location.hash||'').match(/lead=([A-Za-z0-9_-]+)/); if(m){ history.replaceState(null,'',location.pathname+location.search); openClient(m[1]); } else openList(); }
 $('pinIn').addEventListener('keydown', e=>{ if(e.key==='Enter') $('pinGo').click(); });
 (async ()=>{
   if(DEMO){ openList(); return; }
