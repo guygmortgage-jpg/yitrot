@@ -118,6 +118,15 @@
     try { prefill(JSON.parse(pending)); setTimeout(function () { setStatus('הפרטים מהצעת המחיר נטענו. בדקו ולחצו "יצירת קישור ללקוח".'); }, 0); } catch (e) {}
   }
 
+  /* ID and mobile sent straight from the client system on Guy's computer (window to window, never in the address) */
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'http://localhost:8747' || !e.data || typeof e.data.hsPriv !== 'object' || !e.data.hsPriv) return;
+    var p = e.data.hsPriv;
+    ['pid1', 'pph1', 'pid2', 'pph2'].forEach(function (id) { var v = String(p[id] || '').replace(/\D/g, '').slice(0, 10); if (v) $(id).value = v; });
+    sum();
+    try { e.source.postMessage('hsPriv-ok', e.origin); } catch (x) {}
+  });
+
   /* Guy's signature, kept on this device */
   var guyPad = HS.pad($('guyPad'));
   var guySig = '';
