@@ -189,7 +189,7 @@ input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(19
     </div>
   </section>
 
-  <p class="foot">גיא ג׳רפי · ייעוץ משכנתאות ופיננסים · וואטסאפ <bdi>052-8907598</bdi></p>
+  <p class="foot">גיא ג׳רפי · ייעוץ משכנתאות ופיננסים · וואטסאפ <bdi>052-8907598</bdi> · <a href="https://guy-gerafi.netlify.app/privacy.html" target="_blank" rel="noopener" style="color:inherit">מדיניות פרטיות</a></p>
 </main>
 
 <script>
@@ -316,12 +316,21 @@ if (INIT.n) { $("name").value = INIT.n; $("hello").textContent = "היי " + INI
 if (BANKS[INIT.bank]) choose(INIT.bank);
 </script>
 <script>
-/* Google Analytics: visits + source only. No form fields are ever sent. */
+/* Google Analytics: visits + source only. No form fields are ever sent. The client name (?n=) is removed from the address first. */
+(function(){ try{ var u = new URL(location.href); if (u.searchParams.has("n")){ u.searchParams.delete("n"); history.replaceState(null, "", u.pathname + u.search + u.hash); } }catch(e){} })();
 if (/github\.io$/.test(location.hostname)){
   var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=G-MEEYGK05SE"; document.head.appendChild(gs);
   window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
   gtag("js", new Date()); gtag("config", "G-MEEYGK05SE");
   document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (a) gtag("event", "Contact", {place: location.pathname}); });
+}
+</script>
+<script>
+/* Meta pixel: page visit + WhatsApp clicks only. Names, amounts and form fields are never sent. */
+if (/github\.io$/.test(location.hostname) && !/[?&]n=/.test(location.search)){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, '1657841735838099'); fbq('init', '1657841735838099'); fbq('track', 'PageView');
+  document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (a) fbq('track', 'Contact'); });
 }
 </script>
 </body>
